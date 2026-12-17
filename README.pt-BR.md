@@ -827,6 +827,8 @@ serviceorder/
 ├── public/              # CSS e JavaScript
 ├── locales/             # traduções (.pot, .po, .mo)
 ├── screenshots/         # capturas usadas nos READMEs (fora do pacote)
+├── pics/                # logo do plugin (fora do pacote)
+├── serviceorder.xml     # descrição para o catálogo de plugins do GLPI (fora do pacote)
 └── tools/
     ├── i18n.py          # gera os arquivos de tradução
     ├── check-version.sh # confere a versão no README e no CHANGELOG
@@ -853,7 +855,8 @@ Regra: só correções → último número (0.3.0 → 0.3.1); funcionalidade nov
 (0.3.1 → 0.4.0); quebra de compatibilidade → primeiro número, a partir da 1.0.0.
 
 A cada versão nova, atualize também o **cabeçalho** dos dois READMEs (*Versão: …* e *Version: …*), o
-**comando de instalação** (`serviceorder-<versão>.tar.bz2`) e a primeira entrada do CHANGELOG. Mudança no texto
+**comando de instalação** (`serviceorder-<versão>.tar.bz2`), a primeira entrada do CHANGELOG e uma nova `<version>`
+no `serviceorder.xml` (número, compatibilidade com o GLPI e link do pacote do Release). Mudança no texto
 de um README vai também para o outro ([README.md](README.md) em inglês). `sh tools/check-version.sh` confere os três
 e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
 

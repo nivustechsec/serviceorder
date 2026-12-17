@@ -10,3 +10,5 @@
 /.gitattributes export-ignore
 /.gitignore export-ignore
 /screenshots export-ignore
+/pics export-ignore
+/serviceorder.xml export-ignore

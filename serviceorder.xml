@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+   <name>Service Order</name>
+   <key>serviceorder</key>
+   <state>beta</state>
+   <logo>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/pics/logo-40.png</logo>
+   <description>
+      <short>
+         <en>Field service orders for internal IT: visits with check-in/out and GPS, agenda, preventive plans, checklists, expenses, technician refunds and a signed visit report.</en>
+      </short>
+      <long>
+         <en><![CDATA[
+**Service Order** is for the IT team that travels to the user, the branch office or the customer.
+
+- **Service order** created from a ticket (or directly), with parts and services, photos and a customer page protected by a code sent by e-mail.
+- **Visits**: schedule, "technician on the way" notice (e-mail/WhatsApp), check-in and check-out from the phone with GPS, travel (km and time), work done and the signature of whoever received the service.
+- **Signed visit report** (PDF) attached to the order and to the ticket; task added to the ticket.
+- **Agenda and route of the day** for each technician, and visits in the GLPI planning (drag to reschedule).
+- **Preventive plans**: recurring visits that create the order by themselves.
+- **Checklists** by type of service, with required items.
+- **Expenses with receipts** and the monthly **refund** of each technician, with a PDF for the finance team.
+- Reports, notifications, rights per profile and entity. Interface in English and Brazilian Portuguese.
+
+Works on GLPI 11 and GLPI 12 with the same package.
+]]></en>
+      </long>
+   </description>
+   <homepage>https://github.com/nivustechsec/serviceorder</homepage>
+   <download>https://github.com/nivustechsec/serviceorder/releases</download>
+   <issues>https://github.com/nivustechsec/serviceorder/issues</issues>
+   <readme>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/README.md</readme>
+   <authors>
+      <author>NivusTec</author>
+   </authors>
+   <versions>
+      <version>
+         <num>1.0.0-rc.2</num>
+         <compatibility>~11.0 || ~12.0</compatibility>
+         <download_url>https://github.com/nivustechsec/serviceorder/releases/download/1.0.0-rc.2/serviceorder-1.0.0-rc.2.tar.bz2</download_url>
+      </version>
+   </versions>
+   <langs>
+      <lang>en_GB</lang>
+      <lang>en_US</lang>
+      <lang>pt_BR</lang>
+   </langs>
+   <license>GPL v3+</license>
+   <tags>
+      <en>
+         <tag>field service</tag>
+         <tag>service order</tag>
+         <tag>technician</tag>
+         <tag>visit</tag>
+         <tag>preventive maintenance</tag>
+         <tag>mobile</tag>
+         <tag>planning</tag>
+         <tag>expenses</tag>
+      </en>
+   </tags>
+   <screenshots>
+      <screenshot>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/screenshots/en/service-order.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/screenshots/en/agenda-phone.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/screenshots/en/visit-phone.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/screenshots/en/preventive-plan.png</screenshot>
+      <screenshot>https://raw.githubusercontent.com/nivustechsec/serviceorder/main/screenshots/en/refund.png</screenshot>
+   </screenshots>
+</root>
