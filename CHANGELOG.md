@@ -17,6 +17,8 @@ estiver em desenvolvimento:
   "Documento copiado com sucesso". Só os erros do GLPI continuam aparecendo.
 - **Reembolso no celular**: a tabela cortava as colunas; em tela pequena cada visita vira um cartão com o nome de
   cada valor.
+- **README**: o comando de instalação ainda citava o pacote da 0.6.0. Agora usa a versão atual, e
+  `tools/check-version.sh` (rodado pelo `deploy-lab.sh`) impede publicar com README ou CHANGELOG desatualizado.
 
 ### Testado (rumo à 1.0.0)
 - Exportação iCal do Planejamento com as visitas; GPS no check-in e no check-out por HTTPS; check-in sem posição

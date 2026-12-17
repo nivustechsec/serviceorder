@@ -100,16 +100,16 @@ O plugin **não** faz financeiro, estoque nem emissão de nota fiscal.
 
 A pasta do plugin **precisa** se chamar `serviceorder` e ficar dentro da pasta `plugins` do GLPI.
 
-**Pelo pacote (.zip / .tar.gz):**
+**Pelo pacote (.tar.bz2 ou .zip):**
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-unzip /caminho/serviceorder-0.6.0.zip
+tar -xjf /caminho/serviceorder-0.16.1.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.1.zip
 # a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
 ```
 
-**A partir do código-fonte:** copie o conteúdo desta pasta (`projeto/`) para `plugins/serviceorder`.
-As pastas `tools/` e `docs/` não são necessárias em produção.
+**A partir do código-fonte:** copie o conteúdo do repositório para `plugins/serviceorder`. A pasta `tools/`
+não é necessária em produção.
 
 Ajuste o dono dos arquivos para o usuário do servidor web:
 
@@ -795,7 +795,10 @@ serviceorder/
 ├── templates/           # telas em Twig
 ├── public/              # CSS e JavaScript
 ├── locales/             # traduções (.pot, .po, .mo)
-└── tools/i18n.py        # gera os arquivos de tradução
+└── tools/
+    ├── i18n.py          # gera os arquivos de tradução
+    ├── check-version.sh # confere a versão no README e no CHANGELOG
+    └── deploy-lab.sh    # publica no GLPI de testes (roda o check-version antes)
 ```
 
 **Traduções:** os textos do código estão em inglês com o domínio `serviceorder`. As traduções em português
@@ -812,6 +815,10 @@ editor de traduções (Poedit, por exemplo) e salve como `locales/<idioma>.po` e
 publicada (o GLPI só relê nome, autor e versão quando ela muda) e registre no [CHANGELOG.md](CHANGELOG.md).
 Regra: só correções → último número (0.3.0 → 0.3.1); funcionalidade nova → número do meio, zerando o último
 (0.3.1 → 0.4.0); quebra de compatibilidade → primeiro número, a partir da 1.0.0.
+
+A cada versão nova, atualize também o **cabeçalho** deste README (*Versão: …*), o **comando de instalação**
+(`serviceorder-<versão>.tar.bz2`) e a primeira entrada do CHANGELOG. `sh tools/check-version.sh` confere os três
+e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
 
 ---
 
