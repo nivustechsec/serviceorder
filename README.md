@@ -101,7 +101,8 @@ O plugin **não** faz financeiro, estoque nem emissão de nota fiscal.
 
 A pasta do plugin **precisa** se chamar `serviceorder` e ficar dentro da pasta `plugins` do GLPI.
 
-**Pelo pacote (.tar.bz2 ou .zip):**
+**Pelo pacote (.tar.bz2 ou .zip):** baixe o arquivo da versão na página *Releases* do repositório no GitHub.
+Ao lado de cada pacote fica o `.sha256` para conferir o download (`sha256sum -c serviceorder-<versão>.sha256`).
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
@@ -814,6 +815,7 @@ serviceorder/
 └── tools/
     ├── i18n.py          # gera os arquivos de tradução
     ├── check-version.sh # confere a versão no README e no CHANGELOG
+    ├── build-release.sh # gera o pacote de distribuição a partir da tag da versão
     └── deploy-lab.sh    # publica no GLPI de testes (roda o check-version antes)
 ```
 
@@ -835,6 +837,19 @@ Regra: só correções → último número (0.3.0 → 0.3.1); funcionalidade nov
 A cada versão nova, atualize também o **cabeçalho** deste README (*Versão: …*), o **comando de instalação**
 (`serviceorder-<versão>.tar.bz2`) e a primeira entrada do CHANGELOG. `sh tools/check-version.sh` confere os três
 e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
+
+**Pacote de release:** depois do commit e da tag da versão (`git tag -a X.Y.Z -m "Service Order X.Y.Z"`):
+
+```bash
+sh tools/build-release.sh                                   # gera dist/serviceorder-X.Y.Z.tar.bz2, .zip, .sha256 e notas-X.Y.Z.md
+PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh  # instala o próprio pacote no GLPI de testes
+gh release create X.Y.Z dist/serviceorder-X.Y.Z.* --title "Service Order X.Y.Z" --notes-file dist/notas-X.Y.Z.md
+```
+
+O pacote sai só do que está na tag (nada que não foi commitado entra), dentro da pasta `serviceorder/`, sem
+`tools/` e sem os arquivos do git (marcados com `export-ignore` no `.gitattributes`). O script confere a versão
+da tag, os arquivos obrigatórios e que nada de desenvolvimento entrou. Enquanto a versão for 0.x ou *-rc*,
+publique o Release como pré-lançamento (`--prerelease`).
 
 ---
 

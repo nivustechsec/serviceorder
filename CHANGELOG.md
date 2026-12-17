@@ -30,6 +30,11 @@ constante; fotos e comprovantes só com direito na OS e na entidade, servidos co
 regravadas pelo GD; nomes de arquivo aleatórios e validados; CSRF do GLPI em todos os formulários; HTML
 escapado nos templates; consultas pelo construtor do GLPI.
 
+### Distribuição
+- **Pacote de release**: `tools/build-release.sh` gera `serviceorder-<versão>.tar.bz2` e `.zip` (com `.sha256` e as
+  notas do CHANGELOG) a partir da tag da versão, sem `tools/` nem arquivos do git, e confere o conteúdo.
+  `deploy-lab.sh` instala o pacote com `PKG=…` para testá-lo antes de publicar.
+
 ## 0.16.3 — 2026-12-17
 ### Corrigido
 - **Mensagem do relatório de visita**: dizia "anexado à OS e ao chamado" também em OS sem chamado. Agora só cita o
