@@ -1,0 +1,106 @@
+{#
+ # Service Order plugin for GLPI - refund of a technician for a month, rendered to PDF by TCPDF
+ # (simple HTML: tables and inline styles; "@..." is how TCPDF reads embedded images).
+ # @license GPL-3.0-or-later
+ #}
+{% set c = company.color %}
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+        <td width="60%">
+            {% if logo %}<img src="@{{ logo }}" height="34"><br>{% endif %}
+            <b style="font-size:12pt">{{ company.name }}</b><br>
+            <span style="color:#555">{{ [company.document, company.phone, company.email]|filter(v => v)|join(' · ') }}</span>
+        </td>
+        <td width="40%" align="right">
+            <span style="font-size:9pt;color:#555">{{ __('Refund of travel expenses', 'serviceorder')|upper }}</span><br>
+            <b style="font-size:15pt;color:{{ c }}">{{ d.period_label }}</b><br>
+            <b>{{ d.technician }}</b>
+        </td>
+    </tr>
+</table>
+<br>
+{% if refund %}
+    <table cellpadding="5" cellspacing="0" width="100%" style="border:1px solid #2b8a3e;background-color:#ebfbee">
+        <tr><td><b style="color:#2b8a3e">{{ __('PAID', 'serviceorder') }}</b> — {{ __('Paid on %1$s by %2$s', 'serviceorder')|format(refund.date, refund.by ?: '—') }}{% if refund.comment %} — {{ refund.comment }}{% endif %}</td></tr>
+    </table>
+    <br>
+{% endif %}
+<table cellpadding="4" cellspacing="0" width="100%" style="border:1px solid #d0d5dd">
+    <tr style="background-color:#f2f4f7">
+        <td width="20%"><b>{{ __('Visits', 'serviceorder') }}</b><br>{{ d.totals.visits }}</td>
+        <td width="20%"><b>{{ __('Km driven', 'serviceorder') }}</b><br>{{ d.totals.km }}</td>
+        <td width="20%"><b>{{ __('Km value', 'serviceorder') }}</b><br>{{ d.totals.km_cost }}</td>
+        <td width="20%"><b>{{ __('Expenses', 'serviceorder') }}</b><br>{{ d.totals.expense }}</td>
+        <td width="20%"><b>{{ refund ? __('Total paid', 'serviceorder') : __('Total of the month', 'serviceorder') }}</b><br><b style="font-size:11pt;color:{{ c }}">{{ d.totals.total }}</b></td>
+    </tr>
+</table>
+{% if not refund %}
+    <p style="color:#555">{{ __('Paid %1$s · pending %2$s', 'serviceorder')|format(d.totals.paid, d.totals.pending) }}{% if d.km_rate %} · {{ __('current value: %s per km', 'serviceorder')|format(d.km_rate) }}{% endif %}</p>
+{% else %}
+    <br>
+{% endif %}
+<table cellpadding="3" cellspacing="0" width="100%" style="border:1px solid #d0d5dd">
+    <tr style="background-color:{{ c }};color:#ffffff">
+        <td width="13%"><b>{{ __('Check-out', 'serviceorder') }}</b></td>
+        <td width="23%"><b>{{ __('Order', 'serviceorder') }}</b></td>
+        <td width="9%" align="right"><b>{{ __('Km', 'serviceorder') }}</b></td>
+        <td width="8%" align="right"><b>{{ __('Per km', 'serviceorder') }}</b></td>
+        <td width="10%" align="right"><b>{{ __('Km value', 'serviceorder') }}</b></td>
+        <td width="26%"><b>{{ __('Expenses', 'serviceorder') }}</b></td>
+        <td width="11%" align="right"><b>{{ __('Total') }}</b></td>
+    </tr>
+    {% for l in d.lines %}
+        <tr style="background-color:{{ loop.index is odd ? '#ffffff' : '#f8f9fa' }}">
+            <td>{{ l.date }}</td>
+            <td><b>{{ l.order }}</b>{% if l.customer %}<br><span style="color:#555">{{ l.customer }}</span>{% endif %}</td>
+            <td align="right">{{ l.km_display }}</td>
+            <td align="right">{{ l.km > 0 ? l.rate_display : '—' }}</td>
+            <td align="right">{{ l.km_cost_display }}{% if not refund and l.km > 0 and l.km_paid %}<br><span style="color:#2b8a3e">[{{ __('paid', 'serviceorder') }}]</span>{% endif %}</td>
+            <td>
+                {%- for e in l.expenses -%}
+                    {{ e.date }} · {{ e.type_label }}{% if e.note %} ({{ e.note }}){% endif %}: <b>{{ e.amount_display }}</b>{% if not e.has_receipt %} <span style="color:#e03131">[{{ __('no receipt', 'serviceorder') }}]</span>{% elseif e.receipt_pdf %} <span style="color:#555">[PDF]</span>{% endif %}{% if not refund and e.refunded %} <span style="color:#2b8a3e">[{{ __('paid', 'serviceorder') }}]</span>{% endif %}{% if not loop.last %}<br>{% endif %}
+                {%- else -%}—{%- endfor -%}
+            </td>
+            <td align="right"><b>{{ l.total_display }}</b></td>
+        </tr>
+    {% endfor %}
+    <tr style="background-color:#f2f4f7">
+        <td colspan="2"><b>{{ __('Total', 'serviceorder') }}</b></td>
+        <td align="right"><b>{{ d.totals.km }}</b></td>
+        <td></td>
+        <td align="right"><b>{{ d.totals.km_cost }}</b></td>
+        <td><b>{{ d.totals.expense }}</b></td>
+        <td align="right"><b>{{ d.totals.total }}</b></td>
+    </tr>
+</table>
+{% if d.totals.missing > 0 %}
+    <p style="color:#e03131">{{ _n('%d expense without receipt.', '%d expenses without receipt.', d.totals.missing, 'serviceorder')|format(d.totals.missing) }}</p>
+{% endif %}
+<p style="color:#555">{{ __('Receipts in PDF are kept in GLPI, in the visit: open them there.', 'serviceorder') }}</p>
+<br><br>
+<table cellpadding="4" cellspacing="0" width="100%">
+    <tr>
+        <td width="45%" align="center" style="border-top:1px solid #555">{{ d.technician }}<br><span style="color:#555">{{ __('Technician') }}</span></td>
+        <td width="10%"></td>
+        <td width="45%" align="center" style="border-top:1px solid #555">&nbsp;<br><span style="color:#555">{{ __('Approved by', 'serviceorder') }}</span></td>
+    </tr>
+</table>
+<p style="color:#888;font-size:7pt">{{ __('Generated on %s', 'serviceorder')|format(generated) }}</p>
+
+{% if receipts is not empty %}
+    <br pagebreak="true">
+    <b style="font-size:11pt">{{ __('Receipts', 'serviceorder') }}</b><br><br>
+    <table cellpadding="4" cellspacing="0" width="100%">
+        {% for pair in receipts|batch(2) %}
+            <tr nobr="true">
+                {% for r in pair %}
+                    <td width="50%" align="center" style="border:1px solid #d0d5dd">
+                        <img src="@{{ r.data }}" width="{{ r.w }}" height="{{ r.h }}"><br>
+                        <span style="font-size:7.5pt">{{ r.label }}</span>
+                    </td>
+                {% endfor %}
+                {% if pair|length == 1 %}<td width="50%"></td>{% endif %}
+            </tr>
+        {% endfor %}
+    </table>
+{% endif %}

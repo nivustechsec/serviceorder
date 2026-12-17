@@ -1,0 +1,173 @@
+{#
+ # Service Order plugin for GLPI - form of a field service order.
+ # @license GPL-3.0-or-later
+ #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% block form_fields %}
+    {% set closed = summary ? summary.closed : false %}
+
+    {% if summary %}
+        <div class="col-12 mb-3 serviceorder-summary">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="fs-2 fw-bold me-2">{{ summary.number }}</span>
+                <span class="badge fs-4" style="background: {{ summary.status_color }}; color: #fff">{{ summary.status_label }}</span>
+                {% if pricing and item.fields['approval_status'] > 0 %}
+                    <span class="badge bg-secondary-lt fs-5">{{ __('Approval', 'serviceorder') }}: {{ summary.approval_label }}</span>
+                {% endif %}
+                <span class="ms-auto d-flex flex-wrap gap-2">
+                    <a class="btn btn-primary btn-sm" href="{{ summary.visits_url }}">
+                        <i class="ti ti-calendar-plus"></i> {{ __('Visits', 'serviceorder') }}
+                    </a>
+                    <div class="btn-group">
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ summary.print_a4 }}" target="_blank" rel="noopener">
+                            <i class="ti ti-printer"></i> {{ __('Print A4', 'serviceorder') }}
+                        </a>
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ summary.print_thermal }}" target="_blank" rel="noopener">
+                            <i class="ti ti-receipt"></i> {{ __('Receipt 80 mm', 'serviceorder') }}
+                        </a>
+                    </div>
+                    <button type="button" class="btn btn-outline-secondary btn-sm" data-serviceorder-copy="{{ summary.public_url }}">
+                        <i class="ti ti-link"></i> {{ __('Copy customer link', 'serviceorder') }}
+                    </button>
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ summary.public_url }}" target="_blank" rel="noopener">
+                        <i class="ti ti-external-link"></i> {{ __('Customer page', 'serviceorder') }}
+                    </a>
+                    {% if summary.whatsapp_url %}
+                        <a class="btn btn-success btn-sm" href="{{ summary.whatsapp_url }}" target="_blank" rel="noopener">
+                            <i class="ti ti-brand-whatsapp"></i> WhatsApp
+                        </a>
+                    {% endif %}
+                    {% if summary.ticket_link %}
+                        <a class="btn btn-outline-secondary btn-sm" href="{{ summary.ticket_link }}">
+                            <i class="ti ti-alert-circle"></i> {{ 'Ticket'|itemtype_name }} {{ item.fields['tickets_id'] }}
+                        </a>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mt-2 text-secondary">
+                {% if summary.next_visit %}
+                    <a href="{{ summary.next_visit.url }}"><i class="ti ti-calendar-event me-1"></i>{{ __('Next visit: %1$s with %2$s', 'serviceorder')|format(summary.next_visit.date, summary.next_visit.tech ?: '—') }}</a>
+                {% elseif not closed %}
+                    <a href="{{ summary.visits_url }}" class="text-warning"><i class="ti ti-calendar-question me-1"></i>{{ __('No visit scheduled', 'serviceorder') }}</a>
+                {% endif %}
+                {% if summary.preventive %}
+                    <a href="{{ summary.preventive.url }}"><i class="ti ti-calendar-repeat me-1"></i>{{ __('Preventive plan: %s', 'serviceorder')|format(summary.preventive.name) }}</a>
+                {% endif %}
+                {% if summary.address %}
+                    <span><i class="ti ti-map-pin me-1"></i>{{ summary.address|replace({"\n": ', '}) }}</span>
+                {% endif %}
+                {% if summary.map_url %}
+                    <a href="{{ summary.map_url }}" target="_blank" rel="noopener"><i class="ti ti-map-2 me-1"></i>{{ __('Open in the map', 'serviceorder') }}</a>
+                {% endif %}
+            </div>
+            {% if summary.code_without_email %}
+                <div class="alert alert-warning mt-2 mb-0">
+                    <i class="ti ti-mail-off"></i> {{ __('No customer e-mail: the customer page asks for a code sent by e-mail, so the customer will only see the number and the status. Fill in the e-mail of the customer.', 'serviceorder') }}
+                </div>
+            {% endif %}
+            {% if closed %}
+                <div class="alert alert-info mt-2 mb-0">
+                    <i class="ti ti-lock"></i> {{ __('Completed or cancelled order: the visits and the parts can no longer change. Change the status to reopen it.', 'serviceorder') }}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if item.isNewItem() %}
+        {{ fields.hiddenField('entities_id', item.fields['entities_id']) }}
+    {% endif %}
+
+    {{ fields.smallTitle(__('Order', 'serviceorder'), 'ti ti-clipboard-list') }}
+    {{ fields.dropdownArrayField('status', item.fields['status']|default(1), statuses, __('Status'), {
+        helper: __('Scheduling a visit, the check-in and the check-out change the status by themselves.', 'serviceorder'),
+    }) }}
+    {{ fields.dropdownField('Ticket', 'tickets_id', item.fields['tickets_id'], 'Ticket'|itemtype_name, {
+        entity: item.fields['entities_id'],
+        displaywith: ['id'],
+    }) }}
+    {{ fields.datetimeField('date_open', item.fields['date_open'], __('Opening date')) }}
+    {{ fields.datetimeField('date_due', item.fields['date_due'], __('Due date', 'serviceorder'), {clearable: true}) }}
+    {{ fields.dropdownField('User', 'users_id_tech', item.fields['users_id_tech'], __('Technician'), {
+        entity: item.fields['entities_id'],
+        right: 'own_ticket',
+    }) }}
+    {{ fields.dropdownField('Group', 'groups_id_tech', item.fields['groups_id_tech'], __('Group in charge'), {
+        entity: item.fields['entities_id'],
+        condition: {'is_assign': 1},
+    }) }}
+
+    {{ fields.smallTitle(__('Customer and place', 'serviceorder'), 'ti ti-map-pin') }}
+    {{ fields.dropdownField('User', 'users_id_customer', item.fields['users_id_customer'], __('Customer (user)', 'serviceorder'), {
+        entity: item.fields['entities_id'],
+        right: 'all',
+        helper: __('Optional. Name, phone and e-mail are copied from the user when left blank.', 'serviceorder'),
+    }) }}
+    {{ fields.textField('customer_name', item.fields['customer_name'], __('Name')) }}
+    {{ fields.textField('customer_phone', item.fields['customer_phone'], __('Phone'), {
+        helper: __('With area code. Used by the WhatsApp and call buttons.', 'serviceorder'),
+    }) }}
+    {{ fields.emailField('customer_email', item.fields['customer_email'], _n('Email', 'Emails', 1)) }}
+    {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], 'Location'|itemtype_name, {
+        entity: item.fields['entities_id'],
+    }) }}
+    {{ fields.textareaField('address', item.fields['address'], __('Service address', 'serviceorder'), {
+        rows: 2,
+        helper: location_address ? __('Empty = address of the location: %s', 'serviceorder')|format(location_address) : __('Street, number, town. Empty = address of the location (Setup > Dropdowns > Locations).', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Service', 'serviceorder'), 'ti ti-tool') }}
+    {{ fields.dropdownField('GlpiPlugin\\Serviceorder\\Checklist', 'plugin_serviceorder_checklists_id', item.fields['plugin_serviceorder_checklists_id']|default(0), __('Checklist (type of service)', 'serviceorder'), {
+        entity: item.fields['entities_id'],
+        condition: {'is_active': 1},
+        helper: __('Every new visit of this order comes with these items to tick on site.', 'serviceorder'),
+    }) }}
+    {{ fields.textareaField('reported_defect', item.fields['reported_defect'], __('Reported defect', 'serviceorder'), {
+        rows: 4,
+        full_width: true,
+    }) }}
+    {{ fields.textareaField('diagnosis', item.fields['diagnosis'], __('Technical report', 'serviceorder'), {
+        rows: 4,
+        full_width: true,
+        helper: __('Summary of the service for the customer and the printout. The work of each visit goes in the visit.', 'serviceorder'),
+    }) }}
+    {{ fields.textareaField('comment', item.fields['comment'], __('Internal notes', 'serviceorder'), {
+        rows: 3,
+        full_width: true,
+        helper: __('Never shown to the customer.', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Equipment (optional)', 'serviceorder'), 'ti ti-device-laptop') }}
+    {{ fields.dropdownItemsFromItemtypes('items_id', __('Asset of GLPI', 'serviceorder'), {
+        itemtypes: equipment_types,
+        itemtype_name: 'itemtype',
+        items_id_name: 'items_id',
+        default_itemtype: item.fields['itemtype']|default(0),
+        default_items_id: item.fields['items_id']|default(-1),
+        entity_restrict: item.fields['entities_id'],
+    }) }}
+    {{ fields.textField('equipment', item.fields['equipment'], __('Equipment (description)', 'serviceorder'), {
+        helper: __('Brand and model; use it for equipment that is not in GLPI.', 'serviceorder'),
+    }) }}
+    {{ fields.textField('serial', item.fields['serial'], __('Serial number')) }}
+
+    {% if pricing %}
+        {{ fields.smallTitle(__('Values', 'serviceorder'), 'ti ti-receipt') }}
+        {{ fields.numberField('discount', discount_input, __('Discount on the order', 'serviceorder'), {
+            min: 0,
+            step: 0.01,
+        }) }}
+        {{ fields.readOnlyField('_total', money_total, __('Total', 'serviceorder'), {
+            helper: __('Sum of the lines of the Quote tab minus the discount.', 'serviceorder'),
+        }) }}
+        {{ fields.dropdownArrayField('approval_status', item.fields['approval_status']|default(0), approvals, __('Approval', 'serviceorder'), {
+            helper: __('The customer approves on the customer page; record here an approval given in person or by phone.', 'serviceorder'),
+        }) }}
+        {% if item.fields['approval_date'] %}
+            {{ fields.readOnlyField('_approval_info', item.fields['approval_name'] ~ ' — ' ~ item.fields['approval_date']|date('d/m/Y H:i') ~ (item.fields['approval_comment'] ? ' — ' ~ item.fields['approval_comment'] : ''), __('Answer of the customer', 'serviceorder')) }}
+        {% endif %}
+    {% endif %}
+
+    <script src="{{ signature_js }}"></script>
+{% endblock %}

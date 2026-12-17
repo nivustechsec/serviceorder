@@ -1,0 +1,132 @@
+{#
+ # Service Order plugin for GLPI - agenda of the visits (day of a technician or of the team).
+ # @license GPL-3.0-or-later
+ #}
+{% macro card(v, form_url, gps, show_date, eta_choices) %}
+    <div class="card so-agenda-card mb-3" style="--so-color: {{ v.status_color }}">
+        <div class="card-body">
+            <div class="d-flex flex-wrap align-items-start gap-3">
+                <div class="text-center" style="min-width: 70px">
+                    {% if show_date %}<div class="text-danger small fw-bold">{{ v.date_short }}</div>{% endif %}
+                    <div class="so-agenda-time">{{ v.time_start }}</div>
+                    <div class="text-secondary small">{{ v.time_end }}</div>
+                </div>
+                <div class="flex-grow-1" style="min-width: 220px">
+                    <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                        <a href="{{ v.order_url }}" class="fw-bold">{{ v.order_number }}</a>
+                        <span class="badge" style="background: {{ v.status_color }}; color: #fff">{{ v.status_label }}</span>
+                        <span class="text-secondary small">{{ v.technician }}</span>
+                    </div>
+                    <div class="fs-3 fw-bold">{{ v.customer ?: '—' }}</div>
+                    {% if v.address %}<div class="text-secondary"><i class="ti ti-map-pin me-1"></i>{{ v.address }}</div>{% endif %}
+                    {% if v.problem %}<div class="mt-1 so-pre">{{ v.problem }}</div>{% endif %}
+                    {% if v.equipment %}<div class="text-secondary small mt-1"><i class="ti ti-device-laptop me-1"></i>{{ v.equipment }}</div>{% endif %}
+                    {% if v.on_the_way %}<div class="so-onroute mt-2"><i class="ti ti-car me-1"></i>{{ __('On the way since %1$s · arrival around %2$s', 'serviceorder')|format(v.onroute_time, v.eta_time) }}</div>{% endif %}
+                    {% if v.checkin %}<div class="text-secondary small mt-1">{{ __('Check-in', 'serviceorder') }}: {{ v.checkin }}{% if v.checkout %} · {{ __('Check-out', 'serviceorder') }}: {{ v.checkout }} ({{ v.on_site }}){% endif %}</div>{% endif %}
+                </div>
+            </div>
+            {% if v.canedit and v.status == 1 %}
+                <div class="mt-3">
+                    <form method="post" action="{{ form_url }}" class="d-flex flex-wrap gap-2 align-items-center so-onroute-form">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="id" value="{{ v.id }}">
+                        <select name="eta_minutes" class="form-select w-auto" aria-label="{{ __('Expected arrival', 'serviceorder') }}">
+                            {% for m in eta_choices %}
+                                <option value="{{ m }}" {{ m == 30 ? 'selected' : '' }}>{{ __('arrive in %d min', 'serviceorder')|format(m) }}</option>
+                            {% endfor %}
+                        </select>
+                        <button type="submit" name="onroute" value="mail" class="btn btn-outline-primary">
+                            <i class="ti ti-car me-1"></i>{{ v.on_the_way ? __('Update arrival', 'serviceorder') : __('On the way', 'serviceorder') }}
+                        </button>
+                        {% if v.has_whatsapp %}
+                            <button type="submit" name="onroute" value="whatsapp" class="btn btn-outline-success" formtarget="_blank" data-so-reload="1">
+                                <i class="ti ti-brand-whatsapp me-1"></i>{{ __('On the way + WhatsApp', 'serviceorder') }}
+                            </button>
+                        {% endif %}
+                    </form>
+                </div>
+            {% endif %}
+            <div class="d-flex flex-wrap gap-2 mt-3 so-agenda-actions">
+                {% if v.map_url %}<a class="btn btn-outline-primary" href="{{ v.map_url }}" target="_blank" rel="noopener"><i class="ti ti-map-2 me-1"></i>{{ __('Map', 'serviceorder') }}</a>{% endif %}
+                {% if v.phone_link %}<a class="btn btn-outline-secondary" href="{{ v.phone_link }}"><i class="ti ti-phone me-1"></i>{{ __('Call', 'serviceorder') }}</a>{% endif %}
+                {% if v.whatsapp %}<a class="btn btn-outline-success" href="{{ v.whatsapp }}" target="_blank" rel="noopener"><i class="ti ti-brand-whatsapp me-1"></i>WhatsApp</a>{% endif %}
+                <a class="btn btn-outline-secondary" href="{{ v.url }}"><i class="ti ti-clipboard-text me-1"></i>{{ __('Open visit', 'serviceorder') }}</a>
+                {% if v.canedit and v.status == 1 %}
+                    <form method="post" action="{{ form_url }}" class="d-inline-flex flex-grow-1 flex-sm-grow-0">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="id" value="{{ v.id }}">
+                        <button type="submit" name="checkin" value="1" class="btn btn-success w-100"
+                                data-so-geo="{{ gps ? '1' : '0' }}" data-so-wait="{{ __('Getting the location…', 'serviceorder') }}">
+                            <i class="ti ti-map-pin-check me-1"></i>{{ __('Check-in', 'serviceorder') }}
+                        </button>
+                    </form>
+                {% elseif v.canedit and v.status == 2 %}
+                    <a class="btn btn-success" href="{{ v.url }}"><i class="ti ti-door-exit me-1"></i>{{ __('Finish (check-out)', 'serviceorder') }}</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+{% endmacro %}
+{% import _self as a %}
+
+<div class="container-fluid so-agenda" style="max-width: 960px">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <div class="btn-group">
+            <a class="btn btn-outline-secondary" href="{{ prev }}" title="{{ __('Previous day', 'serviceorder') }}"><i class="ti ti-chevron-left"></i></a>
+            <a class="btn {{ is_today ? 'btn-secondary' : 'btn-outline-secondary' }}" href="{{ today }}">{{ __('Today', 'serviceorder') }}</a>
+            <a class="btn btn-outline-secondary" href="{{ next }}" title="{{ __('Next day', 'serviceorder') }}"><i class="ti ti-chevron-right"></i></a>
+        </div>
+        <h2 class="m-0 ms-1">{{ title }}</h2>
+        <form method="get" action="{{ action }}" class="d-flex flex-wrap gap-2 ms-md-auto">
+            <input type="date" class="form-control" name="date" value="{{ date }}" onchange="this.form.submit()" aria-label="{{ __('Date', 'serviceorder') }}">
+            <select class="form-select" name="tech" onchange="this.form.submit()" aria-label="{{ __('Technician') }}">
+                <option value="0" {{ tech == 0 ? 'selected' : '' }}>{{ __('Whole team', 'serviceorder') }}</option>
+                {% for uid, name in techs %}
+                    <option value="{{ uid }}" {{ tech == uid ? 'selected' : '' }}>{{ name }}</option>
+                {% endfor %}
+            </select>
+            {% if planning_url %}
+                <a class="btn btn-outline-secondary" href="{{ planning_url }}"><i class="ti ti-calendar-time me-1"></i>{{ __('Planning') }}</a>
+            {% endif %}
+        </form>
+    </div>
+
+    {% if route and (route.stops > 0 or route.skipped is not empty) %}
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-3 so-route">
+            {% for l in route.links %}
+                <a class="btn btn-primary" href="{{ l.url }}" target="_blank" rel="noopener">
+                    <i class="ti ti-route-2 me-1"></i>{{ route.links|length > 1 ? __('Route of the day (stops %1$d to %2$d)', 'serviceorder')|format(l.from, l.to) : __('Route of the day', 'serviceorder') }}
+                </a>
+            {% endfor %}
+            {% if route.stops > 0 %}
+                <span class="text-secondary small">{{ _n('%d stop, starting from where you are', '%d stops, starting from where you are', route.stops, 'serviceorder')|format(route.stops) }}</span>
+            {% endif %}
+            {% if route.skipped is not empty %}
+                <span class="text-warning small"><i class="ti ti-map-pin-off me-1"></i>{{ __('Without address, out of the route: %s', 'serviceorder')|format(route.skipped|join(', ')) }}</span>
+            {% endif %}
+        </div>
+    {% elseif tech == 0 and agenda.day is not empty %}
+        <div class="text-secondary small mb-3"><i class="ti ti-route-2 me-1"></i>{{ __('Choose a technician to see the route of the day.', 'serviceorder') }}</div>
+    {% endif %}
+
+    {% if agenda.late is not empty %}
+        <h3 class="text-danger"><i class="ti ti-alert-triangle me-1"></i>{{ __('From previous days, not finished', 'serviceorder') }}</h3>
+        {% for v in agenda.late %}
+            {{ a.card(v, form_url, gps, true, eta_choices) }}
+        {% endfor %}
+        <h3 class="mt-4">{{ __('Visits of the day', 'serviceorder') }}</h3>
+    {% endif %}
+
+    {% for v in agenda.day %}
+        {{ a.card(v, form_url, gps, false, eta_choices) }}
+    {% else %}
+        <div class="card">
+            <div class="card-body text-center text-secondary py-5">
+                <i class="ti ti-calendar-off fs-1 d-block mb-2"></i>
+                {{ __('No visit on this day.', 'serviceorder') }}
+                <div class="mt-2"><a href="{{ list_url }}">{{ __('Schedule visits in the Visits tab of each order.', 'serviceorder') }}</a></div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+<script src="{{ visit_js }}"></script>

@@ -1,0 +1,142 @@
+{#
+ # Service Order plugin for GLPI - form of a preventive plan (recurring visit).
+ # @license GPL-3.0-or-later
+ #}
+{% extends 'generic_show_form.html.twig' %}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+
+{% block form_fields %}
+    {% if info %}
+        {% set state_color = info.state == 'active' ? '#2b8a3e' : (info.state == 'paused' ? '#868e96' : '#e03131') %}
+        <div class="col-12 mb-3 serviceorder-summary">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+                <span class="fs-2 fw-bold me-2">{{ item.fields['name'] }}</span>
+                <span class="badge fs-4" style="background: {{ state_color }}; color: #fff">{{ info.state_label }}</span>
+                <span class="badge bg-secondary-lt fs-5"><i class="ti ti-repeat me-1"></i>{{ info.frequency }}</span>
+                <span class="ms-auto d-flex flex-wrap gap-2">
+                    <a class="btn btn-outline-secondary btn-sm" href="{{ info.orders_url }}">
+                        <i class="ti ti-clipboard-list"></i> {{ __('Orders created: %d', 'serviceorder')|format(info.count) }}
+                    </a>
+                    {% if info.can_generate %}
+                        <button type="submit" name="generate" value="1" class="btn btn-primary btn-sm"
+                                title="{{ __('Saves the plan and creates now the order and the visit of the next date, without waiting for the days ahead.', 'serviceorder') }}">
+                            <i class="ti ti-calendar-plus"></i> {{ __('Create the next one now', 'serviceorder') }}
+                        </button>
+                    {% endif %}
+                </span>
+            </div>
+            <div class="d-flex flex-wrap gap-3 mt-2 text-secondary">
+                {% if info.next|length > 0 %}
+                    <span><i class="ti ti-calendar-event me-1"></i>{{ __('Next visit: %s', 'serviceorder')|format(info.next|first) }}</span>
+                    {% if info.state == 'active' %}
+                        <span><i class="ti ti-clock-play me-1"></i>{{ __('The order is created on %s', 'serviceorder')|format(info.creation) }}</span>
+                    {% endif %}
+                {% elseif info.state != 'paused' %}
+                    <span class="text-warning"><i class="ti ti-calendar-off me-1"></i>{{ __('No date ahead: the plan reached its end date.', 'serviceorder') }}</span>
+                {% endif %}
+                {% if info.last %}
+                    <span><i class="ti ti-history me-1"></i>{{ __('Last visit created: %s', 'serviceorder')|format(info.last) }}</span>
+                {% endif %}
+            </div>
+            {% if info.next|length > 1 %}
+                <div class="mt-2 small">
+                    <span class="text-secondary">{{ __('Next dates:', 'serviceorder') }}</span>
+                    {% for d in info.next %}
+                        <span class="badge bg-blue-lt me-1">{{ d }}</span>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            {% if info.state == 'paused' %}
+                <div class="alert alert-info mt-2 mb-0">
+                    <i class="ti ti-player-pause"></i> {{ __('Paused plan: no order is created. When it is active again, it continues from the next date still to come (the missed dates are skipped).', 'serviceorder') }}
+                </div>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {{ fields.smallTitle(__('Plan', 'serviceorder'), 'ti ti-calendar-repeat') }}
+    {{ fields.textField('name', item.fields['name'], __('Name'), {
+        required: true,
+        helper: __('Such as "Monthly visit - Branch 2" or "UPS check - Head office".', 'serviceorder'),
+    }) }}
+    {{ fields.dropdownYesNo('is_active', item.fields['is_active']|default(1), __('Active'), {
+        helper: __('No: the plan is paused and creates no order.', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Repetition', 'serviceorder'), 'ti ti-repeat') }}
+    {{ fields.numberField('frequency', item.fields['frequency']|default(1), __('Every', 'serviceorder'), {
+        min: 1,
+        max: 365,
+        step: 1,
+    }) }}
+    {{ fields.dropdownArrayField('frequency_unit', item.fields['frequency_unit']|default('month'), units, __('Unit', 'serviceorder')) }}
+    {{ fields.dateField('date_start', item.fields['date_start'], __('First visit', 'serviceorder'), {
+        required: true,
+        helper: __('The next dates follow from this one: monthly on the 10th, every week on Tuesday...', 'serviceorder'),
+    }) }}
+    {{ fields.htmlField('visit_time', '<input type="time" class="form-control" name="visit_time" required value="' ~ (item.fields['visit_time']|default('09:00'))|e('html_attr') ~ '">', __('Time of the visit', 'serviceorder')) }}
+    {{ fields.numberField('duration_planned', item.fields['duration_planned'], __('Duration (min)', 'serviceorder'), {
+        min: 5,
+        max: 1440,
+        step: 5,
+    }) }}
+    {{ fields.dropdownYesNo('skip_weekend', item.fields['skip_weekend']|default(1), __('Saturday and Sunday move to Monday', 'serviceorder')) }}
+    {{ fields.numberField('days_ahead', item.fields['days_ahead']|default(7), __('Create the order how many days before', 'serviceorder'), {
+        min: 0,
+        max: 90,
+        step: 1,
+        helper: __('The order and the visit appear in the agenda and in the Planning these days before the date, and the customer gets the e-mail of the scheduled visit.', 'serviceorder'),
+    }) }}
+    {{ fields.dateField('date_end', item.fields['date_end'], __('End date (optional)', 'serviceorder'), {
+        clearable: true,
+        helper: __('Empty: no end. Contract or season that ends on a date: no order after it.', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Service', 'serviceorder'), 'ti ti-tool') }}
+    {{ fields.dropdownField('User', 'users_id_tech', item.fields['users_id_tech'], __('Technician'), {
+        entity: item.fields['entities_id'],
+        right: 'own_ticket',
+    }) }}
+    {{ fields.dropdownField('Group', 'groups_id_tech', item.fields['groups_id_tech'], __('Group in charge'), {
+        entity: item.fields['entities_id'],
+        condition: {'is_assign': 1},
+    }) }}
+    {{ fields.dropdownField('GlpiPlugin\\Serviceorder\\Checklist', 'plugin_serviceorder_checklists_id', item.fields['plugin_serviceorder_checklists_id']|default(0), __('Checklist (type of service)', 'serviceorder'), {
+        entity: item.fields['entities_id'],
+        condition: {'is_active': 1},
+        helper: __('The visit comes with these items to tick on site (toner, UPS, backup...).', 'serviceorder'),
+    }) }}
+    {{ fields.textareaField('description', item.fields['description'], __('What to do', 'serviceorder'), {
+        rows: 4,
+        full_width: true,
+        helper: __('Goes to the reported problem of each order, after "Preventive visit: name of the plan".', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Customer and place', 'serviceorder'), 'ti ti-map-pin') }}
+    {{ fields.dropdownField('Location', 'locations_id', item.fields['locations_id'], 'Location'|itemtype_name, {
+        entity: item.fields['entities_id'],
+    }) }}
+    {{ fields.textareaField('address', item.fields['address'], __('Service address', 'serviceorder'), {
+        rows: 2,
+        helper: __('Street, number, town. Empty = address of the location (Setup > Dropdowns > Locations).', 'serviceorder'),
+    }) }}
+    {{ fields.dropdownField('User', 'users_id_customer', item.fields['users_id_customer'], __('Customer (user)', 'serviceorder'), {
+        entity: item.fields['entities_id'],
+        right: 'all',
+        helper: __('Optional. Who receives the technician: gets the e-mails and signs the visit report.', 'serviceorder'),
+    }) }}
+
+    {{ fields.smallTitle(__('Equipment (optional)', 'serviceorder'), 'ti ti-device-laptop') }}
+    {{ fields.dropdownItemsFromItemtypes('items_id', __('Asset of GLPI', 'serviceorder'), {
+        itemtypes: equipment_types,
+        itemtype_name: 'itemtype',
+        items_id_name: 'items_id',
+        default_itemtype: item.fields['itemtype']|default(0),
+        default_items_id: item.fields['items_id']|default(-1),
+        entity_restrict: item.fields['entities_id'],
+    }) }}
+    {{ fields.textareaField('comment', item.fields['comment'], __('Internal notes', 'serviceorder'), {
+        rows: 3,
+        full_width: true,
+    }) }}
+{% endblock %}

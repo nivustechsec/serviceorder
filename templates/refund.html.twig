@@ -1,0 +1,165 @@
+{#
+ # Service Order plugin for GLPI - refund page: km × value + expenses of the visits of a month, per technician.
+ # @license GPL-3.0-or-later
+ #}
+<div class="container-fluid so-refund">
+    <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+        <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2">
+            <div>
+                <label class="form-label mb-1" for="so_period">{{ __('Month', 'serviceorder') }}</label>
+                <input type="month" class="form-control" id="so_period" name="period" value="{{ period }}" required>
+            </div>
+            {% if all %}
+                <div>
+                    <label class="form-label mb-1" for="so_tech">{{ __('Technician') }}</label>
+                    <select class="form-select" id="so_tech" name="users_id">
+                        <option value="0">{{ __('All technicians', 'serviceorder') }}</option>
+                        {% for tid, tname in technicians %}
+                            <option value="{{ tid }}" {{ tid == users_id ? 'selected' : '' }}>{{ tname }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            {% endif %}
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Apply', 'serviceorder') }}</button>
+        </form>
+        <div class="btn-group flex-wrap" role="group" aria-label="{{ __('Month', 'serviceorder') }}">
+            {% for m in months %}
+                <a class="btn {{ m.active ? 'btn-secondary' : 'btn-outline-secondary' }}" href="{{ m.url }}">{{ m.label }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="form-hint mb-3">{{ __('Visits checked out in the month: km driven × value of the km saved at the check-out, plus the expenses of the visit. An expense added later to a visit already paid stays pending for a new refund.', 'serviceorder') }}</div>
+
+    {% if people is empty %}
+        <div class="alert alert-info"><i class="ti ti-info-circle"></i> {{ __('No visit checked out in %s.', 'serviceorder')|format(period_label) }}</div>
+    {% endif %}
+
+    {% for p in people %}
+        <div class="card mb-4">
+            <div class="card-header d-flex flex-wrap align-items-center gap-2">
+                <h3 class="card-title m-0"><i class="ti ti-user me-2"></i>{{ p.technician }} · {{ p.period_label }}</h3>
+                {% if p.has_pending %}
+                    <span class="badge bg-orange text-white">{{ __('Pending: %s', 'serviceorder')|format(p.totals.pending) }}</span>
+                {% elseif p.lines is not empty %}
+                    <span class="badge bg-green text-white"><i class="ti ti-check me-1"></i>{{ __('Paid', 'serviceorder') }}</span>
+                {% endif %}
+                {% if p.totals.missing > 0 %}
+                    <span class="badge bg-red-lt" title="{{ __('Expenses without a picture or PDF of the receipt', 'serviceorder') }}"><i class="ti ti-receipt-off me-1"></i>{{ _n('%d without receipt', '%d without receipt', p.totals.missing, 'serviceorder')|format(p.totals.missing) }}</span>
+                {% endif %}
+                <a class="btn btn-outline-secondary btn-sm ms-auto" href="{{ p.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf me-1"></i>{{ __('PDF for the finance team', 'serviceorder') }}</a>
+            </div>
+            <div class="card-body">
+                <div class="row g-3 mb-3">
+                    {% for tile in [
+                        {label: __('Visits', 'serviceorder'), value: p.totals.visits, icon: 'ti-map-pin-check'},
+                        {label: __('Km driven', 'serviceorder'), value: p.totals.km, icon: 'ti-route', hint: p.km_rate ? __('current value: %s per km', 'serviceorder')|format(p.km_rate) : __('Set the value of the km in the settings.', 'serviceorder')},
+                        {label: __('Km value', 'serviceorder'), value: p.totals.km_cost, icon: 'ti-car'},
+                        {label: __('Expenses', 'serviceorder'), value: p.totals.expense, icon: 'ti-receipt'},
+                        {label: __('Total of the month', 'serviceorder'), value: p.totals.total, icon: 'ti-cash', hint: __('Paid %1$s · pending %2$s', 'serviceorder')|format(p.totals.paid, p.totals.pending)},
+                    ] %}
+                        <div class="col-6 col-md-4 col-xl">
+                            <div class="border rounded p-2 h-100">
+                                <div class="text-secondary small"><i class="ti {{ tile.icon }} me-1"></i>{{ tile.label }}</div>
+                                <div class="fs-2 fw-bold">{{ tile.value }}</div>
+                                {% if tile.hint is defined %}<div class="text-secondary small">{{ tile.hint }}</div>{% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover card-table so-stack-table">
+                        <thead>
+                            <tr>
+                                <th>{{ __('Check-out', 'serviceorder') }}</th>
+                                <th>{{ __('Order', 'serviceorder') }}</th>
+                                <th class="text-end">{{ __('Km', 'serviceorder') }}</th>
+                                <th class="text-end">{{ __('Km value', 'serviceorder') }}</th>
+                                <th>{{ __('Expenses', 'serviceorder') }}</th>
+                                <th class="text-end">{{ __('Total') }}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for l in p.lines %}
+                                <tr>
+                                    <td data-label="{{ __('Check-out', 'serviceorder')|e('html_attr') }}" class="text-nowrap"><a href="{{ l.visit_url }}">{{ l.date }}</a></td>
+                                    <td data-label="{{ __('Order', 'serviceorder')|e('html_attr') }}"><a href="{{ l.order_url }}">{{ l.order }}</a>{% if l.customer %}<div class="text-secondary small">{{ l.customer }}</div>{% endif %}</td>
+                                    <td data-label="{{ __('Km', 'serviceorder')|e('html_attr') }}" class="text-end text-nowrap">{{ l.km_display }}</td>
+                                    <td data-label="{{ __('Km value', 'serviceorder')|e('html_attr') }}" class="text-end text-nowrap">
+                                        <span>{{ l.km_cost_display }}
+                                        {% if l.km > 0 %}<div class="small {{ l.km_paid ? 'text-success' : 'text-warning' }}">{{ l.km_paid ? __('paid', 'serviceorder') : __('pending', 'serviceorder') }}</div>{% endif %}</span>
+                                    </td>
+                                    <td class="so-stack-block" data-label="{{ __('Expenses', 'serviceorder')|e('html_attr') }}">
+                                        {% for e in l.expenses %}
+                                            <div class="d-flex flex-wrap align-items-center gap-1 small">
+                                                <span>{{ e.type_label }}{% if e.note %} · {{ e.note }}{% endif %}:</span>
+                                                <b>{{ e.amount_display }}</b>
+                                                {% if e.has_receipt %}
+                                                    <a href="{{ e.receipt_url }}" target="_blank" rel="noopener" title="{{ __('Receipt', 'serviceorder') }}"><i class="ti {{ e.receipt_pdf ? 'ti-file-type-pdf' : 'ti-photo' }}"></i></a>
+                                                {% else %}
+                                                    <span class="badge bg-red-lt">{{ __('no receipt', 'serviceorder') }}</span>
+                                                {% endif %}
+                                                <span class="{{ e.refunded ? 'text-success' : 'text-warning' }}">{{ e.refunded ? __('paid', 'serviceorder') : __('pending', 'serviceorder') }}</span>
+                                            </div>
+                                        {% else %}
+                                            <span class="text-secondary">—</span>
+                                        {% endfor %}
+                                    </td>
+                                    <td data-label="{{ __('Total')|e('html_attr') }}" class="text-end text-nowrap fw-bold">{{ l.total_display }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                        <tfoot>
+                            <tr class="fw-bold">
+                                <td colspan="2">{{ __('Total', 'serviceorder') }}</td>
+                                <td data-label="{{ __('Km', 'serviceorder')|e('html_attr') }}" class="text-end text-nowrap">{{ p.totals.km }}</td>
+                                <td data-label="{{ __('Km value', 'serviceorder')|e('html_attr') }}" class="text-end text-nowrap">{{ p.totals.km_cost }}</td>
+                                <td data-label="{{ __('Expenses', 'serviceorder')|e('html_attr') }}">{{ p.totals.expense }}</td>
+                                <td data-label="{{ __('Total')|e('html_attr') }}" class="text-end text-nowrap">{{ p.totals.total }}</td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+                {% if p.truncated %}
+                    <div class="form-hint">{{ __('Too many visits in the month: only the first ones are listed.', 'serviceorder') }}</div>
+                {% endif %}
+
+                {% if p.refunds is not empty %}
+                    <h4 class="mt-3"><i class="ti ti-history me-1"></i>{{ __('Refunds paid in this month', 'serviceorder') }}</h4>
+                    <ul class="list-unstyled mb-0">
+                        {% for r in p.refunds %}
+                            <li class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                                <span class="badge bg-green-lt">{{ r.total }}</span>
+                                <span>{{ __('Paid on %1$s by %2$s', 'serviceorder')|format(r.date, r.by ?: '—') }} · {{ __('km %1$s + expenses %2$s', 'serviceorder')|format(r.km, r.expense) }}</span>
+                                {% if r.comment %}<span class="text-secondary">— {{ r.comment }}</span>{% endif %}
+                                <a href="{{ r.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf"></i> PDF</a>
+                                {% if can_pay %}
+                                    <form method="post" action="{{ action }}" class="d-inline" onsubmit="return confirm('{{ __('Undo this refund? Its visits and expenses become pending again.', 'serviceorder')|e('js') }}');">
+                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                        <input type="hidden" name="period" value="{{ p.period }}">
+                                        <input type="hidden" name="refunds_id" value="{{ r.id }}">
+                                        <button type="submit" name="undo" value="1" class="btn btn-ghost-danger btn-sm"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Undo', 'serviceorder') }}</button>
+                                    </form>
+                                {% endif %}
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+            </div>
+            {% if can_pay and p.has_pending %}
+                <div class="card-footer">
+                    <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        <input type="hidden" name="period" value="{{ p.period }}">
+                        <input type="hidden" name="users_id" value="{{ p.users_id }}">
+                        <input type="text" class="form-control w-auto flex-grow-1" name="comment" maxlength="1000" placeholder="{{ __('Note (optional): PIX on 05/01, payroll...', 'serviceorder') }}">
+                        <button type="submit" name="pay" value="1" class="btn btn-success" onclick="return confirm('{{ __('Mark %s as paid?', 'serviceorder')|format(p.totals.pending)|e('js') }}');">
+                            <i class="ti ti-cash me-1"></i>{{ __('Mark %s as paid', 'serviceorder')|format(p.totals.pending) }}
+                        </button>
+                    </form>
+                </div>
+            {% endif %}
+        </div>
+    {% endfor %}
+</div>

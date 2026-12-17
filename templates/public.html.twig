@@ -1,0 +1,243 @@
+{#
+ # Service Order plugin for GLPI - customer page (no GLPI account).
+ # @license GPL-3.0-or-later
+ #}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <title>{{ found ? os.number ~ ' — ' ~ os.company.name : __('Service order', 'serviceorder') }}</title>
+    <link rel="stylesheet" href="{{ css }}">
+</head>
+<body>
+<main class="so-page">
+{% if not found %}
+    <section class="so-card so-center">
+        <h1>{{ __('Order not found', 'serviceorder') }}</h1>
+        <p>{{ __('The link is invalid or the order is no longer available. Contact the company that sent it.', 'serviceorder') }}</p>
+    </section>
+{% else %}
+    <header class="so-head" style="background: {{ os.company.color }}">
+        <div class="so-brand">
+            {% if os.company.logo %}<img class="so-logo" src="{{ os.company.logo }}" alt="{{ os.company.name }}">{% endif %}
+            <div>
+            <div class="so-company">{{ os.company.name }}</div>
+            {% if os.company.phone or os.company.email %}
+                <div class="so-muted">{{ os.company.phone }}{% if os.company.phone and os.company.email %} · {% endif %}{{ os.company.email }}</div>
+            {% endif %}
+            </div>
+        </div>
+        <div class="so-number">{{ os.number }}</div>
+    </header>
+
+    {% if locked %}
+        <section class="so-card so-gate">
+            <div class="so-status" style="--so-color: {{ os.status_color }}">
+                <span class="so-dot"></span> {{ os.status_label }}
+            </div>
+            {% if gate.email == '' %}
+                <h2>{{ __('Protected order', 'serviceorder') }}</h2>
+                <p>{{ __('To protect your data, the details of the order are shown only after a code sent by e-mail, and this order has no e-mail registered. Contact the company to see the details.', 'serviceorder') }}</p>
+                {% if os.company.whatsapp or os.company.phone %}
+                    <p class="so-muted">{{ [os.company.phone, os.company.whatsapp ? 'WhatsApp ' ~ os.company.whatsapp : '']|filter(v => v)|join(' · ') }}</p>
+                {% endif %}
+            {% else %}
+                <h2>{{ __('Confirm it is you', 'serviceorder') }}</h2>
+                {% if message == 'code_error' and gate.flash %}
+                    <div class="so-alert so-error">{{ gate.flash }}</div>
+                {% elseif message == 'sent' %}
+                    <div class="so-alert so-ok">{{ __('Code sent! Check the inbox (and the spam folder) of %s.', 'serviceorder')|format(gate.email) }}</div>
+                {% endif %}
+
+                {% if gate.has_code %}
+                    <p>{{ __('Type the 6-digit code sent to %1$s. It is valid for %2$d minutes.', 'serviceorder')|format(gate.email, gate.minutes) }}</p>
+                    <form method="post" action="{{ action }}" class="so-code-form">
+                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                        <input type="hidden" name="t" value="{{ token }}">
+                        <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
+                               class="so-code-input" placeholder="000000" aria-label="{{ __('Access code', 'serviceorder') }}" autofocus>
+                        <button type="submit" name="verify_code" value="1" class="so-btn so-btn-main">{{ __('See my order', 'serviceorder') }}</button>
+                    </form>
+                {% else %}
+                    <p>{{ __('To protect your data, we send a 6-digit code to the e-mail registered in the order: %s.', 'serviceorder')|format(gate.email) }}</p>
+                {% endif %}
+
+                <form method="post" action="{{ action }}" class="so-resend">
+                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                    <input type="hidden" name="t" value="{{ token }}">
+                    {% if gate.wait > 0 %}
+                        <p class="so-muted" data-so-wait="{{ gate.wait }}">{{ __('You can ask for a new code in %s seconds.', 'serviceorder')|e|format('<span data-so-count>' ~ gate.wait ~ '</span>')|raw }}</p>
+                    {% endif %}
+                    <button type="submit" name="send_code" value="1" class="{{ gate.has_code ? 'so-link' : 'so-btn so-btn-main' }}" data-so-wait-button {{ gate.wait > 0 ? 'hidden' : '' }}>
+                        {{ gate.has_code ? __('Send a new code', 'serviceorder') : __('Send code by e-mail', 'serviceorder') }}
+                    </button>
+                </form>
+                <p class="so-muted so-small">{{ __('Not your e-mail anymore? Contact the company to update it.', 'serviceorder') }}</p>
+            {% endif %}
+        </section>
+        <script src="{{ js_public }}"></script>
+        <footer class="so-muted so-foot">{{ os.company.name }}{% if os.company.website %} · {{ os.company.website }}{% endif %}</footer>
+    {% else %}
+
+    {% if message == 'ok' %}
+        <div class="so-alert so-ok">{{ __('Thank you! Your answer was recorded.', 'serviceorder') }}</div>
+    {% elseif message == 'error' %}
+        <div class="so-alert so-error">{{ __('The answer could not be recorded. Fill in your name and try again.', 'serviceorder') }}</div>
+    {% endif %}
+
+    <section class="so-card">
+        <div class="so-status" style="--so-color: {{ os.status_color }}">
+            <span class="so-dot"></span> {{ os.status_label }}
+        </div>
+        <ol class="so-steps">
+            {% if os.pricing %}
+                {% set steps = [__('Received', 'serviceorder'), __('Quote', 'serviceorder'), __('Scheduled', 'serviceorder'), __('In progress', 'serviceorder'), __('Completed', 'serviceorder')] %}
+                {% set rank = {1: 1, 3: 2, 2: 3, 4: 4, 5: 4, 6: 5, 8: 0} %}
+            {% else %}
+                {% set steps = [__('Received', 'serviceorder'), __('Scheduled', 'serviceorder'), __('In progress', 'serviceorder'), __('Completed', 'serviceorder')] %}
+                {% set rank = {1: 1, 3: 1, 2: 2, 4: 3, 5: 3, 6: 4, 8: 0} %}
+            {% endif %}
+            {% for step in steps %}
+                <li class="{{ rank[os.status]|default(0) >= loop.index ? 'done' : '' }}">{{ step }}</li>
+            {% endfor %}
+        </ol>
+        {% if os.status == 8 %}<p class="so-muted">{{ __('This order was cancelled.', 'serviceorder') }}</p>{% endif %}
+        <dl class="so-grid">
+            <dt>{{ __('Customer', 'serviceorder') }}</dt><dd>{{ os.customer_name ?: '—' }}</dd>
+            {% if os.address %}<dt>{{ __('Address') }}</dt><dd class="so-pre">{{ os.address }}</dd>{% endif %}
+            {% if os.equipment %}<dt>{{ __('Equipment', 'serviceorder') }}</dt><dd>{{ os.equipment }}{% if os.serial %} <span class="so-muted">({{ __('S/N', 'serviceorder') }} {{ os.serial }})</span>{% endif %}</dd>{% endif %}
+            <dt>{{ __('Opening date') }}</dt><dd>{{ os.date_open }}</dd>
+            {% if os.date_done %}<dt>{{ __('Completion date', 'serviceorder') }}</dt><dd>{{ os.date_done }}</dd>{% elseif os.date_due %}<dt>{{ __('Due date', 'serviceorder') }}</dt><dd>{{ os.date_due }}</dd>{% endif %}
+            {% if os.technician %}<dt>{{ __('Technician') }}</dt><dd>{{ os.technician }}</dd>{% endif %}
+        </dl>
+    </section>
+
+    {% if os.next_visit %}
+        <section class="so-card so-next">
+            <h2>{{ __('Next visit', 'serviceorder') }}</h2>
+            {% if os.next_visit.on_the_way %}
+                <p class="so-onroute">🚗 {{ __('Technician on the way. Expected arrival around %s.', 'serviceorder')|format(os.next_visit.eta) }}</p>
+            {% endif %}
+            <p class="so-big">{{ os.next_visit.date }}</p>
+            {% if os.next_visit.tech %}<p class="so-muted">{{ __('Technician') }}: {{ os.next_visit.tech }}</p>{% endif %}
+            <p class="so-muted so-small">{{ __('If the date does not suit you, contact the company.', 'serviceorder') }}</p>
+        </section>
+    {% endif %}
+
+    {% if os.reported_defect %}
+        <section class="so-card">
+            <h2>{{ __('Reported defect', 'serviceorder') }}</h2>
+            <p class="so-pre">{{ os.reported_defect }}</p>
+        </section>
+    {% endif %}
+    {% if os.diagnosis %}
+        <section class="so-card">
+            <h2>{{ __('Technical report', 'serviceorder') }}</h2>
+            <p class="so-pre">{{ os.diagnosis }}</p>
+        </section>
+    {% endif %}
+
+    {% set done_visits = os.visits|filter(v => v.status == 3) %}
+    {% if done_visits is not empty %}
+        <section class="so-card">
+            <h2>{{ _n('Visit', 'Visits', 2, 'serviceorder') }}</h2>
+            {% for v in done_visits %}
+                <div class="so-visit">
+                    <div class="so-visit-head"><b>{{ __('Visit #%d', 'serviceorder')|format(v.rank) }}</b> · {{ v.checkin }} → {{ v.checkout }} <span class="so-muted">({{ v.on_site }})</span></div>
+                    {% if v.technician %}<div class="so-muted">{{ __('Technician') }}: {{ v.technician }}</div>{% endif %}
+                    {% if v.work_done %}<p class="so-pre">{{ v.work_done }}</p>{% endif %}
+                    {% if v.signature_name %}<div class="so-muted so-small">{{ __('Signed by %1$s on %2$s.', 'serviceorder')|format(v.signature_name, v.signature_date) }}</div>{% endif %}
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    {% if os.lines is not empty and not os.pricing %}
+        <section class="so-card">
+            <h2>{{ __('Parts and services', 'serviceorder') }}</h2>
+            <table class="so-table">
+                <thead><tr><th>{{ __('Description') }}</th><th class="r">{{ __('Qty', 'serviceorder') }}</th></tr></thead>
+                <tbody>
+                {% for line in os.lines %}
+                    <tr><td>{{ line.description }} <span class="so-tag">{{ line.type_label }}</span></td><td class="r">{{ line.qty_display }}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </section>
+    {% endif %}
+
+    {% if os.lines is not empty and os.pricing %}
+        <section class="so-card">
+            <h2>{{ __('Quote', 'serviceorder') }}</h2>
+            <table class="so-table">
+                <thead><tr><th>{{ __('Description') }}</th><th class="r">{{ __('Qty', 'serviceorder') }}</th><th class="r">{{ __('Total', 'serviceorder') }}</th></tr></thead>
+                <tbody>
+                {% for line in os.lines %}
+                    <tr><td>{{ line.description }} <span class="so-tag">{{ line.type_label }}</span></td><td class="r">{{ line.qty_display }}</td><td class="r">{{ line.total_display }}</td></tr>
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    {% if os.discount %}<tr><td colspan="2" class="r">{{ __('Discount', 'serviceorder') }}</td><td class="r">− {{ os.discount }}</td></tr>{% endif %}
+                    <tr class="so-total"><td colspan="2" class="r">{{ __('Total', 'serviceorder') }}</td><td class="r">{{ os.total }}</td></tr>
+                </tfoot>
+            </table>
+            {% if os.approval_status == 2 %}
+                <p class="so-alert so-ok">{{ __('Quote approved by %1$s on %2$s.', 'serviceorder')|format(os.approval_name, os.approval_date) }}</p>
+            {% elseif os.approval_status == 3 %}
+                <p class="so-alert so-error">{{ __('Quote rejected by %1$s on %2$s.', 'serviceorder')|format(os.approval_name, os.approval_date) }}</p>
+            {% endif %}
+        </section>
+    {% endif %}
+
+    {% if can_answer %}
+        <section class="so-card so-answer">
+            <h2>{{ __('Do you approve the quote?', 'serviceorder') }}</h2>
+            <form method="post" action="{{ action }}">
+                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                <input type="hidden" name="t" value="{{ token }}">
+                <label>{{ __('Your full name', 'serviceorder') }} *
+                    <input type="text" name="name" required maxlength="255" autocomplete="name">
+                </label>
+                <label>{{ __('Comment (optional)', 'serviceorder') }}
+                    <textarea name="comment" rows="2" maxlength="2000"></textarea>
+                </label>
+                <div class="so-sign" data-serviceorder-signature>
+                    <span>{{ __('Signature (optional)', 'serviceorder') }}</span>
+                    <canvas width="600" height="200"></canvas>
+                    <input type="hidden" name="signature" value="">
+                    <button type="button" class="so-link" data-serviceorder-signature-clear>{{ __('Clear') }}</button>
+                </div>
+                <div class="so-buttons">
+                    <button type="submit" name="answer" value="approve" class="so-btn so-btn-ok">{{ __('Approve', 'serviceorder') }}</button>
+                    <button type="submit" name="answer" value="reject" class="so-btn so-btn-no">{{ __('Reject', 'serviceorder') }}</button>
+                </div>
+            </form>
+        </section>
+    {% endif %}
+
+    {% if photos is not empty %}
+        <section class="so-card">
+            <h2>{{ _n('Photo', 'Photos', 2, 'serviceorder') }}</h2>
+            {% for group in photos %}
+                <h3 class="so-photo-stage">{{ group.label }}</h3>
+                <div class="so-photos">
+                    {% for p in group.items %}
+                        <a href="{{ p.url }}" target="_blank" rel="noopener" class="so-photo">
+                            <img src="{{ p.thumb }}" alt="{{ p.caption }}" loading="lazy">
+                            {% if p.caption %}<span>{{ p.caption }}</span>{% endif %}
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+        </section>
+    {% endif %}
+
+    <footer class="so-muted so-foot">{{ os.company.name }}{% if os.company.website %} · {{ os.company.website }}{% endif %}</footer>
+    <script src="{{ js }}"></script>
+    {% endif %}
+{% endif %}
+</main>
+</body>
+</html>

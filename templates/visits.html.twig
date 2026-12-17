@@ -1,0 +1,96 @@
+{#
+ # Service Order plugin for GLPI - "Visits" tab of an order.
+ # @license GPL-3.0-or-later
+ #}
+{% import 'components/form/fields_macros.html.twig' as fields %}
+<div class="serviceorder-visits">
+    {% if canedit %}
+        <form method="post" action="{{ form_url }}" class="card card-body mb-3">
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-md-3">
+                    <label class="form-label" for="so_visit_date">{{ __('Date and time', 'serviceorder') }}</label>
+                    <input type="datetime-local" class="form-control" id="so_visit_date" name="date_scheduled" required>
+                </div>
+                <div class="col-6 col-md-2">
+                    <label class="form-label" for="so_visit_minutes">{{ __('Duration (min)', 'serviceorder') }}</label>
+                    <input type="number" class="form-control" id="so_visit_minutes" name="duration_planned" value="{{ default_minutes }}" min="5" max="1440" step="5">
+                </div>
+                {{ fields.dropdownField('User', 'users_id_tech', default_tech, __('Technician'), {
+                    entity: order.fields['entities_id'],
+                    right: 'own_ticket',
+                    is_horizontal: false,
+                    field_class: 'col-12 col-md-4',
+                    mb: '',
+                }) }}
+                <div class="col-6 col-md-3">
+                    <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-calendar-plus me-1"></i>{{ __('Schedule visit', 'serviceorder') }}</button>
+                </div>
+            </div>
+            <div class="form-hint mt-2">{{ __('The customer and the technician get an e-mail with the date (Setup > Notifications).', 'serviceorder') }}</div>
+        </form>
+    {% elseif closed %}
+        <div class="alert alert-info"><i class="ti ti-lock"></i> {{ __('Completed or cancelled order: the visits can no longer change. Change the status to reopen it.', 'serviceorder') }}</div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-hover card-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Scheduled for', 'serviceorder') }}</th>
+                    <th>{{ __('Technician') }}</th>
+                    <th>{{ __('Check-in', 'serviceorder') }}</th>
+                    <th>{{ __('Check-out', 'serviceorder') }}</th>
+                    <th class="text-end">{{ __('On site', 'serviceorder') }}</th>
+                    <th class="text-end">{{ __('Travel', 'serviceorder') }}</th>
+                    <th>{{ __('Signed by', 'serviceorder') }}</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for v in visits %}
+                    <tr>
+                        <td class="fw-bold">{{ v.rank }}</td>
+                        <td><span class="badge" style="background: {{ v.status_color }}; color: #fff">{{ v.status_label }}</span></td>
+                        <td>{{ v.date_scheduled }}<div class="text-secondary small">{{ v.duration }}</div></td>
+                        <td>{{ v.technician }}</td>
+                        <td>{{ v.checkin ?: '—' }}{% if v.checkin_map %} <a href="{{ v.checkin_map }}" target="_blank" rel="noopener" title="{{ __('Position on the map', 'serviceorder') }}"><i class="ti ti-map-pin"></i></a>{% endif %}</td>
+                        <td>{{ v.checkout ?: '—' }}{% if v.checkout_map %} <a href="{{ v.checkout_map }}" target="_blank" rel="noopener" title="{{ __('Position on the map', 'serviceorder') }}"><i class="ti ti-map-pin"></i></a>{% endif %}</td>
+                        <td class="text-end">{{ v.on_site }}</td>
+                        <td class="text-end">{{ v.travel_km_display }}{% if v.travel_minutes > 0 %}<div class="text-secondary small">{{ v.travel_display }}</div>{% endif %}</td>
+                        <td>{{ v.signature_name ?: '—' }}</td>
+                        <td class="text-end text-nowrap">
+                            <a class="btn btn-sm btn-primary" href="{{ v.url }}"><i class="ti ti-arrow-right"></i> {{ __('Open', 'serviceorder') }}</a>
+                            <a class="btn btn-sm btn-outline-secondary" href="{{ v.report_url }}" target="_blank" rel="noopener" title="{{ __('Visit report (PDF)', 'serviceorder') }}"><i class="ti ti-file-type-pdf"></i></a>
+                            {% if canedit and v.status in [1, 4] %}
+                                <form method="post" action="{{ form_url }}" class="d-inline">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ v.id }}">
+                                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ _x('button', 'Delete permanently') }}"
+                                            onclick="return confirm('{{ __('Remove this visit?', 'serviceorder')|e('js') }}');">
+                                        <i class="ti ti-trash"></i>
+                                    </button>
+                                </form>
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr><td colspan="10" class="text-center text-muted py-4">{{ __('No visit scheduled yet.', 'serviceorder') }}</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if totals.count > 0 %}
+                <tfoot>
+                    <tr class="fw-bold">
+                        <td colspan="6" class="text-end">{{ __('Total of the order', 'serviceorder') }}</td>
+                        <td class="text-end">{{ totals.on_site }}</td>
+                        <td class="text-end">{{ totals.km }}{% if totals.travel != '—' %}<div class="text-secondary small fw-normal">{{ totals.travel }}</div>{% endif %}</td>
+                        <td colspan="2">{% if totals.expense != '—' %}{{ __('Expenses', 'serviceorder') }}: {{ totals.expense }}{% endif %}</td>
+                    </tr>
+                </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>

@@ -1,0 +1,1708 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: \n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$d of %2$d done"
+msgstr ""
+
+msgid "%1$s approved, %2$s rejected"
+msgstr ""
+
+msgid "%1$s on the way at %2$s, expected arrival around %3$s."
+msgstr ""
+
+msgid "%1$s to %2$s"
+msgstr ""
+
+msgid "%1$s to %2$s (%3$s)"
+msgstr ""
+
+msgid "%1$s: %2$s from %3$s to %4$s"
+msgstr ""
+
+msgid "%d N/A"
+msgstr ""
+
+msgid "%d overdue reminder(s) sent."
+msgstr ""
+
+msgid "%d preventive order(s) created."
+msgstr ""
+
+msgid "%s on the road"
+msgstr ""
+
+msgid "%s: the file could not be uploaded (maximum 20 MB)."
+msgstr ""
+
+msgid "%s: the photo could not be saved."
+msgstr ""
+
+msgid "A code was sent a moment ago. Wait a little before asking for another one."
+msgstr ""
+
+msgid "Access code"
+msgstr ""
+
+msgid "Access code for the service order %s"
+msgstr ""
+
+msgid "Access code sent to %1$s (customer page, IP %2$s)"
+msgstr ""
+
+msgid "Add expense"
+msgstr ""
+
+msgid "Add to the catalog"
+msgstr ""
+
+msgid "After the service"
+msgstr ""
+
+msgid "Agenda"
+msgstr ""
+
+msgid "All technicians"
+msgstr ""
+
+msgid "Amount"
+msgstr ""
+
+msgid "Answer of the customer"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Approval"
+msgstr ""
+
+msgid "Approve"
+msgstr ""
+
+msgid "Approved"
+msgstr ""
+
+msgid "Approved by"
+msgstr ""
+
+msgid "Approved/rejected by"
+msgstr ""
+
+msgid "Ask for a code sent to the e-mail of the customer before showing the order"
+msgstr ""
+
+msgid "Asset of GLPI"
+msgstr ""
+
+msgid "Attach receipt"
+msgstr ""
+
+msgid "Attach the visit report (PDF) to the order and to the ticket at check-out"
+msgstr ""
+
+msgid "Attach to the order"
+msgstr ""
+
+msgid "Attach to the order and to the ticket"
+msgstr ""
+
+msgid "Attached document"
+msgstr ""
+
+msgid "Automatic reminders"
+msgstr ""
+
+msgid "Average time to complete (days)"
+msgstr ""
+
+msgid "Before the service"
+msgstr ""
+
+msgid "Brand and model; use it for equipment that is not in GLPI."
+msgstr ""
+
+msgid "By serial number"
+msgstr ""
+
+msgid "By technician"
+msgstr ""
+
+msgid "Call"
+msgstr ""
+
+msgid "Cancel this visit?"
+msgstr ""
+
+msgid "Cancel visit"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Caption (optional)"
+msgstr ""
+
+msgid "Check-in"
+msgstr ""
+
+msgid "Check-in at %1$s by %2$s (%3$s)."
+msgstr ""
+
+msgid "Check-in recorded. Good work!"
+msgstr ""
+
+msgid "Check-out"
+msgstr ""
+
+msgid "Check-out at %1$s by %2$s, %3$s on site (%4$s)."
+msgstr ""
+
+msgid "Check-out not done: required items of the checklist are pending: %s."
+msgstr ""
+
+msgid "Check-out recorded."
+msgstr ""
+
+msgid "Checked"
+msgstr ""
+
+msgid "Checklist"
+msgstr ""
+
+msgid "Checklist %1$s: %2$d of %3$d done"
+msgstr ""
+
+msgid "Checklist (type of service)"
+msgstr ""
+
+msgid "Checklist added to the visit."
+msgstr ""
+
+msgid "Choose a technician to see the route of the day."
+msgstr ""
+
+msgid "Choose an item of the catalog or type a description."
+msgstr ""
+
+msgid "Choose at least one photo."
+msgstr ""
+
+msgid "Choose photos"
+msgstr ""
+
+msgid "Choose the date and time of the visit."
+msgstr ""
+
+msgid "Choose the date of the first visit."
+msgstr ""
+
+msgid "Choose the picture or the PDF of the receipt."
+msgstr ""
+
+msgid "Code sent! Check the inbox (and the spam folder) of %s."
+msgstr ""
+
+msgid "Comment (optional)"
+msgstr ""
+
+msgid "Comment of the customer"
+msgstr ""
+
+msgid "Company WhatsApp"
+msgstr ""
+
+msgid "Company address"
+msgstr ""
+
+msgid "Company e-mail"
+msgstr ""
+
+msgid "Company name"
+msgstr ""
+
+msgid "Company on printouts"
+msgstr ""
+
+msgid "Company phone"
+msgstr ""
+
+msgid "Completed"
+msgstr ""
+
+msgid "Completed in the period"
+msgstr ""
+
+msgid "Completed or cancelled order: the parts and services can no longer change."
+msgstr ""
+
+msgid "Completed or cancelled order: the visits and the parts can no longer change. Change the status to reopen it."
+msgstr ""
+
+msgid "Completed or cancelled order: the visits can no longer change. Change the status to reopen it."
+msgstr ""
+
+msgid "Completion date"
+msgstr ""
+
+msgid "Confirm it is you"
+msgstr ""
+
+msgid "Copy customer link"
+msgstr ""
+
+msgid "Cost of the km"
+msgstr ""
+
+msgid "Cost of the travel in the reports (km × value + expenses). Each visit keeps the value in force at its check-out. Empty or 0: no cost of the km."
+msgstr ""
+
+msgid "Create a done task on the ticket at check-out"
+msgstr ""
+
+msgid "Create the next one now"
+msgstr ""
+
+msgid "Create the order how many days before"
+msgstr ""
+
+msgid "Created by the preventive plan %1$s (visit of %2$s)."
+msgstr ""
+
+msgid "Customer"
+msgstr ""
+
+msgid "Customer (user)"
+msgstr ""
+
+msgid "Customer and place"
+msgstr ""
+
+msgid "Customer of the service order"
+msgstr ""
+
+msgid "Customer page"
+msgstr ""
+
+msgid "Customer page link"
+msgstr ""
+
+msgid "Customer page opened with the access code (IP %s)"
+msgstr ""
+
+msgid "Customer sees"
+msgstr ""
+
+msgid "Customer signature"
+msgstr ""
+
+msgid "Customer told that you are on the way."
+msgstr ""
+
+msgid "Date"
+msgstr ""
+
+msgid "Date and time"
+msgstr ""
+
+msgid "Date of the visit"
+msgstr ""
+
+msgid "Days ahead"
+msgstr ""
+
+msgid "Days late"
+msgstr ""
+
+msgid "Days overdue"
+msgstr ""
+
+msgid "Default visit duration (minutes)"
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Diagnosis"
+msgstr ""
+
+msgid "Discount"
+msgstr ""
+
+msgid "Discount on the order"
+msgstr ""
+
+msgid "Do you approve the quote?"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "Due date"
+msgstr ""
+
+msgid "Duration (min)"
+msgstr ""
+
+msgid "Duration = time on site, with the work done, the times and the travel. The time goes into the ticket (duration, costs, statistics). Editing the visit later updates the same task."
+msgstr ""
+
+msgid "During the service"
+msgstr ""
+
+msgid "Empty = address of the location: %s"
+msgstr ""
+
+msgid "Empty = name in the catalog"
+msgstr ""
+
+msgid "Empty: no end. Contract or season that ends on a date: no order after it."
+msgstr ""
+
+msgid "End date (optional)"
+msgstr ""
+
+msgid "Ended"
+msgstr ""
+
+msgid "Equipment"
+msgstr ""
+
+msgid "Equipment (description)"
+msgstr ""
+
+msgid "Equipment (optional)"
+msgstr ""
+
+msgid "Event"
+msgstr ""
+
+msgid "Every"
+msgstr ""
+
+msgid "Every %d days"
+msgstr ""
+
+msgid "Every %d months"
+msgstr ""
+
+msgid "Every %d weeks"
+msgstr ""
+
+msgid "Every day"
+msgstr ""
+
+msgid "Every month"
+msgstr ""
+
+msgid "Every new visit of this order comes with these items to tick on site."
+msgstr ""
+
+msgid "Every week"
+msgstr ""
+
+msgid "Expected arrival"
+msgstr ""
+
+msgid "Expected arrival (technician on the way)"
+msgstr ""
+
+msgid "Expected for"
+msgstr ""
+
+msgid "Expense added."
+msgstr ""
+
+msgid "Expenses"
+msgstr ""
+
+msgid "Expenses and receipts"
+msgstr ""
+
+msgid "Expenses without a picture or PDF of the receipt"
+msgstr ""
+
+msgid "Export CSV"
+msgstr ""
+
+msgid "Field service"
+msgstr ""
+
+msgid "Field visit #%1$d of %2$s"
+msgstr ""
+
+msgid "Field visits"
+msgstr ""
+
+msgid "Finish (check-out)"
+msgstr ""
+
+msgid "First visit"
+msgstr ""
+
+msgid "Follow your order"
+msgstr ""
+
+msgid "Follow your order:"
+msgstr ""
+
+msgid "Footer of the 80 mm receipt"
+msgstr ""
+
+msgid "Frequency"
+msgstr ""
+
+msgid "From"
+msgstr ""
+
+msgid "From check-in to check-out"
+msgstr ""
+
+msgid "From opening to completion"
+msgstr ""
+
+msgid "From previous days, not finished"
+msgstr ""
+
+msgid "From the catalog"
+msgstr ""
+
+msgid "Fuel"
+msgstr ""
+
+msgid "GPS off in the settings"
+msgstr ""
+
+msgid "GPS ±%d m"
+msgstr ""
+
+msgid "Generated on %s"
+msgstr ""
+
+msgid "Getting the location…"
+msgstr ""
+
+msgid "Give the plan a name, such as \"Monthly visit - Branch 2\"."
+msgstr ""
+
+msgid "Goes to the reported problem of each order, after \"Preventive visit: name of the plan\"."
+msgstr ""
+
+msgid "Group in charge of the service order"
+msgstr ""
+
+msgid "Header note"
+msgstr ""
+
+msgid "Hello %1$s! This is %2$s, technician of the service order %3$s. I am on my way, expected arrival around %4$s.\nFollow it up here: %5$s"
+msgstr ""
+
+msgid "Hello %1$s! Your service order %2$s is now: %3$s.\nFollow it up here: %4$s"
+msgstr ""
+
+msgid "I arrived (check-in)"
+msgstr ""
+
+msgid "If the date does not suit you, contact the company."
+msgstr ""
+
+msgid "If you did not ask for it, ignore this message: nobody can see the order without the code."
+msgstr ""
+
+msgid "In progress"
+msgstr ""
+
+msgid "Internal"
+msgstr ""
+
+msgid "Internal notes"
+msgstr ""
+
+msgid "Invalid color, use the #RRGGBB format."
+msgstr ""
+
+msgid "Invalid email address."
+msgstr ""
+
+msgid "Items"
+msgstr ""
+
+msgid "Items the technician ticks on site. Required items must be answered before the check-out."
+msgstr ""
+
+msgid "Km"
+msgstr ""
+
+msgid "Km %1$s + expenses %3$s · current value: %2$s per km"
+msgstr ""
+
+msgid "Km already paid back to the technician"
+msgstr ""
+
+msgid "Km driven"
+msgstr ""
+
+msgid "Km value"
+msgstr ""
+
+msgid "Last 30 days"
+msgstr ""
+
+msgid "Last month"
+msgstr ""
+
+msgid "Last visit"
+msgstr ""
+
+msgid "Last visit created"
+msgstr ""
+
+msgid "Last visit created: %s"
+msgstr ""
+
+msgid "Limit of %d expenses per visit reached."
+msgstr ""
+
+msgid "Limit of %d photos per order reached."
+msgstr ""
+
+msgid "Link to the order in GLPI"
+msgstr ""
+
+msgid "Lodging"
+msgstr ""
+
+msgid "Logo"
+msgstr ""
+
+msgid "Logo and color"
+msgstr ""
+
+msgid "Main color"
+msgstr ""
+
+msgid "Map"
+msgstr ""
+
+msgid "Map link of the address"
+msgstr ""
+
+msgid "Mark %s as paid"
+msgstr ""
+
+msgid "Mark %s as paid?"
+msgstr ""
+
+msgid "Mark as paid"
+msgstr ""
+
+msgid "Meal"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Most used parts and services (completed orders)"
+msgstr ""
+
+msgid "N/A"
+msgstr ""
+
+msgid "Name of who signs"
+msgstr ""
+
+msgid "Never shown to the customer."
+msgstr ""
+
+msgid "New service order"
+msgstr ""
+
+msgid "New service order for this equipment"
+msgstr ""
+
+msgid "New service order from this ticket"
+msgstr ""
+
+msgid "New service order from this ticket (field visit)"
+msgstr ""
+
+msgid "Next dates:"
+msgstr ""
+
+msgid "Next day"
+msgstr ""
+
+msgid "Next visit"
+msgstr ""
+
+msgid "Next visit: %1$s with %2$s"
+msgstr ""
+
+msgid "Next visit: %s"
+msgstr ""
+
+msgid "Next visits (7 days)"
+msgstr ""
+
+msgid "No customer e-mail: the customer page asks for a code sent by e-mail, so the customer will only see the number and the status. Fill in the e-mail of the customer."
+msgstr ""
+
+msgid "No date ahead: the plan reached its end date."
+msgstr ""
+
+msgid "No line yet."
+msgstr ""
+
+msgid "No order completed in the period."
+msgstr ""
+
+msgid "No order created by this plan yet. The automatic action creates the order of each date some days before it, or use \"Create the next one now\"."
+msgstr ""
+
+msgid "No order created: the plan has no date ahead."
+msgstr ""
+
+msgid "No order in the period."
+msgstr ""
+
+msgid "No order past its deadline."
+msgstr ""
+
+msgid "No photos yet."
+msgstr ""
+
+msgid "No service order for this ticket."
+msgstr ""
+
+msgid "No visit checked out in %s."
+msgstr ""
+
+msgid "No visit on this day."
+msgstr ""
+
+msgid "No visit scheduled"
+msgstr ""
+
+msgid "No visit scheduled for the next 7 days."
+msgstr ""
+
+msgid "No visit scheduled yet."
+msgstr ""
+
+msgid "No: the plan is paused and creates no order."
+msgstr ""
+
+msgid "Not requested"
+msgstr ""
+
+msgid "Not your e-mail anymore? Contact the company to update it."
+msgstr ""
+
+msgid "Note (optional)"
+msgstr ""
+
+msgid "Note (optional): PIX on 05/01, payroll..."
+msgstr ""
+
+msgid "Nothing pending to pay in this month."
+msgstr ""
+
+msgid "Notifications are disabled in GLPI: no reminder sent."
+msgstr ""
+
+msgid "Number"
+msgstr ""
+
+msgid "On hold"
+msgstr ""
+
+msgid "On site"
+msgstr ""
+
+msgid "On the phone, the receipt can be photographed right away. The expenses go into the refund of the technician of the visit."
+msgstr ""
+
+msgid "On the way"
+msgstr ""
+
+msgid "On the way + WhatsApp"
+msgstr ""
+
+msgid "On the way since %1$s · arrival around %2$s"
+msgstr ""
+
+msgid "One item per line. Start the line with * for a required item: the check-out of the visit waits for it to be done or marked as not applicable."
+msgstr ""
+
+msgid "Only a visit still to happen can be moved in the planning."
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Open in the map"
+msgstr ""
+
+msgid "Open orders now"
+msgstr ""
+
+msgid "Open the PDF"
+msgstr ""
+
+msgid "Open the order"
+msgstr ""
+
+msgid "Open visit"
+msgstr ""
+
+msgid "Opened in the period"
+msgstr ""
+
+msgid "Opened on %s"
+msgstr ""
+
+msgid "Optional. For example: responsibility for data backup, rules of the service. Empty prints no terms."
+msgstr ""
+
+msgid "Optional. Name, phone and e-mail are copied from the user when left blank."
+msgstr ""
+
+msgid "Optional. Who receives the technician: gets the e-mails and signs the visit report."
+msgstr ""
+
+msgid "Order"
+msgstr ""
+
+msgid "Order %1$s created by hand for %2$s."
+msgstr ""
+
+msgid "Order %1$s created for %2$s."
+msgstr ""
+
+msgid "Order %s created with its visit."
+msgstr ""
+
+msgid "Order not found"
+msgstr ""
+
+msgid "Order without linked asset, found by the serial number"
+msgstr ""
+
+msgid "Orders"
+msgstr ""
+
+msgid "Orders completed"
+msgstr ""
+
+msgid "Orders created"
+msgstr ""
+
+msgid "Orders created: %d"
+msgstr ""
+
+msgid "Orders opened"
+msgstr ""
+
+msgid "Other"
+msgstr ""
+
+msgid "Overdue"
+msgstr ""
+
+msgid "Overdue reminder sent to the team."
+msgstr ""
+
+msgid "PAID"
+msgstr ""
+
+msgid "PDF for the finance team"
+msgstr ""
+
+msgid "PDF with the order, the times on site, the travel, the work done, the parts used, the photos taken during the visit and the signature."
+msgstr ""
+
+msgid "PNG, JPG, WEBP or GIF up to 2 MB. Reduced to at most 800 x 300 px. A transparent PNG looks best."
+msgstr ""
+
+msgid "Paid"
+msgstr ""
+
+msgid "Paid %1$s · pending %2$s"
+msgstr ""
+
+msgid "Paid back"
+msgstr ""
+
+msgid "Paid on %1$s by %2$s"
+msgstr ""
+
+msgid "Parking"
+msgstr ""
+
+msgid "Part"
+msgstr ""
+
+msgid "Parts and services"
+msgstr ""
+
+msgid "Parts and services of the order"
+msgstr ""
+
+msgid "Paused"
+msgstr ""
+
+msgid "Paused plan: no order is created. When it is active again, it continues from the next date still to come (the missed dates are skipped)."
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgid "Pending: %s"
+msgstr ""
+
+msgid "Per km"
+msgstr ""
+
+msgid "Period"
+msgstr ""
+
+msgid "Photos are reduced before sending (at most 1600 px). Up to %d photos per order. Location and other camera data are removed."
+msgstr ""
+
+msgid "Plan"
+msgstr ""
+
+msgid "Plan %s: the order could not be created."
+msgstr ""
+
+msgid "Planned duration of the visit"
+msgstr ""
+
+msgid "Position on the map"
+msgstr ""
+
+msgid "Preventive plan: %s"
+msgstr ""
+
+msgid "Preventive visit: %s"
+msgstr ""
+
+msgid "Preventive visits: creates the service orders of the preventive plans"
+msgstr ""
+
+msgid "Preview 80 mm"
+msgstr ""
+
+msgid "Preview A4"
+msgstr ""
+
+msgid "Previous day"
+msgstr ""
+
+msgid "Print"
+msgstr ""
+
+msgid "Print A4"
+msgstr ""
+
+msgid "Printout texts"
+msgstr ""
+
+msgid "Problem"
+msgstr ""
+
+msgid "Protected order"
+msgstr ""
+
+msgid "Qty"
+msgstr ""
+
+msgid "Quantity"
+msgstr ""
+
+msgid "Quote"
+msgstr ""
+
+msgid "Quote approval rate"
+msgstr ""
+
+msgid "Quote approved by %1$s on %2$s."
+msgstr ""
+
+msgid "Quote approved by the customer"
+msgstr ""
+
+msgid "Quote approved by the customer (%1$s, IP %2$s)"
+msgstr ""
+
+msgid "Quote rejected by %1$s on %2$s."
+msgstr ""
+
+msgid "Quote rejected by the customer"
+msgstr ""
+
+msgid "Quote rejected by the customer (%1$s, IP %2$s)"
+msgstr ""
+
+msgid "Quote waiting for approval"
+msgstr ""
+
+msgid "Receipt"
+msgstr ""
+
+msgid "Receipt (picture or PDF)"
+msgstr ""
+
+msgid "Receipt 80 mm"
+msgstr ""
+
+msgid "Receipt attached."
+msgstr ""
+
+msgid "Receipts"
+msgstr ""
+
+msgid "Receipts in PDF are kept in GLPI, in the visit: open them there."
+msgstr ""
+
+msgid "Received"
+msgstr ""
+
+msgid "Received by"
+msgstr ""
+
+msgid "Recommended. Whoever gets the link only sees the order after typing the code received at the e-mail registered in the order. Orders without e-mail show only the number and the status. Requires the e-mail sending of GLPI configured (Setup > Notifications)."
+msgstr ""
+
+msgid "Record the location (GPS) of the technician at check-in and check-out"
+msgstr ""
+
+msgid "Recorded by %s"
+msgstr ""
+
+msgid "Recurring problem? %1$d service orders for this equipment in the last %2$d days."
+msgstr ""
+
+msgid "Refund %1$s - %2$s"
+msgstr ""
+
+msgid "Refund of the technicians"
+msgstr ""
+
+msgid "Refund of travel expenses"
+msgstr ""
+
+msgid "Refund recorded as paid. Its visits and expenses can no longer change."
+msgstr ""
+
+msgid "Refund undone: its visits and expenses are pending again."
+msgstr ""
+
+msgid "Refunds paid in this month"
+msgstr ""
+
+msgid "Reject"
+msgstr ""
+
+msgid "Rejected"
+msgstr ""
+
+msgid "Reminder: service order overdue"
+msgstr ""
+
+msgid "Reminders are sent by the automatic action \"serviceorderreminders\" (every hour, from 8 a.m. to 8 p.m.) through the notifications of GLPI. Texts and recipients: Setup > Notifications."
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Remove checklist"
+msgstr ""
+
+msgid "Remove logo"
+msgstr ""
+
+msgid "Remove the expense"
+msgstr ""
+
+msgid "Remove this expense and its receipt?"
+msgstr ""
+
+msgid "Remove this line?"
+msgstr ""
+
+msgid "Remove this photo?"
+msgstr ""
+
+msgid "Remove this signature"
+msgstr ""
+
+msgid "Remove this visit?"
+msgstr ""
+
+msgid "Repetition"
+msgstr ""
+
+msgid "Replace receipt"
+msgstr ""
+
+msgid "Report"
+msgstr ""
+
+msgid "Report of visit #%d attached."
+msgstr ""
+
+msgid "Reported defect"
+msgstr ""
+
+msgid "Reports"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Required before the check-out"
+msgstr ""
+
+msgid "Revenue"
+msgstr ""
+
+msgid "Revenue (completed)"
+msgstr ""
+
+msgid "Route of the day"
+msgstr ""
+
+msgid "Route of the day (stops %1$d to %2$d)"
+msgstr ""
+
+msgid "S/N"
+msgstr ""
+
+msgid "Saturday and Sunday move to Monday"
+msgstr ""
+
+msgid "Save and leave (check-out)"
+msgstr ""
+
+msgid "Saves the plan and creates now the order and the visit of the next date, without waiting for the days ahead."
+msgstr ""
+
+msgid "Schedule again"
+msgstr ""
+
+msgid "Schedule visit"
+msgstr ""
+
+msgid "Schedule visits in the Visits tab of each order."
+msgstr ""
+
+msgid "Scheduled"
+msgstr ""
+
+msgid "Scheduled for"
+msgstr ""
+
+msgid "Scheduling a visit, the check-in and the check-out change the status by themselves."
+msgstr ""
+
+msgid "See all technicians"
+msgstr ""
+
+msgid "See my order"
+msgstr ""
+
+msgid "Send"
+msgstr ""
+
+msgid "Send a new code"
+msgstr ""
+
+msgid "Send a picture (JPG, PNG, WEBP) or a PDF of the receipt."
+msgstr ""
+
+msgid "Send code by e-mail"
+msgstr ""
+
+msgid "Service"
+msgstr ""
+
+msgid "Service address"
+msgstr ""
+
+msgid "Service order"
+msgstr ""
+
+msgid "Service order completed"
+msgstr ""
+
+msgid "Service order reminders"
+msgstr ""
+
+msgid "Service order reminders (overdue orders)"
+msgstr ""
+
+msgid "Service order reports"
+msgstr ""
+
+msgid "Service order settings"
+msgstr ""
+
+msgid "Service orders"
+msgstr ""
+
+msgid "Set the value of the km in the settings to add the cost of the km."
+msgstr ""
+
+msgid "Set the value of the km in the settings."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Short line under the company data, e.g. opening hours."
+msgstr ""
+
+msgid "Showing the last %d orders. Search the list of orders by the plan to see all."
+msgstr ""
+
+msgid "Shown on the A4 order, the 80 mm receipt and the customer page. Empty fields use the data of the entity of the order."
+msgstr ""
+
+msgid "Shown to the customer and printed in the visit report."
+msgstr ""
+
+msgid "Sign with the finger, a pen or the mouse, then save."
+msgstr ""
+
+msgid "Signature"
+msgstr ""
+
+msgid "Signature (optional)"
+msgstr ""
+
+msgid "Signature of who received the service"
+msgstr ""
+
+msgid "Signed by"
+msgstr ""
+
+msgid "Signed by %1$s on %2$s."
+msgstr ""
+
+msgid "Stage"
+msgstr ""
+
+msgid "Street, number, town. Empty = address of the location (Setup > Dropdowns > Locations)."
+msgstr ""
+
+msgid "Subtotal"
+msgstr ""
+
+msgid "Such as \"Monthly visit - Branch 2\" or \"UPS check - Head office\"."
+msgstr ""
+
+msgid "Sum of the lines of the Quote tab minus the discount."
+msgstr ""
+
+msgid "Summary of the service for the customer and the printout. The work of each visit goes in the visit."
+msgstr ""
+
+msgid "Take photo"
+msgstr ""
+
+msgid "Task added to ticket %1$d for visit #%2$d (%3$s)."
+msgstr ""
+
+msgid "Task added to ticket %d."
+msgstr ""
+
+msgid "Tax ID (CNPJ/CPF)"
+msgstr ""
+
+msgid "Technical report"
+msgstr ""
+
+msgid "Technician in charge of the service order"
+msgstr ""
+
+msgid "Technician of the visit"
+msgstr ""
+
+msgid "Technician on the way"
+msgstr ""
+
+msgid "Technician on the way. Expected arrival around %s."
+msgstr ""
+
+msgid "Terms on the A4 order"
+msgstr ""
+
+msgid "Thank you! Your answer was recorded."
+msgstr ""
+
+msgid "The access code could not be sent to %1$s (customer page, IP %2$s): check the e-mail settings of GLPI"
+msgstr ""
+
+msgid "The answer could not be recorded. Fill in your name and try again."
+msgstr ""
+
+msgid "The browser asks the technician for permission and only gives the location on HTTPS. Inform the team: the location is personal data (LGPD)."
+msgstr ""
+
+msgid "The catalog is empty: type the line or register services and parts first."
+msgstr ""
+
+msgid "The checklist could not be added: choose a checklist with items, before answering any item."
+msgstr ""
+
+msgid "The code expired. Ask for a new one."
+msgstr ""
+
+msgid "The code is valid for %d minutes."
+msgstr ""
+
+msgid "The customer and the technician get an e-mail with the date (Setup > Notifications)."
+msgstr ""
+
+msgid "The customer approves on the customer page; record here an approval given in person or by phone."
+msgstr ""
+
+msgid "The km of this visit was already paid back to the technician and was not changed."
+msgstr ""
+
+msgid "The link is invalid or the order is no longer available. Contact the company that sent it."
+msgstr ""
+
+msgid "The logo could not be saved."
+msgstr ""
+
+msgid "The logo could not be uploaded."
+msgstr ""
+
+msgid "The logo must be a PNG, JPG, WEBP or GIF image."
+msgstr ""
+
+msgid "The logo must have at most 2 MB."
+msgstr ""
+
+msgid "The next dates follow from this one: monthly on the 10th, every week on Tuesday..."
+msgstr ""
+
+msgid "The order and the visit appear in the agenda and in the Planning these days before the date, and the customer gets the e-mail of the scheduled visit."
+msgstr ""
+
+msgid "The order is created on %s"
+msgstr ""
+
+msgid "The photos could not be sent. Check the connection and try again."
+msgstr ""
+
+msgid "The receipt could not be saved."
+msgstr ""
+
+msgid "The receipt could not be uploaded (maximum 20 MB for pictures, 10 MB for PDF)."
+msgstr ""
+
+msgid "The service is finished: complete the order"
+msgstr ""
+
+msgid "The signature could not be read and was not saved."
+msgstr ""
+
+msgid "The ticket is closed: no task was created for this visit."
+msgstr ""
+
+msgid "The time and the position of the device are recorded. The browser asks for permission."
+msgstr ""
+
+msgid "The visit comes with these items to tick on site (toner, UPS, backup...)."
+msgstr ""
+
+msgid "The visit report could not be attached."
+msgstr ""
+
+msgid "This month"
+msgstr ""
+
+msgid "This order has no e-mail address registered."
+msgstr ""
+
+msgid "This order was cancelled."
+msgstr ""
+
+msgid "This year"
+msgstr ""
+
+msgid "Ticket %s"
+msgstr ""
+
+msgid "Time"
+msgstr ""
+
+msgid "Time of the visit"
+msgstr ""
+
+msgid "Time on site"
+msgstr ""
+
+msgid "Time on site (all visits)"
+msgstr ""
+
+msgid "Time on site (min)"
+msgstr ""
+
+msgid "To"
+msgstr ""
+
+msgid "To protect your data, the details of the order are shown only after a code sent by e-mail, and this order has no e-mail registered. Contact the company to see the details."
+msgstr ""
+
+msgid "To protect your data, we send a 6-digit code to the e-mail registered in the order: %s."
+msgstr ""
+
+msgid "Today"
+msgstr ""
+
+msgid "Toll"
+msgstr ""
+
+msgid "Toll, parking…"
+msgstr ""
+
+msgid "Too many visits in the month: only the first ones are listed."
+msgstr ""
+
+msgid "Too many wrong attempts. Ask for a new code."
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total of the month"
+msgstr ""
+
+msgid "Total of the order"
+msgstr ""
+
+msgid "Total paid"
+msgstr ""
+
+msgid "Total: %s"
+msgstr ""
+
+msgid "Transport (bus, taxi, app)"
+msgstr ""
+
+msgid "Travel"
+msgstr ""
+
+msgid "Travel cost"
+msgstr ""
+
+msgid "Travel expenses"
+msgstr ""
+
+msgid "Travel time (min)"
+msgstr ""
+
+msgid "Turn it off for internal IT: the order records only the parts and services used, the hours and the km, without prices."
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Type the 6-digit code sent to %1$s. It is valid for %2$d minutes."
+msgstr ""
+
+msgid "Type the name of who signs: the signature was not saved."
+msgstr ""
+
+msgid "Type the value of the expense."
+msgstr ""
+
+msgid "Undo"
+msgstr ""
+
+msgid "Undo this refund? Its visits and expenses become pending again."
+msgstr ""
+
+msgid "Unit"
+msgstr ""
+
+msgid "Unit price"
+msgstr ""
+
+msgid "Update arrival"
+msgstr ""
+
+msgid "Use the code below to see the service order %1$s of %2$s."
+msgstr ""
+
+msgid "Use this checklist"
+msgstr ""
+
+msgid "Use values (prices, quote approved by the customer and revenue in the report)"
+msgstr ""
+
+msgid "Used in the header of the customer page and in the titles of the A4 order."
+msgstr ""
+
+msgid "Value"
+msgstr ""
+
+msgid "Value of the km driven"
+msgstr ""
+
+msgid "Values"
+msgstr ""
+
+msgid "Visit"
+msgstr ""
+
+msgid "Visit #%1$d cancelled: %2$s"
+msgstr ""
+
+msgid "Visit #%d"
+msgstr ""
+
+msgid "Visit %d"
+msgstr ""
+
+msgid "Visit in progress. Fill in the work done and the travel below, collect the signature and do the check-out."
+msgstr ""
+
+msgid "Visit record"
+msgstr ""
+
+msgid "Visit report"
+msgstr ""
+
+msgid "Visit report %1$s #%2$d"
+msgstr ""
+
+msgid "Visit report (PDF)"
+msgstr ""
+
+msgid "Visit report attached to the order and to the ticket."
+msgstr ""
+
+msgid "Visit scheduled"
+msgstr ""
+
+msgid "Visit scheduled."
+msgstr ""
+
+msgid "Visits"
+msgstr ""
+
+msgid "Visits checked out in the month: km driven × value of the km saved at the check-out, plus the expenses of the visit. An expense added later to a visit already paid stays pending for a new refund."
+msgstr ""
+
+msgid "Visits done"
+msgstr ""
+
+msgid "Visits of the day"
+msgstr ""
+
+msgid "Waiting for approval"
+msgstr ""
+
+msgid "Warn the technician and the group when an order passes its deadline"
+msgstr ""
+
+msgid "What to do"
+msgstr ""
+
+msgid "WhatsApp"
+msgstr ""
+
+msgid "When"
+msgstr ""
+
+msgid "Whole team"
+msgstr ""
+
+msgid "With area code. Used by the WhatsApp and call buttons."
+msgstr ""
+
+msgid "Without address, out of the route: %s"
+msgstr ""
+
+msgid "Without technician"
+msgstr ""
+
+msgid "Work done"
+msgstr ""
+
+msgid "Work done in the visit"
+msgstr ""
+
+msgid "Wrong code. Check the e-mail and try again."
+msgstr ""
+
+msgid "You can ask for a new code in %s seconds."
+msgstr ""
+
+msgid "Your full name"
+msgstr ""
+
+msgid "arrive in %d min"
+msgstr ""
+
+msgid "current value: %s per km"
+msgstr ""
+
+msgid "customer"
+msgstr ""
+
+msgid "days"
+msgstr ""
+
+msgid "e.g. scratch on the lid"
+msgstr ""
+
+msgid "expenses %s"
+msgstr ""
+
+msgid "image too large."
+msgstr ""
+
+msgid "km %1$s + expenses %2$s"
+msgstr ""
+
+msgid "months"
+msgstr ""
+
+msgid "no GPS"
+msgstr ""
+
+msgid "no GPS: location denied in the browser"
+msgstr ""
+
+msgid "no GPS: the browser only gives the location on HTTPS"
+msgstr ""
+
+msgid "no GPS: the location did not arrive in time"
+msgstr ""
+
+msgid "no receipt"
+msgstr ""
+
+msgid "only JPG, PNG, WEBP or GIF images are accepted."
+msgstr ""
+
+msgid "paid"
+msgstr ""
+
+msgid "pending"
+msgstr ""
+
+msgid "receipts below"
+msgstr ""
+
+msgid "refund"
+msgstr ""
+
+msgid "the order was cancelled."
+msgstr ""
+
+msgid "the order was completed."
+msgstr ""
+
+msgid "the photo could not be saved."
+msgstr ""
+
+msgid "visit"
+msgstr ""
+
+msgid "weeks"
+msgstr ""
+
+msgid "— typed line —"
+msgstr ""
+
+msgid "%d expense without receipt."
+msgid_plural "%d expenses without receipt."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d photo added."
+msgid_plural "%d photos added."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d scheduled visit of this order was cancelled."
+msgid_plural "%d scheduled visits of this order were cancelled."
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d stop, starting from where you are"
+msgid_plural "%d stops, starting from where you are"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "%d without receipt"
+msgid_plural "%d without receipt"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Checklist"
+msgid_plural "Checklists"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Checklist item"
+msgid_plural "Checklist items"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Expense"
+msgid_plural "Expenses"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Part or service used"
+msgid_plural "Parts and services"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Photo"
+msgid_plural "Photos"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Preventive plan"
+msgid_plural "Preventive plans"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Quote line"
+msgid_plural "Quote"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Refund"
+msgid_plural "Refunds"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Service or part"
+msgid_plural "Catalog of services and parts"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Service order"
+msgid_plural "Service orders"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "Visit"
+msgid_plural "Visits"
+msgstr[0] ""
+msgstr[1] ""

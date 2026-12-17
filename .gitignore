@@ -1,0 +1,15 @@
+# Ambiente local
+.env
+*.env
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Dependências e pacotes gerados
+vendor/
+node_modules/
+dist/
+*.tar.bz2
+*.zip

@@ -1,0 +1,139 @@
+{#
+ # Service Order plugin for GLPI - visit report, rendered to PDF by TCPDF (simple HTML: tables and inline styles).
+ # Images are passed as base64 ("@..." is how TCPDF reads embedded images).
+ # @license GPL-3.0-or-later
+ #}
+{% set c = os.company.color %}
+<table cellpadding="0" cellspacing="0" width="100%">
+    <tr>
+        <td width="62%">
+            {% if logo %}<img src="@{{ logo }}" height="38"><br>{% endif %}
+            <b style="font-size:12pt">{{ os.company.name }}</b><br>
+            <span style="color:#555">{{ [os.company.document, os.company.phone, os.company.email]|filter(v => v)|join(' · ') }}</span>
+            {% if os.company.address %}<br><span style="color:#555">{{ os.company.address }}</span>{% endif %}
+        </td>
+        <td width="38%" align="right">
+            <span style="font-size:9pt;color:#555">{{ __('Visit report', 'serviceorder')|upper }}</span><br>
+            <b style="font-size:16pt;color:{{ c }}">{{ os.number }}</b><br>
+            <b>{{ __('Visit #%d', 'serviceorder')|format(v.rank) }}</b> — {{ v.status_label }}
+        </td>
+    </tr>
+</table>
+<br>
+<table cellpadding="4" cellspacing="0" border="0" width="100%" style="border:1px solid #d0d5dd">
+    <tr>
+        <td width="20%" style="background-color:#f2f4f7"><b>{{ __('Customer', 'serviceorder') }}</b></td>
+        <td width="30%">{{ os.customer_name }}</td>
+        <td width="20%" style="background-color:#f2f4f7"><b>{{ __('Phone') }}</b></td>
+        <td width="30%">{{ os.customer_phone }}</td>
+    </tr>
+    <tr>
+        <td style="background-color:#f2f4f7"><b>{{ __('Service address', 'serviceorder') }}</b></td>
+        <td colspan="3">{{ os.address|nl2br }}</td>
+    </tr>
+    {% if os.equipment %}
+        <tr>
+            <td style="background-color:#f2f4f7"><b>{{ __('Equipment', 'serviceorder') }}</b></td>
+            {% if os.serial %}
+                <td>{{ os.equipment }}</td>
+                <td style="background-color:#f2f4f7"><b>{{ __('Serial number') }}</b></td>
+                <td>{{ os.serial }}</td>
+            {% else %}
+                <td colspan="3">{{ os.equipment }}</td>
+            {% endif %}
+        </tr>
+    {% endif %}
+    <tr>
+        <td style="background-color:#f2f4f7"><b>{{ __('Technician') }}</b></td>
+        <td>{{ v.technician }}</td>
+        <td style="background-color:#f2f4f7"><b>{{ __('Scheduled for', 'serviceorder') }}</b></td>
+        <td>{{ v.date_scheduled }}</td>
+    </tr>
+    <tr>
+        <td style="background-color:#f2f4f7"><b>{{ __('Check-in', 'serviceorder') }}</b></td>
+        <td>{{ v.checkin ?: '—' }}</td>
+        <td style="background-color:#f2f4f7"><b>{{ __('Check-out', 'serviceorder') }}</b></td>
+        <td>{{ v.checkout ?: '—' }}</td>
+    </tr>
+    <tr>
+        <td style="background-color:#f2f4f7"><b>{{ __('Time on site', 'serviceorder') }}</b></td>
+        <td>{{ v.on_site }}</td>
+        <td style="background-color:#f2f4f7"><b>{{ __('Travel', 'serviceorder') }}</b></td>
+        <td>{{ v.travel_km_display }}{% if v.travel_minutes > 0 %} · {{ v.travel_display }}{% endif %}{% if v.expense > 0 %} · {{ __('Expenses', 'serviceorder') }} {{ v.expense_display }}{% if v.expense_note %} ({{ v.expense_note }}){% endif %}{% endif %}</td>
+    </tr>
+</table>
+
+{% if os.reported_defect %}
+    <h3 style="color:{{ c }};font-size:11pt">{{ __('Reported defect', 'serviceorder') }}</h3>
+    <div>{{ os.reported_defect|nl2br }}</div>
+{% endif %}
+
+<h3 style="color:{{ c }};font-size:11pt">{{ __('Work done', 'serviceorder') }}</h3>
+<div>{{ v.work_done ? v.work_done|nl2br : '—' }}</div>
+
+{% if checklist.total > 0 %}
+    <h3 style="color:{{ c }};font-size:11pt">{{ __('Checklist', 'serviceorder') }}{% if checklist.name %}: {{ checklist.name }}{% endif %} — {{ __('%1$d of %2$d done', 'serviceorder')|format(checklist.done, checklist.total) }}</h3>
+    <table cellpadding="3" cellspacing="0" width="100%" style="border:1px solid #d0d5dd">
+        {% for i in checklist.items %}
+            <tr>
+                <td width="8%" align="center" style="font-weight:bold;color:{{ i.state == 1 ? '#2b8a3e' : (i.state == 2 ? '#868e96' : '#e8590c') }}">{{ i.state == 1 ? '✔' : (i.state == 2 ? '—' : '☐') }}</td>
+                <td width="52%">{{ i.name }}{% if i.is_required %} <span style="color:#c92a2a">*</span>{% endif %}</td>
+                <td width="12%" style="color:#555">{{ i.state_label }}</td>
+                <td width="28%" style="color:#555">{{ i.note }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
+{% if os.lines is not empty %}
+    <h3 style="color:{{ c }};font-size:11pt">{{ __('Parts and services of the order', 'serviceorder') }}</h3>
+    <table cellpadding="4" cellspacing="0" width="100%" style="border:1px solid #d0d5dd">
+        <tr style="background-color:#f2f4f7">
+            <td width="{{ os.pricing ? '15%' : '20%' }}"><b>{{ _n('Type', 'Types', 1) }}</b></td>
+            <td width="{{ os.pricing ? '50%' : '65%' }}"><b>{{ __('Description') }}</b></td>
+            <td width="15%" align="right"><b>{{ __('Qty', 'serviceorder') }}</b></td>
+            {% if os.pricing %}<td width="20%" align="right"><b>{{ __('Total', 'serviceorder') }}</b></td>{% endif %}
+        </tr>
+        {% for line in os.lines %}
+            <tr>
+                <td>{{ line.type_label }}</td>
+                <td>{{ line.description }}</td>
+                <td align="right">{{ line.qty_display }}</td>
+                {% if os.pricing %}<td align="right">{{ line.total_display }}</td>{% endif %}
+            </tr>
+        {% endfor %}
+        {% if os.pricing %}
+            <tr><td colspan="3" align="right"><b>{{ __('Total', 'serviceorder') }}</b></td><td align="right"><b>{{ os.total }}</b></td></tr>
+        {% endif %}
+    </table>
+{% endif %}
+
+{% if photos is not empty %}
+    <h3 style="color:{{ c }};font-size:11pt">{{ _n('Photo', 'Photos', 2, 'serviceorder') }}</h3>
+    <table cellpadding="3" cellspacing="0" width="100%">
+        {% for row in photos|batch(3) %}
+            <tr>
+                {% for p in row %}
+                    <td width="33%" align="center"><img src="@{{ p.data }}" width="160"><br><span style="font-size:7pt;color:#555">{{ p.caption }}</span></td>
+                {% endfor %}
+            </tr>
+        {% endfor %}
+    </table>
+{% endif %}
+
+<br><br>
+<table cellpadding="4" cellspacing="0" width="100%">
+    <tr>
+        <td width="55%">
+            {% if signature %}<img src="@{{ signature }}" width="220"><br>{% else %}<br><br><br>{% endif %}
+            <span style="border-top:1px solid #333">{{ __('Signature of who received the service', 'serviceorder') }}</span><br>
+            {% if v.signature_name %}<b>{{ v.signature_name }}</b> — {{ v.signature_date }}{% endif %}
+        </td>
+        <td width="45%" align="right" style="color:#777;font-size:7pt">
+            {{ __('Generated on %s', 'serviceorder')|format(generated) }}
+        </td>
+    </tr>
+</table>
+{% if os.company.terms %}
+    <p style="color:#555;font-size:7.5pt">{{ os.company.terms|nl2br }}</p>
+{% endif %}

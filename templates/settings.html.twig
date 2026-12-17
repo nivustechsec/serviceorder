@@ -1,0 +1,177 @@
+{#
+ # Service Order plugin for GLPI - settings page (company data, logo, printout texts).
+ # @license GPL-3.0-or-later
+ #}
+{% macro text(name, label, values, max, help = '', type = 'text') %}
+    <div class="col-12 col-md-6 mb-3">
+        <label class="form-label" for="so_{{ name }}">{{ label }}</label>
+        <input type="{{ type }}" class="form-control" id="so_{{ name }}" name="{{ name }}" value="{{ values[name] }}" maxlength="{{ max[name] }}">
+        {% if help %}<div class="form-hint">{{ help }}</div>{% endif %}
+    </div>
+{% endmacro %}
+{% import _self as f %}
+
+<div class="container-fluid so-settings">
+    <form method="post" action="{{ action }}" enctype="multipart/form-data">
+        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-building-store me-2"></i>{{ __('Company on printouts', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <p class="text-secondary">{{ __('Shown on the A4 order, the 80 mm receipt and the customer page. Empty fields use the data of the entity of the order.', 'serviceorder') }}</p>
+                <div class="row">
+                    {{ f.text('company_name', __('Company name', 'serviceorder'), values, max) }}
+                    {{ f.text('company_document', __('Tax ID (CNPJ/CPF)', 'serviceorder'), values, max) }}
+                    {{ f.text('company_address', __('Address'), values, max) }}
+                    {{ f.text('company_phone', __('Phone'), values, max) }}
+                    {{ f.text('company_whatsapp', __('WhatsApp', 'serviceorder'), values, max) }}
+                    {{ f.text('company_email', _n('Email', 'Emails', 1), values, max, '', 'email') }}
+                    {{ f.text('company_website', __('Website'), values, max) }}
+                    {{ f.text('header_note', __('Header note', 'serviceorder'), values, max, __('Short line under the company data, e.g. opening hours.', 'serviceorder')) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-photo me-2"></i>{{ __('Logo and color', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row align-items-start">
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label" for="so_logo">{{ __('Logo', 'serviceorder') }}</label>
+                        <input type="file" class="form-control" id="so_logo" name="logo" accept="image/png,image/jpeg,image/webp,image/gif">
+                        <div class="form-hint">{{ __('PNG, JPG, WEBP or GIF up to 2 MB. Reduced to at most 800 x 300 px. A transparent PNG looks best.', 'serviceorder') }}</div>
+                        {% if logo %}
+                            <div class="so-settings-logo mt-3">
+                                <img src="{{ logo }}" alt="{{ __('Logo', 'serviceorder') }}">
+                            </div>
+                            <label class="form-check mt-2">
+                                <input class="form-check-input" type="checkbox" name="_remove_logo" value="1">
+                                <span class="form-check-label">{{ __('Remove logo', 'serviceorder') }}</span>
+                            </label>
+                        {% endif %}
+                    </div>
+                    <div class="col-12 col-md-6 mb-3">
+                        <label class="form-label" for="so_accent_color">{{ __('Main color', 'serviceorder') }}</label>
+                        <div class="d-flex gap-2 align-items-center">
+                            <input type="color" class="form-control form-control-color" id="so_accent_color" name="accent_color" value="{{ values.accent_color }}">
+                            <span class="text-secondary">{{ __('Used in the header of the customer page and in the titles of the A4 order.', 'serviceorder') }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-route me-2"></i>{{ __('Field service', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <input type="hidden" name="use_pricing" value="0">
+                        <label class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="use_pricing" value="1" {{ values.use_pricing == '1' ? 'checked' : '' }}>
+                            <span class="form-check-label">{{ __('Use values (prices, quote approved by the customer and revenue in the report)', 'serviceorder') }}</span>
+                        </label>
+                        <div class="form-hint">{{ __('Turn it off for internal IT: the order records only the parts and services used, the hours and the km, without prices.', 'serviceorder') }}</div>
+                    </div>
+                    <div class="col-12">
+                        <input type="hidden" name="visit_gps" value="0">
+                        <label class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="visit_gps" value="1" {{ values.visit_gps == '1' ? 'checked' : '' }}>
+                            <span class="form-check-label">{{ __('Record the location (GPS) of the technician at check-in and check-out', 'serviceorder') }}</span>
+                        </label>
+                        <div class="form-hint">{{ __('The browser asks the technician for permission and only gives the location on HTTPS. Inform the team: the location is personal data (LGPD).', 'serviceorder') }}</div>
+                    </div>
+                    <div class="col-12">
+                        <input type="hidden" name="attach_report" value="0">
+                        <label class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="attach_report" value="1" {{ values.attach_report == '1' ? 'checked' : '' }}>
+                            <span class="form-check-label">{{ __('Attach the visit report (PDF) to the order and to the ticket at check-out', 'serviceorder') }}</span>
+                        </label>
+                    </div>
+                    <div class="col-12">
+                        <input type="hidden" name="ticket_task" value="0">
+                        <label class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="ticket_task" value="1" {{ values.ticket_task == '1' ? 'checked' : '' }}>
+                            <span class="form-check-label">{{ __('Create a done task on the ticket at check-out', 'serviceorder') }}</span>
+                        </label>
+                        <div class="form-hint">{{ __('Duration = time on site, with the work done, the times and the travel. The time goes into the ticket (duration, costs, statistics). Editing the visit later updates the same task.', 'serviceorder') }}</div>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="so_default_visit_minutes">{{ __('Default visit duration (minutes)', 'serviceorder') }}</label>
+                        <input type="number" class="form-control" id="so_default_visit_minutes" name="default_visit_minutes" min="5" max="1440" value="{{ values.default_visit_minutes }}">
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <label class="form-label" for="so_km_rate">{{ __('Value of the km driven', 'serviceorder') }}</label>
+                        <input type="text" inputmode="decimal" class="form-control" id="so_km_rate" name="km_rate" value="{{ km_rate_display }}" placeholder="0,00">
+                        <div class="form-hint">{{ __('Cost of the travel in the reports (km × value + expenses). Each visit keeps the value in force at its check-out. Empty or 0: no cost of the km.', 'serviceorder') }}</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-file-text me-2"></i>{{ __('Printout texts', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 mb-3">
+                        <label class="form-label" for="so_terms_a4">{{ __('Terms on the A4 order', 'serviceorder') }}</label>
+                        <textarea class="form-control" id="so_terms_a4" name="terms_a4" rows="5" maxlength="{{ max.terms_a4 }}">{{ values.terms_a4 }}</textarea>
+                        <div class="form-hint">{{ __('Optional. For example: responsibility for data backup, rules of the service. Empty prints no terms.', 'serviceorder') }}</div>
+                    </div>
+                    <div class="col-12 mb-3">
+                        <label class="form-label" for="so_footer_thermal">{{ __('Footer of the 80 mm receipt', 'serviceorder') }}</label>
+                        <textarea class="form-control" id="so_footer_thermal" name="footer_thermal" rows="3" maxlength="{{ max.footer_thermal }}">{{ values.footer_thermal }}</textarea>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-shield-lock me-2"></i>{{ __('Customer page', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <input type="hidden" name="public_requires_code" value="0">
+                <label class="form-check form-switch">
+                    <input class="form-check-input" type="checkbox" name="public_requires_code" value="1" {{ values.public_requires_code == '1' ? 'checked' : '' }}>
+                    <span class="form-check-label">{{ __('Ask for a code sent to the e-mail of the customer before showing the order', 'serviceorder') }}</span>
+                </label>
+                <div class="form-hint mt-2">{{ __('Recommended. Whoever gets the link only sees the order after typing the code received at the e-mail registered in the order. Orders without e-mail show only the number and the status. Requires the e-mail sending of GLPI configured (Setup > Notifications).', 'serviceorder') }}</div>
+            </div>
+        </div>
+
+        <div class="card mb-3">
+            <div class="card-header">
+                <h3 class="card-title"><i class="ti ti-bell-ringing me-2"></i>{{ __('Automatic reminders', 'serviceorder') }}</h3>
+            </div>
+            <div class="card-body">
+                <div class="row g-3">
+                    <div class="col-12">
+                        <input type="hidden" name="reminder_overdue" value="0">
+                        <label class="form-check form-switch mb-0">
+                            <input class="form-check-input" type="checkbox" name="reminder_overdue" value="1" {{ values.reminder_overdue == '1' ? 'checked' : '' }}>
+                            <span class="form-check-label">{{ __('Warn the technician and the group when an order passes its deadline', 'serviceorder') }}</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="form-hint mt-3">{{ __('Reminders are sent by the automatic action "serviceorderreminders" (every hour, from 8 a.m. to 8 p.m.) through the notifications of GLPI. Texts and recipients: Setup > Notifications.', 'serviceorder') }}</div>
+            </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2 mb-4">
+            <button type="submit" name="save" value="1" class="btn btn-primary"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
+            {% if preview %}
+                <a class="btn btn-outline-secondary" href="{{ preview.a4 }}" target="_blank" rel="noopener"><i class="ti ti-printer me-1"></i>{{ __('Preview A4', 'serviceorder') }}</a>
+                <a class="btn btn-outline-secondary" href="{{ preview.thermal }}" target="_blank" rel="noopener"><i class="ti ti-receipt me-1"></i>{{ __('Preview 80 mm', 'serviceorder') }}</a>
+            {% endif %}
+        </div>
+    </form>
+</div>

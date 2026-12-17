@@ -1,0 +1,1708 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: pt_BR\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "%1$d of %2$d done"
+msgstr "%1$d de %2$d feitos"
+
+msgid "%1$s approved, %2$s rejected"
+msgstr "%1$s aprovados, %2$s recusados"
+
+msgid "%1$s on the way at %2$s, expected arrival around %3$s."
+msgstr "%1$s a caminho às %2$s, chegada prevista por volta das %3$s."
+
+msgid "%1$s to %2$s"
+msgstr "das %1$s às %2$s"
+
+msgid "%1$s to %2$s (%3$s)"
+msgstr "%1$s a %2$s (%3$s)"
+
+msgid "%1$s: %2$s from %3$s to %4$s"
+msgstr "%1$s: %2$s de %3$s a %4$s"
+
+msgid "%d N/A"
+msgstr "%d não se aplica"
+
+msgid "%d overdue reminder(s) sent."
+msgstr "%d lembrete(s) de atraso enviado(s)."
+
+msgid "%d preventive order(s) created."
+msgstr "%d OS preventiva(s) criada(s)."
+
+msgid "%s on the road"
+msgstr "%s em deslocamento"
+
+msgid "%s: the file could not be uploaded (maximum 20 MB)."
+msgstr "%s: não foi possível enviar o arquivo (máximo 20 MB)."
+
+msgid "%s: the photo could not be saved."
+msgstr "%s: não foi possível salvar a foto."
+
+msgid "A code was sent a moment ago. Wait a little before asking for another one."
+msgstr "Um código acabou de ser enviado. Aguarde um pouco antes de pedir outro."
+
+msgid "Access code"
+msgstr "Código de acesso"
+
+msgid "Access code for the service order %s"
+msgstr "Código de acesso à ordem de serviço %s"
+
+msgid "Access code sent to %1$s (customer page, IP %2$s)"
+msgstr "Código de acesso enviado para %1$s (página do cliente, IP %2$s)"
+
+msgid "Add expense"
+msgstr "Adicionar despesa"
+
+msgid "Add to the catalog"
+msgstr "Cadastrar no catálogo"
+
+msgid "After the service"
+msgstr "Depois do serviço"
+
+msgid "Agenda"
+msgstr "Agenda"
+
+msgid "All technicians"
+msgstr "Todos os técnicos"
+
+msgid "Amount"
+msgstr "Valor"
+
+msgid "Answer of the customer"
+msgstr "Resposta do cliente"
+
+msgid "Apply"
+msgstr "Aplicar"
+
+msgid "Approval"
+msgstr "Aprovação"
+
+msgid "Approve"
+msgstr "Aprovar"
+
+msgid "Approved"
+msgstr "Aprovado"
+
+msgid "Approved by"
+msgstr "Aprovado por"
+
+msgid "Approved/rejected by"
+msgstr "Aprovado/recusado por"
+
+msgid "Ask for a code sent to the e-mail of the customer before showing the order"
+msgstr "Pedir um código enviado ao e-mail do cliente antes de mostrar a OS"
+
+msgid "Asset of GLPI"
+msgstr "Ativo do GLPI"
+
+msgid "Attach receipt"
+msgstr "Anexar comprovante"
+
+msgid "Attach the visit report (PDF) to the order and to the ticket at check-out"
+msgstr "Anexar o relatório de visita (PDF) à OS e ao chamado no check-out"
+
+msgid "Attach to the order"
+msgstr "Anexar à OS"
+
+msgid "Attach to the order and to the ticket"
+msgstr "Anexar à OS e ao chamado"
+
+msgid "Attached document"
+msgstr "Documento anexado"
+
+msgid "Automatic reminders"
+msgstr "Lembretes automáticos"
+
+msgid "Average time to complete (days)"
+msgstr "Tempo médio para concluir (dias)"
+
+msgid "Before the service"
+msgstr "Antes do serviço"
+
+msgid "Brand and model; use it for equipment that is not in GLPI."
+msgstr "Marca e modelo; use para equipamento que não está no GLPI."
+
+msgid "By serial number"
+msgstr "Pelo número de série"
+
+msgid "By technician"
+msgstr "Por técnico"
+
+msgid "Call"
+msgstr "Ligar"
+
+msgid "Cancel this visit?"
+msgstr "Cancelar esta visita?"
+
+msgid "Cancel visit"
+msgstr "Cancelar visita"
+
+msgid "Cancelled"
+msgstr "Cancelada"
+
+msgid "Caption (optional)"
+msgstr "Legenda (opcional)"
+
+msgid "Check-in"
+msgstr "Check-in"
+
+msgid "Check-in at %1$s by %2$s (%3$s)."
+msgstr "Check-in às %1$s por %2$s (%3$s)."
+
+msgid "Check-in recorded. Good work!"
+msgstr "Check-in registrado. Bom trabalho!"
+
+msgid "Check-out"
+msgstr "Check-out"
+
+msgid "Check-out at %1$s by %2$s, %3$s on site (%4$s)."
+msgstr "Check-out às %1$s por %2$s, %3$s no local (%4$s)."
+
+msgid "Check-out not done: required items of the checklist are pending: %s."
+msgstr "Check-out não feito: há itens obrigatórios do checklist pendentes: %s."
+
+msgid "Check-out recorded."
+msgstr "Check-out registrado."
+
+msgid "Checked"
+msgstr "Feito"
+
+msgid "Checklist"
+msgstr "Checklist"
+
+msgid "Checklist %1$s: %2$d of %3$d done"
+msgstr "Checklist %1$s: %2$d de %3$d feitos"
+
+msgid "Checklist (type of service)"
+msgstr "Checklist (tipo de atendimento)"
+
+msgid "Checklist added to the visit."
+msgstr "Checklist adicionado à visita."
+
+msgid "Choose a technician to see the route of the day."
+msgstr "Escolha um técnico para ver a rota do dia."
+
+msgid "Choose an item of the catalog or type a description."
+msgstr "Escolha um item do catálogo ou digite uma descrição."
+
+msgid "Choose at least one photo."
+msgstr "Escolha pelo menos uma foto."
+
+msgid "Choose photos"
+msgstr "Escolher fotos"
+
+msgid "Choose the date and time of the visit."
+msgstr "Escolha a data e a hora da visita."
+
+msgid "Choose the date of the first visit."
+msgstr "Escolha a data da primeira visita."
+
+msgid "Choose the picture or the PDF of the receipt."
+msgstr "Escolha a foto ou o PDF do comprovante."
+
+msgid "Code sent! Check the inbox (and the spam folder) of %s."
+msgstr "Código enviado! Confira a caixa de entrada (e o spam) de %s."
+
+msgid "Comment (optional)"
+msgstr "Comentário (opcional)"
+
+msgid "Comment of the customer"
+msgstr "Comentário do cliente"
+
+msgid "Company WhatsApp"
+msgstr "WhatsApp da empresa"
+
+msgid "Company address"
+msgstr "Endereço da empresa"
+
+msgid "Company e-mail"
+msgstr "E-mail da empresa"
+
+msgid "Company name"
+msgstr "Nome da empresa"
+
+msgid "Company on printouts"
+msgstr "Empresa nas impressões"
+
+msgid "Company phone"
+msgstr "Telefone da empresa"
+
+msgid "Completed"
+msgstr "Concluída"
+
+msgid "Completed in the period"
+msgstr "Concluídas no período"
+
+msgid "Completed or cancelled order: the parts and services can no longer change."
+msgstr "OS concluída ou cancelada: as peças e serviços não podem mais mudar."
+
+msgid "Completed or cancelled order: the visits and the parts can no longer change. Change the status to reopen it."
+msgstr "OS concluída ou cancelada: as visitas e as peças não podem mais mudar. Mude o status para reabrir."
+
+msgid "Completed or cancelled order: the visits can no longer change. Change the status to reopen it."
+msgstr "OS concluída ou cancelada: as visitas não podem mais mudar. Mude o status para reabrir."
+
+msgid "Completion date"
+msgstr "Data de conclusão"
+
+msgid "Confirm it is you"
+msgstr "Confirme que é você"
+
+msgid "Copy customer link"
+msgstr "Copiar link do cliente"
+
+msgid "Cost of the km"
+msgstr "Custo do km"
+
+msgid "Cost of the travel in the reports (km × value + expenses). Each visit keeps the value in force at its check-out. Empty or 0: no cost of the km."
+msgstr "Custo do deslocamento nos relatórios (km × valor + despesas). Cada visita guarda o valor vigente no check-out. Vazio ou 0: sem custo do km."
+
+msgid "Create a done task on the ticket at check-out"
+msgstr "Criar uma tarefa concluída no chamado no check-out"
+
+msgid "Create the next one now"
+msgstr "Gerar a próxima agora"
+
+msgid "Create the order how many days before"
+msgstr "Criar a OS com quantos dias de antecedência"
+
+msgid "Created by the preventive plan %1$s (visit of %2$s)."
+msgstr "Criada pelo plano preventivo %1$s (visita de %2$s)."
+
+msgid "Customer"
+msgstr "Cliente"
+
+msgid "Customer (user)"
+msgstr "Cliente (usuário)"
+
+msgid "Customer and place"
+msgstr "Cliente e local"
+
+msgid "Customer of the service order"
+msgstr "Cliente da ordem de serviço"
+
+msgid "Customer page"
+msgstr "Página do cliente"
+
+msgid "Customer page link"
+msgstr "Link da página do cliente"
+
+msgid "Customer page opened with the access code (IP %s)"
+msgstr "Página do cliente aberta com o código de acesso (IP %s)"
+
+msgid "Customer sees"
+msgstr "Cliente vê"
+
+msgid "Customer signature"
+msgstr "Assinatura do cliente"
+
+msgid "Customer told that you are on the way."
+msgstr "Cliente avisado de que você está a caminho."
+
+msgid "Date"
+msgstr "Data"
+
+msgid "Date and time"
+msgstr "Data e hora"
+
+msgid "Date of the visit"
+msgstr "Data da visita"
+
+msgid "Days ahead"
+msgstr "Dias de antecedência"
+
+msgid "Days late"
+msgstr "Dias de atraso"
+
+msgid "Days overdue"
+msgstr "Dias de atraso"
+
+msgid "Default visit duration (minutes)"
+msgstr "Duração padrão da visita (minutos)"
+
+msgid "Description"
+msgstr "Descrição"
+
+msgid "Diagnosis"
+msgstr "Diagnóstico"
+
+msgid "Discount"
+msgstr "Desconto"
+
+msgid "Discount on the order"
+msgstr "Desconto na OS"
+
+msgid "Do you approve the quote?"
+msgstr "Você aprova o orçamento?"
+
+msgid "Done"
+msgstr "Realizada"
+
+msgid "Due date"
+msgstr "Previsão de entrega"
+
+msgid "Duration (min)"
+msgstr "Duração (min)"
+
+msgid "Duration = time on site, with the work done, the times and the travel. The time goes into the ticket (duration, costs, statistics). Editing the visit later updates the same task."
+msgstr "Duração = tempo no local, com o serviço realizado, os horários e o deslocamento. O tempo entra no chamado (duração, custos, estatísticas). Corrigir a visita depois atualiza a mesma tarefa."
+
+msgid "During the service"
+msgstr "Durante o serviço"
+
+msgid "Empty = address of the location: %s"
+msgstr "Vazio = endereço da localização: %s"
+
+msgid "Empty = name in the catalog"
+msgstr "Vazio = nome do catálogo"
+
+msgid "Empty: no end. Contract or season that ends on a date: no order after it."
+msgstr "Vazio: sem fim. Contrato ou período que termina numa data: nenhuma OS depois dela."
+
+msgid "End date (optional)"
+msgstr "Data final (opcional)"
+
+msgid "Ended"
+msgstr "Encerrado"
+
+msgid "Equipment"
+msgstr "Equipamento"
+
+msgid "Equipment (description)"
+msgstr "Equipamento (descrição)"
+
+msgid "Equipment (optional)"
+msgstr "Equipamento (opcional)"
+
+msgid "Event"
+msgstr "Evento"
+
+msgid "Every"
+msgstr "A cada"
+
+msgid "Every %d days"
+msgstr "A cada %d dias"
+
+msgid "Every %d months"
+msgstr "A cada %d meses"
+
+msgid "Every %d weeks"
+msgstr "A cada %d semanas"
+
+msgid "Every day"
+msgstr "Todo dia"
+
+msgid "Every month"
+msgstr "Todo mês"
+
+msgid "Every new visit of this order comes with these items to tick on site."
+msgstr "Cada visita nova desta OS já vem com estes itens para marcar no local."
+
+msgid "Every week"
+msgstr "Toda semana"
+
+msgid "Expected arrival"
+msgstr "Chegada prevista"
+
+msgid "Expected arrival (technician on the way)"
+msgstr "Chegada prevista (técnico a caminho)"
+
+msgid "Expected for"
+msgstr "Previsão"
+
+msgid "Expense added."
+msgstr "Despesa adicionada."
+
+msgid "Expenses"
+msgstr "Despesas"
+
+msgid "Expenses and receipts"
+msgstr "Despesas e comprovantes"
+
+msgid "Expenses without a picture or PDF of the receipt"
+msgstr "Despesas sem foto ou PDF do comprovante"
+
+msgid "Export CSV"
+msgstr "Exportar CSV"
+
+msgid "Field service"
+msgstr "Atendimento em campo"
+
+msgid "Field visit #%1$d of %2$s"
+msgstr "Visita em campo nº %1$d da %2$s"
+
+msgid "Field visits"
+msgstr "Visitas em campo"
+
+msgid "Finish (check-out)"
+msgstr "Finalizar (check-out)"
+
+msgid "First visit"
+msgstr "Primeira visita"
+
+msgid "Follow your order"
+msgstr "Acompanhe sua OS"
+
+msgid "Follow your order:"
+msgstr "Acompanhe sua OS:"
+
+msgid "Footer of the 80 mm receipt"
+msgstr "Rodapé do cupom 80 mm"
+
+msgid "Frequency"
+msgstr "Frequência"
+
+msgid "From"
+msgstr "De"
+
+msgid "From check-in to check-out"
+msgstr "Do check-in ao check-out"
+
+msgid "From opening to completion"
+msgstr "Da abertura à conclusão"
+
+msgid "From previous days, not finished"
+msgstr "De dias anteriores, não finalizadas"
+
+msgid "From the catalog"
+msgstr "Do catálogo"
+
+msgid "Fuel"
+msgstr "Combustível"
+
+msgid "GPS off in the settings"
+msgstr "GPS desligado nas configurações"
+
+msgid "GPS ±%d m"
+msgstr "GPS ±%d m"
+
+msgid "Generated on %s"
+msgstr "Gerado em %s"
+
+msgid "Getting the location…"
+msgstr "Obtendo a localização…"
+
+msgid "Give the plan a name, such as \"Monthly visit - Branch 2\"."
+msgstr "Dê um nome ao plano, por exemplo \"Visita mensal - Filial 2\"."
+
+msgid "Goes to the reported problem of each order, after \"Preventive visit: name of the plan\"."
+msgstr "Vai para o problema relatado de cada OS, depois de \"Visita preventiva: nome do plano\"."
+
+msgid "Group in charge of the service order"
+msgstr "Grupo responsável pela ordem de serviço"
+
+msgid "Header note"
+msgstr "Observação do cabeçalho"
+
+msgid "Hello %1$s! This is %2$s, technician of the service order %3$s. I am on my way, expected arrival around %4$s.\nFollow it up here: %5$s"
+msgstr "Olá, %1$s! Aqui é %2$s, técnico da ordem de serviço %3$s. Estou a caminho, chegada prevista por volta das %4$s.\nAcompanhe aqui: %5$s"
+
+msgid "Hello %1$s! Your service order %2$s is now: %3$s.\nFollow it up here: %4$s"
+msgstr "Olá, %1$s! Sua ordem de serviço %2$s está: %3$s.\nAcompanhe aqui: %4$s"
+
+msgid "I arrived (check-in)"
+msgstr "Cheguei (check-in)"
+
+msgid "If the date does not suit you, contact the company."
+msgstr "Se a data não for boa para você, fale com a empresa."
+
+msgid "If you did not ask for it, ignore this message: nobody can see the order without the code."
+msgstr "Se não foi você que pediu, ignore esta mensagem: ninguém vê a OS sem o código."
+
+msgid "In progress"
+msgstr "Em atendimento"
+
+msgid "Internal"
+msgstr "Interna"
+
+msgid "Internal notes"
+msgstr "Notas internas"
+
+msgid "Invalid color, use the #RRGGBB format."
+msgstr "Cor inválida, use o formato #RRGGBB."
+
+msgid "Invalid email address."
+msgstr "E-mail inválido."
+
+msgid "Items"
+msgstr "Itens"
+
+msgid "Items the technician ticks on site. Required items must be answered before the check-out."
+msgstr "Itens que o técnico marca no local. Os obrigatórios precisam ser respondidos antes do check-out."
+
+msgid "Km"
+msgstr "Km"
+
+msgid "Km %1$s + expenses %3$s · current value: %2$s per km"
+msgstr "Km %1$s + despesas %3$s · valor atual: %2$s por km"
+
+msgid "Km already paid back to the technician"
+msgstr "Km já reembolsado ao técnico"
+
+msgid "Km driven"
+msgstr "Km rodados"
+
+msgid "Km value"
+msgstr "Valor do km"
+
+msgid "Last 30 days"
+msgstr "Últimos 30 dias"
+
+msgid "Last month"
+msgstr "Mês passado"
+
+msgid "Last visit"
+msgstr "Última visita"
+
+msgid "Last visit created"
+msgstr "Última visita gerada"
+
+msgid "Last visit created: %s"
+msgstr "Última visita gerada: %s"
+
+msgid "Limit of %d expenses per visit reached."
+msgstr "Limite de %d despesas por visita atingido."
+
+msgid "Limit of %d photos per order reached."
+msgstr "Limite de %d fotos por OS atingido."
+
+msgid "Link to the order in GLPI"
+msgstr "Link da OS no GLPI"
+
+msgid "Lodging"
+msgstr "Hospedagem"
+
+msgid "Logo"
+msgstr "Logo"
+
+msgid "Logo and color"
+msgstr "Logo e cor"
+
+msgid "Main color"
+msgstr "Cor principal"
+
+msgid "Map"
+msgstr "Mapa"
+
+msgid "Map link of the address"
+msgstr "Link do endereço no mapa"
+
+msgid "Mark %s as paid"
+msgstr "Marcar %s como pago"
+
+msgid "Mark %s as paid?"
+msgstr "Marcar %s como pago?"
+
+msgid "Mark as paid"
+msgstr "Marcar como pago"
+
+msgid "Meal"
+msgstr "Alimentação"
+
+msgid "Month"
+msgstr "Mês"
+
+msgid "Most used parts and services (completed orders)"
+msgstr "Peças e serviços mais usados (OS concluídas)"
+
+msgid "N/A"
+msgstr "Não se aplica"
+
+msgid "Name of who signs"
+msgstr "Nome de quem assina"
+
+msgid "Never shown to the customer."
+msgstr "Nunca aparece para o cliente."
+
+msgid "New service order"
+msgstr "Nova ordem de serviço"
+
+msgid "New service order for this equipment"
+msgstr "Nova OS para este equipamento"
+
+msgid "New service order from this ticket"
+msgstr "Nova OS a partir deste chamado"
+
+msgid "New service order from this ticket (field visit)"
+msgstr "Nova OS a partir deste chamado (visita em campo)"
+
+msgid "Next dates:"
+msgstr "Próximas datas:"
+
+msgid "Next day"
+msgstr "Próximo dia"
+
+msgid "Next visit"
+msgstr "Próxima visita"
+
+msgid "Next visit: %1$s with %2$s"
+msgstr "Próxima visita: %1$s com %2$s"
+
+msgid "Next visit: %s"
+msgstr "Próxima visita: %s"
+
+msgid "Next visits (7 days)"
+msgstr "Próximas visitas (7 dias)"
+
+msgid "No customer e-mail: the customer page asks for a code sent by e-mail, so the customer will only see the number and the status. Fill in the e-mail of the customer."
+msgstr "Sem e-mail do cliente: a página do cliente pede um código enviado por e-mail, então o cliente só verá o número e o status. Preencha o e-mail do cliente."
+
+msgid "No date ahead: the plan reached its end date."
+msgstr "Sem data futura: o plano chegou à data final."
+
+msgid "No line yet."
+msgstr "Nenhum item ainda."
+
+msgid "No order completed in the period."
+msgstr "Nenhuma OS concluída no período."
+
+msgid "No order created by this plan yet. The automatic action creates the order of each date some days before it, or use \"Create the next one now\"."
+msgstr "Este plano ainda não gerou OS. A ação automática cria a OS de cada data alguns dias antes, ou use \"Gerar a próxima agora\"."
+
+msgid "No order created: the plan has no date ahead."
+msgstr "Nenhuma OS criada: o plano não tem data futura."
+
+msgid "No order in the period."
+msgstr "Nenhuma OS no período."
+
+msgid "No order past its deadline."
+msgstr "Nenhuma OS fora do prazo."
+
+msgid "No photos yet."
+msgstr "Nenhuma foto ainda."
+
+msgid "No service order for this ticket."
+msgstr "Nenhuma OS para este chamado."
+
+msgid "No visit checked out in %s."
+msgstr "Nenhuma visita finalizada em %s."
+
+msgid "No visit on this day."
+msgstr "Nenhuma visita neste dia."
+
+msgid "No visit scheduled"
+msgstr "Nenhuma visita agendada"
+
+msgid "No visit scheduled for the next 7 days."
+msgstr "Nenhuma visita agendada para os próximos 7 dias."
+
+msgid "No visit scheduled yet."
+msgstr "Nenhuma visita agendada ainda."
+
+msgid "No: the plan is paused and creates no order."
+msgstr "Não: o plano fica pausado e não cria OS."
+
+msgid "Not requested"
+msgstr "Não solicitada"
+
+msgid "Not your e-mail anymore? Contact the company to update it."
+msgstr "Não usa mais esse e-mail? Fale com a empresa para atualizar."
+
+msgid "Note (optional)"
+msgstr "Observação (opcional)"
+
+msgid "Note (optional): PIX on 05/01, payroll..."
+msgstr "Observação (opcional): PIX em 05/01, na folha..."
+
+msgid "Nothing pending to pay in this month."
+msgstr "Nada pendente para pagar neste mês."
+
+msgid "Notifications are disabled in GLPI: no reminder sent."
+msgstr "As notificações estão desligadas no GLPI: nenhum lembrete enviado."
+
+msgid "Number"
+msgstr "Número"
+
+msgid "On hold"
+msgstr "Aguardando"
+
+msgid "On site"
+msgstr "No local"
+
+msgid "On the phone, the receipt can be photographed right away. The expenses go into the refund of the technician of the visit."
+msgstr "No celular, dá para fotografar o comprovante na hora. As despesas entram no reembolso do técnico da visita."
+
+msgid "On the way"
+msgstr "A caminho"
+
+msgid "On the way + WhatsApp"
+msgstr "A caminho + WhatsApp"
+
+msgid "On the way since %1$s · arrival around %2$s"
+msgstr "A caminho desde %1$s · chegada por volta das %2$s"
+
+msgid "One item per line. Start the line with * for a required item: the check-out of the visit waits for it to be done or marked as not applicable."
+msgstr "Um item por linha. Comece a linha com * para um item obrigatório: o check-out da visita só sai quando ele estiver feito ou marcado como não se aplica."
+
+msgid "Only a visit still to happen can be moved in the planning."
+msgstr "Só uma visita que ainda vai acontecer pode ser movida no Planejamento."
+
+msgid "Open"
+msgstr "Aberta"
+
+msgid "Open in the map"
+msgstr "Abrir no mapa"
+
+msgid "Open orders now"
+msgstr "OS em aberto agora"
+
+msgid "Open the PDF"
+msgstr "Abrir o PDF"
+
+msgid "Open the order"
+msgstr "Abrir a OS"
+
+msgid "Open visit"
+msgstr "Abrir visita"
+
+msgid "Opened in the period"
+msgstr "Abertas no período"
+
+msgid "Opened on %s"
+msgstr "Aberta em %s"
+
+msgid "Optional. For example: responsibility for data backup, rules of the service. Empty prints no terms."
+msgstr "Opcional. Por exemplo: responsabilidade pelo backup dos dados, regras do atendimento. Vazio não imprime termos."
+
+msgid "Optional. Name, phone and e-mail are copied from the user when left blank."
+msgstr "Opcional. Nome, telefone e e-mail são copiados do usuário se ficarem em branco."
+
+msgid "Optional. Who receives the technician: gets the e-mails and signs the visit report."
+msgstr "Opcional. Quem recebe o técnico: recebe os e-mails e assina o relatório de visita."
+
+msgid "Order"
+msgstr "OS"
+
+msgid "Order %1$s created by hand for %2$s."
+msgstr "OS %1$s gerada manualmente para %2$s."
+
+msgid "Order %1$s created for %2$s."
+msgstr "OS %1$s gerada para %2$s."
+
+msgid "Order %s created with its visit."
+msgstr "OS %s criada com a visita."
+
+msgid "Order not found"
+msgstr "OS não encontrada"
+
+msgid "Order without linked asset, found by the serial number"
+msgstr "OS sem ativo vinculado, encontrada pelo número de série"
+
+msgid "Orders"
+msgstr "OS"
+
+msgid "Orders completed"
+msgstr "Concluídas"
+
+msgid "Orders created"
+msgstr "OS geradas"
+
+msgid "Orders created: %d"
+msgstr "OS geradas: %d"
+
+msgid "Orders opened"
+msgstr "Abertas"
+
+msgid "Other"
+msgstr "Outra"
+
+msgid "Overdue"
+msgstr "Atrasadas"
+
+msgid "Overdue reminder sent to the team."
+msgstr "Aviso de atraso enviado à equipe."
+
+msgid "PAID"
+msgstr "PAGO"
+
+msgid "PDF for the finance team"
+msgstr "PDF para o financeiro"
+
+msgid "PDF with the order, the times on site, the travel, the work done, the parts used, the photos taken during the visit and the signature."
+msgstr "PDF com a OS, os horários no local, o deslocamento, o serviço realizado, as peças usadas, as fotos tiradas durante a visita e a assinatura."
+
+msgid "PNG, JPG, WEBP or GIF up to 2 MB. Reduced to at most 800 x 300 px. A transparent PNG looks best."
+msgstr "PNG, JPG, WEBP ou GIF de até 2 MB. É reduzida para no máximo 800 x 300 px. PNG com fundo transparente fica melhor."
+
+msgid "Paid"
+msgstr "Pago"
+
+msgid "Paid %1$s · pending %2$s"
+msgstr "Pago %1$s · pendente %2$s"
+
+msgid "Paid back"
+msgstr "Reembolsada"
+
+msgid "Paid on %1$s by %2$s"
+msgstr "Pago em %1$s por %2$s"
+
+msgid "Parking"
+msgstr "Estacionamento"
+
+msgid "Part"
+msgstr "Peça"
+
+msgid "Parts and services"
+msgstr "Peças e serviços"
+
+msgid "Parts and services of the order"
+msgstr "Peças e serviços da OS"
+
+msgid "Paused"
+msgstr "Pausado"
+
+msgid "Paused plan: no order is created. When it is active again, it continues from the next date still to come (the missed dates are skipped)."
+msgstr "Plano pausado: nenhuma OS é criada. Ao reativar, ele continua da próxima data que ainda vai acontecer (as datas perdidas são puladas)."
+
+msgid "Pending"
+msgstr "Pendente"
+
+msgid "Pending: %s"
+msgstr "Pendente: %s"
+
+msgid "Per km"
+msgstr "Por km"
+
+msgid "Period"
+msgstr "Período"
+
+msgid "Photos are reduced before sending (at most 1600 px). Up to %d photos per order. Location and other camera data are removed."
+msgstr "As fotos são reduzidas antes do envio (no máximo 1600 px). Até %d fotos por OS. Localização e outros dados da câmera são removidos."
+
+msgid "Plan"
+msgstr "Plano"
+
+msgid "Plan %s: the order could not be created."
+msgstr "Plano %s: não foi possível criar a OS."
+
+msgid "Planned duration of the visit"
+msgstr "Duração prevista da visita"
+
+msgid "Position on the map"
+msgstr "Posição no mapa"
+
+msgid "Preventive plan: %s"
+msgstr "Plano preventivo: %s"
+
+msgid "Preventive visit: %s"
+msgstr "Visita preventiva: %s"
+
+msgid "Preventive visits: creates the service orders of the preventive plans"
+msgstr "Visitas preventivas: cria as ordens de serviço dos planos preventivos"
+
+msgid "Preview 80 mm"
+msgstr "Ver cupom 80 mm"
+
+msgid "Preview A4"
+msgstr "Ver A4"
+
+msgid "Previous day"
+msgstr "Dia anterior"
+
+msgid "Print"
+msgstr "Imprimir"
+
+msgid "Print A4"
+msgstr "Imprimir A4"
+
+msgid "Printout texts"
+msgstr "Textos da impressão"
+
+msgid "Problem"
+msgstr "Problema"
+
+msgid "Protected order"
+msgstr "OS protegida"
+
+msgid "Qty"
+msgstr "Qtd"
+
+msgid "Quantity"
+msgstr "Quantidade"
+
+msgid "Quote"
+msgstr "Orçamento"
+
+msgid "Quote approval rate"
+msgstr "Taxa de aprovação de orçamentos"
+
+msgid "Quote approved by %1$s on %2$s."
+msgstr "Orçamento aprovado por %1$s em %2$s."
+
+msgid "Quote approved by the customer"
+msgstr "Orçamento aprovado pelo cliente"
+
+msgid "Quote approved by the customer (%1$s, IP %2$s)"
+msgstr "Orçamento aprovado pelo cliente (%1$s, IP %2$s)"
+
+msgid "Quote rejected by %1$s on %2$s."
+msgstr "Orçamento recusado por %1$s em %2$s."
+
+msgid "Quote rejected by the customer"
+msgstr "Orçamento recusado pelo cliente"
+
+msgid "Quote rejected by the customer (%1$s, IP %2$s)"
+msgstr "Orçamento recusado pelo cliente (%1$s, IP %2$s)"
+
+msgid "Quote waiting for approval"
+msgstr "Orçamento aguardando aprovação"
+
+msgid "Receipt"
+msgstr "Comprovante"
+
+msgid "Receipt (picture or PDF)"
+msgstr "Comprovante (foto ou PDF)"
+
+msgid "Receipt 80 mm"
+msgstr "Cupom 80 mm"
+
+msgid "Receipt attached."
+msgstr "Comprovante anexado."
+
+msgid "Receipts"
+msgstr "Comprovantes"
+
+msgid "Receipts in PDF are kept in GLPI, in the visit: open them there."
+msgstr "Os comprovantes em PDF ficam no GLPI, na visita: abra por lá."
+
+msgid "Received"
+msgstr "Recebida"
+
+msgid "Received by"
+msgstr "Recebido por"
+
+msgid "Recommended. Whoever gets the link only sees the order after typing the code received at the e-mail registered in the order. Orders without e-mail show only the number and the status. Requires the e-mail sending of GLPI configured (Setup > Notifications)."
+msgstr "Recomendado. Quem tiver o link só vê a OS depois de digitar o código recebido no e-mail cadastrado na OS. OS sem e-mail mostram só o número e o status. Exige o envio de e-mail do GLPI configurado (Configurar > Notificações)."
+
+msgid "Record the location (GPS) of the technician at check-in and check-out"
+msgstr "Registrar a localização (GPS) do técnico no check-in e no check-out"
+
+msgid "Recorded by %s"
+msgstr "Registrado por %s"
+
+msgid "Recurring problem? %1$d service orders for this equipment in the last %2$d days."
+msgstr "Problema recorrente? %1$d ordens de serviço para este equipamento nos últimos %2$d dias."
+
+msgid "Refund %1$s - %2$s"
+msgstr "Reembolso %1$s - %2$s"
+
+msgid "Refund of the technicians"
+msgstr "Reembolso dos técnicos"
+
+msgid "Refund of travel expenses"
+msgstr "Reembolso de despesas de deslocamento"
+
+msgid "Refund recorded as paid. Its visits and expenses can no longer change."
+msgstr "Reembolso registrado como pago. As visitas e despesas dele não podem mais ser alteradas."
+
+msgid "Refund undone: its visits and expenses are pending again."
+msgstr "Reembolso desfeito: as visitas e despesas dele voltaram a ficar pendentes."
+
+msgid "Refunds paid in this month"
+msgstr "Reembolsos pagos neste mês"
+
+msgid "Reject"
+msgstr "Recusar"
+
+msgid "Rejected"
+msgstr "Recusado"
+
+msgid "Reminder: service order overdue"
+msgstr "Lembrete: OS atrasada"
+
+msgid "Reminders are sent by the automatic action \"serviceorderreminders\" (every hour, from 8 a.m. to 8 p.m.) through the notifications of GLPI. Texts and recipients: Setup > Notifications."
+msgstr "Os lembretes são enviados pela ação automática \"serviceorderreminders\" (a cada hora, das 8h às 20h) pelas notificações do GLPI. Textos e destinatários: Configurar > Notificações."
+
+msgid "Remove"
+msgstr "Remover"
+
+msgid "Remove checklist"
+msgstr "Remover checklist"
+
+msgid "Remove logo"
+msgstr "Remover logo"
+
+msgid "Remove the expense"
+msgstr "Remover a despesa"
+
+msgid "Remove this expense and its receipt?"
+msgstr "Remover esta despesa e o comprovante?"
+
+msgid "Remove this line?"
+msgstr "Remover este item?"
+
+msgid "Remove this photo?"
+msgstr "Remover esta foto?"
+
+msgid "Remove this signature"
+msgstr "Remover esta assinatura"
+
+msgid "Remove this visit?"
+msgstr "Remover esta visita?"
+
+msgid "Repetition"
+msgstr "Repetição"
+
+msgid "Replace receipt"
+msgstr "Trocar comprovante"
+
+msgid "Report"
+msgstr "Relatório"
+
+msgid "Report of visit #%d attached."
+msgstr "Relatório da visita nº %d anexado."
+
+msgid "Reported defect"
+msgstr "Problema relatado"
+
+msgid "Reports"
+msgstr "Relatórios"
+
+msgid "Required"
+msgstr "Obrigatório"
+
+msgid "Required before the check-out"
+msgstr "Obrigatório antes do check-out"
+
+msgid "Revenue"
+msgstr "Faturamento"
+
+msgid "Revenue (completed)"
+msgstr "Faturamento (concluídas)"
+
+msgid "Route of the day"
+msgstr "Rota do dia"
+
+msgid "Route of the day (stops %1$d to %2$d)"
+msgstr "Rota do dia (paradas %1$d a %2$d)"
+
+msgid "S/N"
+msgstr "N/S"
+
+msgid "Saturday and Sunday move to Monday"
+msgstr "Sábado e domingo passam para segunda"
+
+msgid "Save and leave (check-out)"
+msgstr "Salvar e sair (check-out)"
+
+msgid "Saves the plan and creates now the order and the visit of the next date, without waiting for the days ahead."
+msgstr "Salva o plano e cria agora a OS e a visita da próxima data, sem esperar a antecedência."
+
+msgid "Schedule again"
+msgstr "Reagendar"
+
+msgid "Schedule visit"
+msgstr "Agendar visita"
+
+msgid "Schedule visits in the Visits tab of each order."
+msgstr "Agende visitas na aba Visitas de cada OS."
+
+msgid "Scheduled"
+msgstr "Agendada"
+
+msgid "Scheduled for"
+msgstr "Agendada para"
+
+msgid "Scheduling a visit, the check-in and the check-out change the status by themselves."
+msgstr "Agendar visita, check-in e check-out mudam o status sozinhos."
+
+msgid "See all technicians"
+msgstr "Ver todos os técnicos"
+
+msgid "See my order"
+msgstr "Ver minha OS"
+
+msgid "Send"
+msgstr "Enviar"
+
+msgid "Send a new code"
+msgstr "Enviar novo código"
+
+msgid "Send a picture (JPG, PNG, WEBP) or a PDF of the receipt."
+msgstr "Envie uma foto (JPG, PNG, WEBP) ou um PDF do comprovante."
+
+msgid "Send code by e-mail"
+msgstr "Enviar código por e-mail"
+
+msgid "Service"
+msgstr "Serviço"
+
+msgid "Service address"
+msgstr "Endereço do atendimento"
+
+msgid "Service order"
+msgstr "Ordem de serviço"
+
+msgid "Service order completed"
+msgstr "Ordem de serviço concluída"
+
+msgid "Service order reminders"
+msgstr "Lembretes de ordens de serviço"
+
+msgid "Service order reminders (overdue orders)"
+msgstr "Lembretes das ordens de serviço (OS atrasadas)"
+
+msgid "Service order reports"
+msgstr "Relatórios de ordens de serviço"
+
+msgid "Service order settings"
+msgstr "Configurações da Ordem de Serviço"
+
+msgid "Service orders"
+msgstr "Ordens de serviço"
+
+msgid "Set the value of the km in the settings to add the cost of the km."
+msgstr "Defina o valor do km nas configurações para somar o custo do km."
+
+msgid "Set the value of the km in the settings."
+msgstr "Defina o valor do km nas configurações."
+
+msgid "Settings"
+msgstr "Configurações"
+
+msgid "Settings saved."
+msgstr "Configurações salvas."
+
+msgid "Short line under the company data, e.g. opening hours."
+msgstr "Linha curta abaixo dos dados da empresa, ex.: horário de atendimento."
+
+msgid "Showing the last %d orders. Search the list of orders by the plan to see all."
+msgstr "Mostrando as últimas %d OS. Pesquise a lista de OS pelo plano para ver todas."
+
+msgid "Shown on the A4 order, the 80 mm receipt and the customer page. Empty fields use the data of the entity of the order."
+msgstr "Aparece na OS A4, no cupom 80 mm e na página do cliente. Campos vazios usam os dados da entidade da OS."
+
+msgid "Shown to the customer and printed in the visit report."
+msgstr "Aparece para o cliente e no relatório de visita."
+
+msgid "Sign with the finger, a pen or the mouse, then save."
+msgstr "Assine com o dedo, uma caneta ou o mouse e depois salve."
+
+msgid "Signature"
+msgstr "Assinatura"
+
+msgid "Signature (optional)"
+msgstr "Assinatura (opcional)"
+
+msgid "Signature of who received the service"
+msgstr "Assinatura de quem recebeu o atendimento"
+
+msgid "Signed by"
+msgstr "Assinado por"
+
+msgid "Signed by %1$s on %2$s."
+msgstr "Assinado por %1$s em %2$s."
+
+msgid "Stage"
+msgstr "Etapa"
+
+msgid "Street, number, town. Empty = address of the location (Setup > Dropdowns > Locations)."
+msgstr "Rua, número, cidade. Vazio = endereço da localização (Configurar > Listas suspensas > Localizações)."
+
+msgid "Subtotal"
+msgstr "Subtotal"
+
+msgid "Such as \"Monthly visit - Branch 2\" or \"UPS check - Head office\"."
+msgstr "Por exemplo \"Visita mensal - Filial 2\" ou \"Revisão do nobreak - Matriz\"."
+
+msgid "Sum of the lines of the Quote tab minus the discount."
+msgstr "Soma dos itens da aba Orçamento menos o desconto."
+
+msgid "Summary of the service for the customer and the printout. The work of each visit goes in the visit."
+msgstr "Resumo do serviço para o cliente e a impressão. O trabalho de cada visita vai na própria visita."
+
+msgid "Take photo"
+msgstr "Tirar foto"
+
+msgid "Task added to ticket %1$d for visit #%2$d (%3$s)."
+msgstr "Tarefa adicionada ao chamado %1$d pela visita nº %2$d (%3$s)."
+
+msgid "Task added to ticket %d."
+msgstr "Tarefa adicionada ao chamado %d."
+
+msgid "Tax ID (CNPJ/CPF)"
+msgstr "CNPJ/CPF"
+
+msgid "Technical report"
+msgstr "Laudo técnico"
+
+msgid "Technician in charge of the service order"
+msgstr "Técnico responsável pela ordem de serviço"
+
+msgid "Technician of the visit"
+msgstr "Técnico da visita"
+
+msgid "Technician on the way"
+msgstr "Técnico a caminho"
+
+msgid "Technician on the way. Expected arrival around %s."
+msgstr "Técnico a caminho. Chegada prevista por volta das %s."
+
+msgid "Terms on the A4 order"
+msgstr "Termos na OS A4"
+
+msgid "Thank you! Your answer was recorded."
+msgstr "Obrigado! Sua resposta foi registrada."
+
+msgid "The access code could not be sent to %1$s (customer page, IP %2$s): check the e-mail settings of GLPI"
+msgstr "Não foi possível enviar o código de acesso para %1$s (página do cliente, IP %2$s): confira a configuração de e-mail do GLPI"
+
+msgid "The answer could not be recorded. Fill in your name and try again."
+msgstr "Não foi possível registrar a resposta. Preencha seu nome e tente de novo."
+
+msgid "The browser asks the technician for permission and only gives the location on HTTPS. Inform the team: the location is personal data (LGPD)."
+msgstr "O navegador pede permissão ao técnico e só informa a localização em HTTPS. Avise a equipe: a localização é dado pessoal (LGPD)."
+
+msgid "The catalog is empty: type the line or register services and parts first."
+msgstr "O catálogo está vazio: digite o item ou cadastre serviços e peças antes."
+
+msgid "The checklist could not be added: choose a checklist with items, before answering any item."
+msgstr "Não foi possível adicionar o checklist: escolha um checklist com itens, antes de responder algum item."
+
+msgid "The code expired. Ask for a new one."
+msgstr "O código expirou. Peça um novo."
+
+msgid "The code is valid for %d minutes."
+msgstr "O código vale por %d minutos."
+
+msgid "The customer and the technician get an e-mail with the date (Setup > Notifications)."
+msgstr "O cliente e o técnico recebem um e-mail com a data (Configurar > Notificações)."
+
+msgid "The customer approves on the customer page; record here an approval given in person or by phone."
+msgstr "O cliente aprova pela página do cliente; registre aqui uma aprovação dada pessoalmente ou por telefone."
+
+msgid "The km of this visit was already paid back to the technician and was not changed."
+msgstr "O km desta visita já foi reembolsado ao técnico e não foi alterado."
+
+msgid "The link is invalid or the order is no longer available. Contact the company that sent it."
+msgstr "O link é inválido ou a OS não está mais disponível. Fale com a empresa que enviou."
+
+msgid "The logo could not be saved."
+msgstr "Não foi possível salvar a logo."
+
+msgid "The logo could not be uploaded."
+msgstr "Não foi possível enviar a logo."
+
+msgid "The logo must be a PNG, JPG, WEBP or GIF image."
+msgstr "A logo deve ser uma imagem PNG, JPG, WEBP ou GIF."
+
+msgid "The logo must have at most 2 MB."
+msgstr "A logo deve ter no máximo 2 MB."
+
+msgid "The next dates follow from this one: monthly on the 10th, every week on Tuesday..."
+msgstr "As próximas datas seguem a partir desta: todo mês no dia 10, toda semana na terça..."
+
+msgid "The order and the visit appear in the agenda and in the Planning these days before the date, and the customer gets the e-mail of the scheduled visit."
+msgstr "A OS e a visita aparecem na agenda e no Planejamento com esses dias de antecedência, e o cliente recebe o e-mail da visita agendada."
+
+msgid "The order is created on %s"
+msgstr "A OS é criada em %s"
+
+msgid "The photos could not be sent. Check the connection and try again."
+msgstr "Não foi possível enviar as fotos. Confira a conexão e tente de novo."
+
+msgid "The receipt could not be saved."
+msgstr "Não foi possível salvar o comprovante."
+
+msgid "The receipt could not be uploaded (maximum 20 MB for pictures, 10 MB for PDF)."
+msgstr "Não foi possível enviar o comprovante (máximo de 20 MB para foto e 10 MB para PDF)."
+
+msgid "The service is finished: complete the order"
+msgstr "O serviço terminou: concluir a OS"
+
+msgid "The signature could not be read and was not saved."
+msgstr "Não foi possível ler a assinatura; ela não foi salva."
+
+msgid "The ticket is closed: no task was created for this visit."
+msgstr "O chamado está fechado: nenhuma tarefa foi criada para esta visita."
+
+msgid "The time and the position of the device are recorded. The browser asks for permission."
+msgstr "A hora e a posição do aparelho são registradas. O navegador pede permissão."
+
+msgid "The visit comes with these items to tick on site (toner, UPS, backup...)."
+msgstr "A visita já vem com estes itens para marcar no local (toner, nobreak, backup...)."
+
+msgid "The visit report could not be attached."
+msgstr "Não foi possível anexar o relatório de visita."
+
+msgid "This month"
+msgstr "Este mês"
+
+msgid "This order has no e-mail address registered."
+msgstr "Esta OS não tem e-mail cadastrado."
+
+msgid "This order was cancelled."
+msgstr "Esta OS foi cancelada."
+
+msgid "This year"
+msgstr "Este ano"
+
+msgid "Ticket %s"
+msgstr "Chamado %s"
+
+msgid "Time"
+msgstr "Horário"
+
+msgid "Time of the visit"
+msgstr "Horário da visita"
+
+msgid "Time on site"
+msgstr "Tempo no local"
+
+msgid "Time on site (all visits)"
+msgstr "Tempo no local (todas as visitas)"
+
+msgid "Time on site (min)"
+msgstr "Tempo no local (min)"
+
+msgid "To"
+msgstr "Até"
+
+msgid "To protect your data, the details of the order are shown only after a code sent by e-mail, and this order has no e-mail registered. Contact the company to see the details."
+msgstr "Para proteger seus dados, os detalhes da OS só aparecem após um código enviado por e-mail, e esta OS não tem e-mail cadastrado. Fale com a empresa para ver os detalhes."
+
+msgid "To protect your data, we send a 6-digit code to the e-mail registered in the order: %s."
+msgstr "Para proteger seus dados, enviamos um código de 6 dígitos para o e-mail cadastrado na OS: %s."
+
+msgid "Today"
+msgstr "Hoje"
+
+msgid "Toll"
+msgstr "Pedágio"
+
+msgid "Toll, parking…"
+msgstr "Pedágio, estacionamento…"
+
+msgid "Too many visits in the month: only the first ones are listed."
+msgstr "Muitas visitas no mês: só as primeiras foram listadas."
+
+msgid "Too many wrong attempts. Ask for a new code."
+msgstr "Muitas tentativas erradas. Peça um novo código."
+
+msgid "Total"
+msgstr "Total"
+
+msgid "Total of the month"
+msgstr "Total do mês"
+
+msgid "Total of the order"
+msgstr "Total da OS"
+
+msgid "Total paid"
+msgstr "Total pago"
+
+msgid "Total: %s"
+msgstr "Total: %s"
+
+msgid "Transport (bus, taxi, app)"
+msgstr "Transporte (ônibus, táxi, app)"
+
+msgid "Travel"
+msgstr "Deslocamento"
+
+msgid "Travel cost"
+msgstr "Custo de deslocamento"
+
+msgid "Travel expenses"
+msgstr "Despesas de deslocamento"
+
+msgid "Travel time (min)"
+msgstr "Tempo de deslocamento (min)"
+
+msgid "Turn it off for internal IT: the order records only the parts and services used, the hours and the km, without prices."
+msgstr "Desligue para TI interna: a OS registra só as peças e serviços usados, as horas e os km, sem preços."
+
+msgid "Type"
+msgstr "Tipo"
+
+msgid "Type the 6-digit code sent to %1$s. It is valid for %2$d minutes."
+msgstr "Digite o código de 6 dígitos enviado para %1$s. Ele vale por %2$d minutos."
+
+msgid "Type the name of who signs: the signature was not saved."
+msgstr "Digite o nome de quem assina: a assinatura não foi salva."
+
+msgid "Type the value of the expense."
+msgstr "Digite o valor da despesa."
+
+msgid "Undo"
+msgstr "Desfazer"
+
+msgid "Undo this refund? Its visits and expenses become pending again."
+msgstr "Desfazer este reembolso? As visitas e despesas dele voltam a ficar pendentes."
+
+msgid "Unit"
+msgstr "Unidade"
+
+msgid "Unit price"
+msgstr "Preço unitário"
+
+msgid "Update arrival"
+msgstr "Atualizar chegada"
+
+msgid "Use the code below to see the service order %1$s of %2$s."
+msgstr "Use o código abaixo para ver a ordem de serviço %1$s da %2$s."
+
+msgid "Use this checklist"
+msgstr "Usar este checklist"
+
+msgid "Use values (prices, quote approved by the customer and revenue in the report)"
+msgstr "Usar valores (preços, orçamento aprovado pelo cliente e faturamento no relatório)"
+
+msgid "Used in the header of the customer page and in the titles of the A4 order."
+msgstr "Usada no topo da página do cliente e nos títulos da OS A4."
+
+msgid "Value"
+msgstr "Valor"
+
+msgid "Value of the km driven"
+msgstr "Valor do km rodado"
+
+msgid "Values"
+msgstr "Valores"
+
+msgid "Visit"
+msgstr "Visita"
+
+msgid "Visit #%1$d cancelled: %2$s"
+msgstr "Visita nº %1$d cancelada: %2$s"
+
+msgid "Visit #%d"
+msgstr "Visita nº %d"
+
+msgid "Visit %d"
+msgstr "Visita nº %d"
+
+msgid "Visit in progress. Fill in the work done and the travel below, collect the signature and do the check-out."
+msgstr "Visita em andamento. Preencha o serviço realizado e o deslocamento abaixo, colete a assinatura e faça o check-out."
+
+msgid "Visit record"
+msgstr "Registro da visita"
+
+msgid "Visit report"
+msgstr "Relatório de visita"
+
+msgid "Visit report %1$s #%2$d"
+msgstr "Relatório de visita %1$s nº %2$d"
+
+msgid "Visit report (PDF)"
+msgstr "Relatório de visita (PDF)"
+
+msgid "Visit report attached to the order and to the ticket."
+msgstr "Relatório de visita anexado à OS e ao chamado."
+
+msgid "Visit scheduled"
+msgstr "Visita agendada"
+
+msgid "Visit scheduled."
+msgstr "Visita agendada."
+
+msgid "Visits"
+msgstr "Visitas"
+
+msgid "Visits checked out in the month: km driven × value of the km saved at the check-out, plus the expenses of the visit. An expense added later to a visit already paid stays pending for a new refund."
+msgstr "Visitas finalizadas no mês: km rodado × valor do km guardado no check-out, mais as despesas da visita. Despesa lançada depois numa visita já paga fica pendente para um novo reembolso."
+
+msgid "Visits done"
+msgstr "Visitas realizadas"
+
+msgid "Visits of the day"
+msgstr "Visitas do dia"
+
+msgid "Waiting for approval"
+msgstr "Aguardando aprovação"
+
+msgid "Warn the technician and the group when an order passes its deadline"
+msgstr "Avisar o técnico e o grupo quando uma OS passar do prazo"
+
+msgid "What to do"
+msgstr "O que fazer"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "When"
+msgstr "Quando"
+
+msgid "Whole team"
+msgstr "Toda a equipe"
+
+msgid "With area code. Used by the WhatsApp and call buttons."
+msgstr "Com DDD. Usado pelos botões de WhatsApp e de ligar."
+
+msgid "Without address, out of the route: %s"
+msgstr "Sem endereço, fora da rota: %s"
+
+msgid "Without technician"
+msgstr "Sem técnico"
+
+msgid "Work done"
+msgstr "Serviço realizado"
+
+msgid "Work done in the visit"
+msgstr "Serviço realizado na visita"
+
+msgid "Wrong code. Check the e-mail and try again."
+msgstr "Código incorreto. Confira o e-mail e tente de novo."
+
+msgid "You can ask for a new code in %s seconds."
+msgstr "Você pode pedir um novo código em %s segundos."
+
+msgid "Your full name"
+msgstr "Seu nome completo"
+
+msgid "arrive in %d min"
+msgstr "chego em %d min"
+
+msgid "current value: %s per km"
+msgstr "valor atual: %s por km"
+
+msgid "customer"
+msgstr "cliente"
+
+msgid "days"
+msgstr "dias"
+
+msgid "e.g. scratch on the lid"
+msgstr "ex.: risco na tampa"
+
+msgid "expenses %s"
+msgstr "despesas %s"
+
+msgid "image too large."
+msgstr "imagem grande demais."
+
+msgid "km %1$s + expenses %2$s"
+msgstr "km %1$s + despesas %2$s"
+
+msgid "months"
+msgstr "meses"
+
+msgid "no GPS"
+msgstr "sem GPS"
+
+msgid "no GPS: location denied in the browser"
+msgstr "sem GPS: localização negada no navegador"
+
+msgid "no GPS: the browser only gives the location on HTTPS"
+msgstr "sem GPS: o navegador só informa a localização em HTTPS"
+
+msgid "no GPS: the location did not arrive in time"
+msgstr "sem GPS: a localização não chegou a tempo"
+
+msgid "no receipt"
+msgstr "sem comprovante"
+
+msgid "only JPG, PNG, WEBP or GIF images are accepted."
+msgstr "só são aceitas imagens JPG, PNG, WEBP ou GIF."
+
+msgid "paid"
+msgstr "pago"
+
+msgid "pending"
+msgstr "pendente"
+
+msgid "receipts below"
+msgstr "comprovantes abaixo"
+
+msgid "refund"
+msgstr "reembolso"
+
+msgid "the order was cancelled."
+msgstr "a OS foi cancelada."
+
+msgid "the order was completed."
+msgstr "a OS foi concluída."
+
+msgid "the photo could not be saved."
+msgstr "não foi possível salvar a foto."
+
+msgid "visit"
+msgstr "visita"
+
+msgid "weeks"
+msgstr "semanas"
+
+msgid "— typed line —"
+msgstr "— item digitado —"
+
+msgid "%d expense without receipt."
+msgid_plural "%d expenses without receipt."
+msgstr[0] "%d despesa sem comprovante."
+msgstr[1] "%d despesas sem comprovante."
+
+msgid "%d photo added."
+msgid_plural "%d photos added."
+msgstr[0] "%d foto adicionada."
+msgstr[1] "%d fotos adicionadas."
+
+msgid "%d scheduled visit of this order was cancelled."
+msgid_plural "%d scheduled visits of this order were cancelled."
+msgstr[0] "%d visita agendada desta OS foi cancelada."
+msgstr[1] "%d visitas agendadas desta OS foram canceladas."
+
+msgid "%d stop, starting from where you are"
+msgid_plural "%d stops, starting from where you are"
+msgstr[0] "%d parada, a partir de onde você está"
+msgstr[1] "%d paradas, a partir de onde você está"
+
+msgid "%d without receipt"
+msgid_plural "%d without receipt"
+msgstr[0] "%d sem comprovante"
+msgstr[1] "%d sem comprovante"
+
+msgid "Checklist"
+msgid_plural "Checklists"
+msgstr[0] "Checklist"
+msgstr[1] "Checklists"
+
+msgid "Checklist item"
+msgid_plural "Checklist items"
+msgstr[0] "Item do checklist"
+msgstr[1] "Itens do checklist"
+
+msgid "Expense"
+msgid_plural "Expenses"
+msgstr[0] "Despesa"
+msgstr[1] "Despesas"
+
+msgid "Part or service used"
+msgid_plural "Parts and services"
+msgstr[0] "Peça ou serviço usado"
+msgstr[1] "Peças e serviços"
+
+msgid "Photo"
+msgid_plural "Photos"
+msgstr[0] "Foto"
+msgstr[1] "Fotos"
+
+msgid "Preventive plan"
+msgid_plural "Preventive plans"
+msgstr[0] "Plano preventivo"
+msgstr[1] "Planos preventivos"
+
+msgid "Quote line"
+msgid_plural "Quote"
+msgstr[0] "Item do orçamento"
+msgstr[1] "Orçamento"
+
+msgid "Refund"
+msgid_plural "Refunds"
+msgstr[0] "Reembolso"
+msgstr[1] "Reembolsos"
+
+msgid "Service or part"
+msgid_plural "Catalog of services and parts"
+msgstr[0] "Serviço ou peça"
+msgstr[1] "Catálogo de serviços e peças"
+
+msgid "Service order"
+msgid_plural "Service orders"
+msgstr[0] "Ordem de serviço"
+msgstr[1] "Ordens de serviço"
+
+msgid "Visit"
+msgid_plural "Visits"
+msgstr[0] "Visita"
+msgstr[1] "Visitas"

@@ -1,0 +1,98 @@
+{#
+ # Service Order plugin for GLPI - "Photos" tab of an order.
+ # @license GPL-3.0-or-later
+ #}
+<div class="so-photos-tab">
+    {% if canedit %}
+        <form method="post" action="{{ action }}" enctype="multipart/form-data" class="card mb-3 so-photo-upload" data-so-photo-upload>
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
+            <input type="hidden" name="upload" value="1">
+            <div class="card-body">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <label class="btn btn-primary mb-0">
+                        <i class="ti ti-camera me-1"></i>{{ __('Take photo', 'serviceorder') }}
+                        <input type="file" name="camera[]" accept="image/*" capture="environment" class="d-none" data-so-photo-input>
+                    </label>
+                    <label class="btn btn-outline-secondary mb-0">
+                        <i class="ti ti-photo-plus me-1"></i>{{ __('Choose photos', 'serviceorder') }}
+                        <input type="file" name="photos[]" accept="image/*" multiple class="d-none" data-so-photo-input>
+                    </label>
+                </div>
+                <div class="so-photo-preview mb-3" data-so-photo-preview></div>
+                <div class="row g-2 align-items-end">
+                    <div class="col-12 col-md-3">
+                        <label class="form-label" for="so_photo_stage">{{ __('Stage', 'serviceorder') }}</label>
+                        <select class="form-select" id="so_photo_stage" name="stage">
+                            {% for key, label in stages %}
+                                <option value="{{ key }}" {{ key == default_stage ? 'selected' : '' }}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-12 col-md-5">
+                        <label class="form-label" for="so_photo_caption">{{ __('Caption (optional)', 'serviceorder') }}</label>
+                        <input type="text" class="form-control" id="so_photo_caption" name="caption" maxlength="255" placeholder="{{ __('e.g. scratch on the lid', 'serviceorder') }}">
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <label class="form-check mb-2">
+                            <input class="form-check-input" type="checkbox" name="is_public" value="1" checked>
+                            <span class="form-check-label">{{ __('Customer sees', 'serviceorder') }}</span>
+                        </label>
+                    </div>
+                    <div class="col-12 col-md-2">
+                        <button type="submit" class="btn btn-success w-100" data-so-photo-submit disabled>
+                            <i class="ti ti-upload me-1"></i>{{ __('Send', 'serviceorder') }}
+                        </button>
+                    </div>
+                </div>
+                <div class="form-hint mt-2">{{ __('Photos are reduced before sending (at most 1600 px). Up to %d photos per order. Location and other camera data are removed.', 'serviceorder')|format(max) }}</div>
+                <div class="text-danger small mt-2 d-none" data-so-photo-error data-message="{{ __('The photos could not be sent. Check the connection and try again.', 'serviceorder') }}"></div>
+            </div>
+        </form>
+    {% endif %}
+
+    {% if groups is empty %}
+        <div class="alert alert-info">{{ __('No photos yet.', 'serviceorder') }}</div>
+    {% endif %}
+
+    {% for group in groups %}
+        <h4 class="so-photo-group-title">{{ group.label }} <span class="badge bg-secondary-lt">{{ group.items|length }}</span></h4>
+        <div class="so-photo-grid mb-4">
+            {% for p in group.items %}
+                <div class="card so-photo-card">
+                    <a href="{{ p.url }}" target="_blank" rel="noopener" class="so-photo-thumb">
+                        <img src="{{ p.thumb }}" alt="{{ p.caption }}" loading="lazy">
+                        {% if not p.is_public %}<span class="badge bg-dark so-photo-private"><i class="ti ti-eye-off me-1"></i>{{ __('Internal', 'serviceorder') }}</span>{% endif %}
+                    </a>
+                    <div class="card-body p-2">
+                        {% if canedit %}
+                            <form method="post" action="{{ action }}" class="d-grid gap-1">
+                                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                <input type="hidden" name="id" value="{{ p.id }}">
+                                <input type="text" class="form-control form-control-sm" name="caption" value="{{ p.caption }}" maxlength="255" placeholder="{{ __('Caption (optional)', 'serviceorder') }}">
+                                <select class="form-select form-select-sm" name="stage">
+                                    {% for key, label in stages %}
+                                        <option value="{{ key }}" {{ key == p.stage ? 'selected' : '' }}>{{ label }}</option>
+                                    {% endfor %}
+                                </select>
+                                <label class="form-check form-check-sm mb-0">
+                                    <input class="form-check-input" type="checkbox" name="is_public" value="1" {{ p.is_public ? 'checked' : '' }}>
+                                    <span class="form-check-label small">{{ __('Customer sees', 'serviceorder') }}</span>
+                                </label>
+                                <div class="d-flex gap-1">
+                                    <button type="submit" name="update" value="1" class="btn btn-sm btn-outline-secondary flex-fill"><i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}</button>
+                                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-outline-danger flex-fill" title="{{ _x('button', 'Delete permanently') }}"
+                                            onclick="return confirm('{{ __('Remove this photo?', 'serviceorder')|e('js') }}');"><i class="ti ti-trash me-1"></i>{{ __('Remove', 'serviceorder') }}</button>
+                                </div>
+                            </form>
+                        {% elseif p.caption %}
+                            <div class="small">{{ p.caption }}</div>
+                        {% endif %}
+                        <div class="text-secondary small mt-1">{{ p.date }}{% if p.user %} · {{ p.user }}{% endif %}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+</div>
+<script src="{{ js }}"></script>

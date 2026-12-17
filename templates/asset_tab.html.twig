@@ -1,0 +1,90 @@
+{#
+ # Service Order plugin for GLPI - "Field visits" tab of an asset: orders and visits of the asset.
+ # @license GPL-3.0-or-later
+ #}
+<div class="so-asset-tab">
+    <div class="row g-2 mb-3">
+        <div class="col-6 col-md-3"><div class="card card-sm h-100"><div class="card-body">
+            <div class="text-secondary small">{{ __('Service orders', 'serviceorder') }}</div>
+            <div class="h2 mb-0">{{ total }}</div>
+        </div></div></div>
+        <div class="col-6 col-md-3"><div class="card card-sm h-100"><div class="card-body">
+            <div class="text-secondary small">{{ __('Visits done', 'serviceorder') }}</div>
+            <div class="h2 mb-0">{{ done }}</div>
+        </div></div></div>
+        <div class="col-6 col-md-3"><div class="card card-sm h-100"><div class="card-body">
+            <div class="text-secondary small">{{ __('Time on site', 'serviceorder') }}</div>
+            <div class="h2 mb-0">{{ on_site }}</div>
+        </div></div></div>
+        <div class="col-6 col-md-3"><div class="card card-sm h-100"><div class="card-body">
+            <div class="text-secondary small">{{ __('Last visit', 'serviceorder') }}</div>
+            <div class="h3 mb-0">{{ last_visit }}</div>
+        </div></div></div>
+    </div>
+
+    {% if recurring %}
+        <div class="alert alert-warning d-flex align-items-center gap-2" role="alert">
+            <i class="ti ti-repeat fs-2"></i>
+            <div>{{ __('Recurring problem? %1$d service orders for this equipment in the last %2$d days.', 'serviceorder')|format(recurring, days) }}</div>
+        </div>
+    {% endif %}
+
+    {% if can_add %}
+        <div class="mb-3">
+            <a class="btn btn-primary" href="{{ add_url }}"><i class="ti ti-plus me-1"></i>{{ __('New service order for this equipment', 'serviceorder') }}</a>
+        </div>
+    {% endif %}
+
+    {% for os in orders %}
+        <div class="card mb-3">
+            <div class="card-header d-flex flex-wrap align-items-center gap-2">
+                <a href="{{ os.url }}" class="fw-bold">{{ os.number }}</a>
+                {{ os.status|raw }}
+                <span class="text-secondary small">{{ __('Opened on %s', 'serviceorder')|format(os.date_open) }}</span>
+                {% if os.tech %}<span class="text-secondary small"><i class="ti ti-user me-1"></i>{{ os.tech }}</span>{% endif %}
+                {% if os.ticket %}<a class="small" href="{{ os.ticket.url }}"><i class="ti ti-ticket me-1"></i>{{ __('Ticket %s', 'serviceorder')|format(os.ticket.id) }}</a>{% endif %}
+                {% if os.by_serial %}<span class="badge bg-secondary-lt" title="{{ __('Order without linked asset, found by the serial number', 'serviceorder') }}">{{ __('By serial number', 'serviceorder') }}</span>{% endif %}
+            </div>
+            <div class="card-body">
+                {% if os.defect %}
+                    <div class="mb-2"><span class="text-secondary small d-block">{{ __('Reported defect', 'serviceorder') }}</span><span class="so-pre">{{ os.defect }}</span></div>
+                {% endif %}
+                {% if os.diagnosis %}
+                    <div class="mb-2"><span class="text-secondary small d-block">{{ __('Diagnosis', 'serviceorder') }}</span><span class="so-pre">{{ os.diagnosis }}</span></div>
+                {% endif %}
+                {% if os.visits is not empty %}
+                    <div class="table-responsive">
+                        <table class="table table-sm table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>{{ __('Visit', 'serviceorder') }}</th>
+                                    <th>{{ __('Status') }}</th>
+                                    <th>{{ __('Technician') }}</th>
+                                    <th>{{ __('Time on site', 'serviceorder') }}</th>
+                                    <th>{{ __('Work done', 'serviceorder') }}</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for v in os.visits %}
+                                    <tr>
+                                        <td class="text-nowrap"><a href="{{ v.url }}">{{ v.date ?: '—' }}</a></td>
+                                        <td><span class="badge" style="background: {{ v.status_color }}; color: #fff">{{ v.status_label }}</span></td>
+                                        <td>{{ v.technician }}</td>
+                                        <td class="text-nowrap">{{ v.on_site }}</td>
+                                        <td class="so-pre">{{ v.work_done ? (v.work_done|length > 240 ? v.work_done|slice(0, 240) ~ "…" : v.work_done) : '—' }}</td>
+                                        <td class="text-end text-nowrap">
+                                            {% if v.report_url %}<a class="btn btn-sm btn-outline-secondary" href="{{ v.report_url }}" target="_blank"><i class="ti ti-file-type-pdf me-1"></i>{{ __('Report', 'serviceorder') }}</a>{% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% else %}
+                    <div class="text-secondary small">{{ __('No visit scheduled yet.', 'serviceorder') }}</div>
+                {% endif %}
+            </div>
+        </div>
+    {% endfor %}
+</div>

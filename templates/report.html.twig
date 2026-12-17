@@ -1,0 +1,221 @@
+{#
+ # Service Order plugin for GLPI - reports page.
+ # @license GPL-3.0-or-later
+ #}
+<div class="container-fluid so-report">
+    <div class="d-flex flex-wrap align-items-end gap-3 mb-3">
+        <form method="get" action="{{ action }}" class="d-flex flex-wrap align-items-end gap-2">
+            <div>
+                <label class="form-label mb-1" for="so_from">{{ __('From', 'serviceorder') }}</label>
+                <input type="date" class="form-control" id="so_from" name="from" value="{{ r.from }}" required>
+            </div>
+            <div>
+                <label class="form-label mb-1" for="so_to">{{ __('To', 'serviceorder') }}</label>
+                <input type="date" class="form-control" id="so_to" name="to" value="{{ r.to }}" required>
+            </div>
+            <button type="submit" class="btn btn-primary"><i class="ti ti-filter me-1"></i>{{ __('Apply', 'serviceorder') }}</button>
+        </form>
+        <div class="btn-group flex-wrap" role="group" aria-label="{{ __('Period', 'serviceorder') }}">
+            {% for p in presets %}
+                <a class="btn {{ p.active ? 'btn-secondary' : 'btn-outline-secondary' }}" href="{{ p.url }}">{{ p.label }}</a>
+            {% endfor %}
+        </div>
+        <a class="btn btn-outline-secondary ms-lg-auto" href="{{ csv_url }}"><i class="ti ti-file-spreadsheet me-1"></i>{{ __('Export CSV', 'serviceorder') }}</a>
+    </div>
+
+    <div class="row row-cards mb-3">
+        {% set tiles = [
+            {label: __('Opened in the period', 'serviceorder'), value: r.opened, icon: 'ti-file-plus'},
+            {label: __('Completed in the period', 'serviceorder'), value: r.completed, icon: 'ti-circle-check'},
+            {label: __('Average time to complete (days)', 'serviceorder'), value: r.turnaround_days, icon: 'ti-clock-hour-4', hint: __('From opening to completion', 'serviceorder')},
+            {label: __('Visits done', 'serviceorder'), value: r.visits_done, icon: 'ti-map-pin-check'},
+            {label: __('Time on site', 'serviceorder'), value: r.on_site, icon: 'ti-hourglass', hint: __('From check-in to check-out', 'serviceorder')},
+            {label: __('Travel', 'serviceorder'), value: r.km, icon: 'ti-route', hint: __('%s on the road', 'serviceorder')|format(r.travel)},
+            r.km_costing
+                ? {label: __('Travel cost', 'serviceorder'), value: r.travel_cost, icon: 'ti-receipt',
+                   hint: __('Km %1$s + expenses %3$s · current value: %2$s per km', 'serviceorder')|format(r.km_cost, r.km_rate, r.expense)}
+                : {label: __('Travel expenses', 'serviceorder'), value: r.expense, icon: 'ti-receipt',
+                   hint: __('Set the value of the km in the settings to add the cost of the km.', 'serviceorder')},
+        ] %}
+        {% if r.pricing %}
+            {% set tiles = tiles|merge([
+                {label: __('Revenue (completed)', 'serviceorder'), value: r.revenue, icon: 'ti-cash'},
+                {label: __('Quote approval rate', 'serviceorder'), value: r.approval_rate, icon: 'ti-thumb-up', hint: __('%1$s approved, %2$s rejected', 'serviceorder')|format(r.approved, r.rejected)},
+            ]) %}
+        {% endif %}
+        {% for tile in tiles %}
+            <div class="col-6 col-md-4 {{ r.pricing ? 'col-xl-4' : 'col-xl-3' }}">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <div class="text-secondary small"><i class="ti {{ tile.icon }} me-1"></i>{{ tile.label }}</div>
+                        <div class="so-report-value">{{ tile.value }}</div>
+                        {% if tile.hint is defined %}<div class="text-secondary small">{{ tile.hint }}</div>{% endif %}
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="row row-cards mb-3">
+        <div class="col-xl-4">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="card-title">{{ __('Open orders now', 'serviceorder') }}</h3>
+                    <span class="ms-auto text-secondary">{{ __('Total: %s', 'serviceorder')|format(r.backlog_total) }}</span>
+                </div>
+                <table class="table table-sm card-table mb-0">
+                    <thead><tr><th>{{ __('Status') }}</th><th class="w-50"></th><th class="text-end">{{ __('Orders', 'serviceorder') }}</th></tr></thead>
+                    <tbody>
+                    {% for row in r.backlog %}
+                        <tr>
+                            <td><span class="badge" style="background-color: {{ row.color }}; color: #fff">{{ row.label }}</span></td>
+                            <td><div class="so-bar" title="{{ row.label }}: {{ row.count }}">{% if row.pct > 0 %}<span style="width: {{ max(row.pct, 1) }}%"></span>{% endif %}</div></td>
+                            <td class="text-end fw-bold">{{ row.count }}</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-xl-8">
+            <div class="card h-100">
+                <div class="card-header"><h3 class="card-title">{{ __('By technician', 'serviceorder') }}</h3></div>
+                {% if r.technicians is empty %}
+                    <div class="card-body text-secondary">{{ __('No order in the period.', 'serviceorder') }}</div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-sm card-table mb-0">
+                            <thead><tr>
+                                <th>{{ __('Technician') }}</th>
+                                <th class="text-end">{{ __('Orders opened', 'serviceorder') }}</th>
+                                <th class="text-end">{{ __('Orders completed', 'serviceorder') }}</th>
+                                <th class="text-end">{{ _n('Visit', 'Visits', 2, 'serviceorder') }}</th>
+                                <th class="text-end">{{ __('Time on site', 'serviceorder') }}</th>
+                                <th class="w-25"></th>
+                                <th class="text-end">{{ __('Km', 'serviceorder') }}</th>
+                                {% if r.km_costing %}<th class="text-end">{{ __('Cost of the km', 'serviceorder') }}</th>{% endif %}
+                                <th class="text-end">{{ __('Expenses', 'serviceorder') }}</th>
+                                {% if r.km_costing %}<th class="text-end">{{ __('Travel cost', 'serviceorder') }}</th>{% endif %}
+                                {% if r.pricing %}<th class="text-end">{{ __('Revenue', 'serviceorder') }}</th>{% endif %}
+                            </tr></thead>
+                            <tbody>
+                            {% for row in r.technicians %}
+                                <tr>
+                                    <td>{{ row.name }}</td>
+                                    <td class="text-end">{{ row.opened }}</td>
+                                    <td class="text-end">{{ row.completed }}</td>
+                                    <td class="text-end">{{ row.visits }}</td>
+                                    <td class="text-end fw-bold text-nowrap">{{ row.on_site }}</td>
+                                    <td><div class="so-bar" title="{{ row.name }}: {{ row.on_site }}">{% if row.pct > 0 %}<span style="width: {{ max(row.pct, 1) }}%"></span>{% endif %}</div></td>
+                                    <td class="text-end text-nowrap">{{ row.km }}</td>
+                                    {% if r.km_costing %}<td class="text-end text-nowrap">{{ row.km_cost }}</td>{% endif %}
+                                    <td class="text-end text-nowrap">{{ row.expense }}</td>
+                                    {% if r.km_costing %}<td class="text-end text-nowrap fw-bold">{{ row.travel_cost }}</td>{% endif %}
+                                    {% if r.pricing %}<td class="text-end text-nowrap">{{ row.revenue }}</td>{% endif %}
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-header"><h3 class="card-title">{{ __('Most used parts and services (completed orders)', 'serviceorder') }}</h3></div>
+        {% if r.top_items is empty %}
+            <div class="card-body text-secondary">{{ __('No order completed in the period.', 'serviceorder') }}</div>
+        {% else %}
+            <div class="table-responsive">
+                <table class="table table-sm card-table mb-0">
+                    <thead><tr>
+                        <th>{{ __('Description') }}</th>
+                        <th>{{ _n('Type', 'Types', 1) }}</th>
+                        <th class="text-end">{{ __('Quantity', 'serviceorder') }}</th>
+                        <th class="text-end">{{ __('Orders', 'serviceorder') }}</th>
+                        <th class="w-25"></th>
+                        {% if r.pricing %}<th class="text-end">{{ __('Amount', 'serviceorder') }}</th>{% endif %}
+                    </tr></thead>
+                    <tbody>
+                    {% for row in r.top_items %}
+                        <tr>
+                            <td>{{ row.description }}</td>
+                            <td>{{ row.type }}</td>
+                            <td class="text-end">{{ row.qty }}</td>
+                            <td class="text-end">{{ row.orders }}</td>
+                            <td><div class="so-bar" title="{{ row.description }}: {{ r.pricing ? row.amount : row.qty }}">{% if row.pct > 0 %}<span style="width: {{ max(row.pct, 1) }}%"></span>{% endif %}</div></td>
+                            {% if r.pricing %}<td class="text-end fw-bold">{{ row.amount }}</td>{% endif %}
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% endif %}
+    </div>
+
+    <div class="row row-cards mb-4">
+        <div class="col-xl-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-calendar-event me-1"></i>{{ __('Next visits (7 days)', 'serviceorder') }}</h3>
+                    <span class="ms-auto badge bg-secondary-lt">{{ r.upcoming|length }}</span>
+                </div>
+                {% if r.upcoming is empty %}
+                    <div class="card-body text-secondary">{{ __('No visit scheduled for the next 7 days.', 'serviceorder') }}</div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-sm card-table mb-0">
+                            <thead><tr>
+                                <th>{{ __('When', 'serviceorder') }}</th><th>{{ __('Number', 'serviceorder') }}</th>
+                                <th>{{ __('Customer', 'serviceorder') }}</th><th>{{ __('Technician') }}</th>
+                            </tr></thead>
+                            <tbody>
+                            {% for row in r.upcoming %}
+                                <tr>
+                                    <td class="text-nowrap"><a href="{{ row.url }}">{{ row.date_short }} {{ row.time_start }}</a></td>
+                                    <td><a href="{{ row.order_url }}">{{ row.order_number }}</a></td>
+                                    <td>{{ row.customer }}{% if row.address %}<div class="text-secondary small">{{ row.address }}</div>{% endif %}</td>
+                                    <td>{{ row.technician }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+        <div class="col-xl-6">
+            <div class="card h-100">
+                <div class="card-header">
+                    <h3 class="card-title"><i class="ti ti-alarm me-1"></i>{{ __('Overdue', 'serviceorder') }}</h3>
+                    <span class="ms-auto badge bg-secondary-lt">{{ r.overdue|length }}</span>
+                </div>
+                {% if r.overdue is empty %}
+                    <div class="card-body text-secondary">{{ __('No order past its deadline.', 'serviceorder') }}</div>
+                {% else %}
+                    <div class="table-responsive">
+                        <table class="table table-sm card-table mb-0">
+                            <thead><tr>
+                                <th>{{ __('Number', 'serviceorder') }}</th><th>{{ __('Status') }}</th><th>{{ __('Customer', 'serviceorder') }}</th>
+                                <th>{{ __('Technician') }}</th><th>{{ __('Due date', 'serviceorder') }}</th><th class="text-end">{{ __('Days late', 'serviceorder') }}</th>
+                            </tr></thead>
+                            <tbody>
+                            {% for row in r.overdue %}
+                                <tr>
+                                    <td><a href="{{ row.url }}">{{ row.number }}</a></td>
+                                    <td><span class="badge" style="background-color: {{ row.color }}; color: #fff">{{ row.status }}</span></td>
+                                    <td>{{ row.customer }}<div class="text-secondary small">{{ row.equipment }}</div></td>
+                                    <td>{{ row.technician }}</td>
+                                    <td>{{ row.due }}</td>
+                                    <td class="text-end fw-bold">{{ row.days }}</td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>

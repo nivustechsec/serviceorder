@@ -1,0 +1,41 @@
+{#
+ # Service Order plugin for GLPI - "Service orders" tab of a ticket.
+ # @license GPL-3.0-or-later
+ #}
+<div class="serviceorder-ticket-tab">
+    {% if can_add %}
+        <div class="mb-3">
+            <a class="btn btn-primary" href="{{ add_url }}">
+                <i class="ti ti-plus"></i> {{ __('New service order from this ticket', 'serviceorder') }}
+            </a>
+        </div>
+    {% endif %}
+    <div class="table-responsive">
+        <table class="table table-hover card-table">
+            <thead>
+                <tr>
+                    <th>{{ __('Number', 'serviceorder') }}</th>
+                    <th>{{ __('Status') }}</th>
+                    <th>{{ __('Next visit', 'serviceorder') }}</th>
+                    <th>{{ __('Technician') }}</th>
+                    <th>{{ __('Opening date') }}</th>
+                    {% if pricing %}<th class="text-end">{{ __('Total', 'serviceorder') }}</th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for os in orders %}
+                    <tr>
+                        <td><a href="{{ os.url }}" class="fw-bold">{{ os.number }}</a></td>
+                        <td>{{ os.status|raw }}</td>
+                        <td>{{ os.next_visit ?: '—' }}</td>
+                        <td>{{ os.tech }}</td>
+                        <td>{{ os.date_open }}</td>
+                        {% if pricing %}<td class="text-end">{{ os.total }}</td>{% endif %}
+                    </tr>
+                {% else %}
+                    <tr><td colspan="6" class="text-center text-muted py-4">{{ __('No service order for this ticket.', 'serviceorder') }}</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>

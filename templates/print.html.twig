@@ -1,0 +1,208 @@
+{#
+ # Service Order plugin for GLPI - printouts: A4 order and 80 mm thermal receipt.
+ # @license GPL-3.0-or-later
+ #}
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+    <meta charset="utf-8">
+    <title>{{ os.number }}</title>
+    <link rel="stylesheet" href="{{ css }}">
+</head>
+<body class="layout-{{ layout }}" style="--so-accent: {{ os.company.color }}">
+<div class="noprint toolbar">
+    <button type="button" onclick="window.print()">{{ __('Print', 'serviceorder') }}</button>
+</div>
+
+{% if layout == 'thermal' %}
+    <div class="ticket">
+        {% if os.company.logo %}<img class="t-logo" src="{{ os.company.logo }}" alt="">{% endif %}
+        <div class="t-center t-bold">{{ os.company.name }}</div>
+        {% if os.company.document %}<div class="t-center">{{ os.company.document }}</div>{% endif %}
+        {% if os.company.phone or os.company.whatsapp %}<div class="t-center">{{ os.company.phone }}{% if os.company.phone and os.company.whatsapp %} · {% endif %}{% if os.company.whatsapp %}WhatsApp {{ os.company.whatsapp }}{% endif %}</div>{% endif %}
+        <div class="t-sep"></div>
+        <div class="t-center t-big">{{ os.number }}</div>
+        <div class="t-center">{{ os.status_label }}</div>
+        <div class="t-sep"></div>
+        <div><b>{{ __('Customer', 'serviceorder') }}:</b> {{ os.customer_name }}</div>
+        {% if os.customer_phone %}<div><b>{{ __('Phone') }}:</b> {{ os.customer_phone }}</div>{% endif %}
+        {% if os.address %}<div><b>{{ __('Address') }}:</b> {{ os.address }}</div>{% endif %}
+        {% if os.equipment %}<div><b>{{ __('Equipment', 'serviceorder') }}:</b> {{ os.equipment }}</div>{% endif %}
+        {% if os.serial %}<div><b>{{ __('S/N', 'serviceorder') }}:</b> {{ os.serial }}</div>{% endif %}
+        <div><b>{{ __('Opening date') }}:</b> {{ os.date_open }}</div>
+        {% if os.next_visit %}<div><b>{{ __('Next visit', 'serviceorder') }}:</b> {{ os.next_visit.date }}</div>{% endif %}
+        <div class="t-sep"></div>
+        <div><b>{{ __('Reported defect', 'serviceorder') }}:</b></div>
+        <div class="t-pre">{{ os.reported_defect }}</div>
+        {% for v in os.visits %}
+            <div class="t-sep"></div>
+            <div><b>{{ __('Visit #%d', 'serviceorder')|format(v.rank) }}</b> — {{ v.status_label }}</div>
+            {% if v.checkin %}<div>{{ v.checkin }} → {{ v.checkout ?: '…' }} ({{ v.on_site }})</div>{% else %}<div>{{ v.date_scheduled }}</div>{% endif %}
+            {% if v.work_done %}<div class="t-pre">{{ v.work_done }}</div>{% endif %}
+        {% endfor %}
+        {% if os.lines is not empty %}
+            <div class="t-sep"></div>
+            {% for line in os.lines %}
+                <div class="t-row"><span>{{ line.qty_display }}x {{ line.description }}</span>{% if os.pricing %}<span>{{ line.total_display }}</span>{% endif %}</div>
+            {% endfor %}
+            {% if os.pricing %}
+                {% if os.discount %}<div class="t-row"><span>{{ __('Discount', 'serviceorder') }}</span><span>-{{ os.discount }}</span></div>{% endif %}
+                <div class="t-row t-bold"><span>{{ __('Total', 'serviceorder') }}</span><span>{{ os.total }}</span></div>
+            {% endif %}
+        {% endif %}
+        <div class="t-sep"></div>
+        <div class="t-center">{{ __('Follow your order:', 'serviceorder') }}</div>
+        <div class="t-qr">{{ os.qr_svg|raw }}</div>
+        <div class="t-sep"></div>
+        <div class="t-sign">{{ __('Customer signature', 'serviceorder') }}</div>
+        {% if os.company.thermal_footer %}<div class="t-sep"></div><div class="t-center t-pre">{{ os.company.thermal_footer }}</div>{% endif %}
+    </div>
+
+{% else %}
+    <div class="sheet">
+        <header class="a4-head">
+            <div class="a4-brand">
+                {% if os.company.logo %}<img class="a4-logo" src="{{ os.company.logo }}" alt="">{% endif %}
+                <div>
+                    <div class="a4-company">{{ os.company.name }}</div>
+                    {% if os.company.document %}<div class="a4-muted">{{ os.company.document }}</div>{% endif %}
+                    {% if os.company.address %}<div class="a4-muted">{{ os.company.address }}</div>{% endif %}
+                    <div class="a4-muted">{{ [os.company.phone, os.company.whatsapp ? 'WhatsApp ' ~ os.company.whatsapp : '', os.company.email]|filter(v => v)|join(' · ') }}</div>
+                    {% if os.company.website %}<div class="a4-muted">{{ os.company.website }}</div>{% endif %}
+                    {% if os.company.note %}<div class="a4-muted">{{ os.company.note }}</div>{% endif %}
+                </div>
+            </div>
+            <div class="a4-id">
+                <div class="a4-title">{{ __('Service order', 'serviceorder') }}</div>
+                <div class="a4-number">{{ os.number }}</div>
+                <div class="a4-status" style="border-color: {{ os.status_color }}; color: {{ os.status_color }}">{{ os.status_label }}</div>
+            </div>
+        </header>
+
+        <table class="a4-info">
+            <tr>
+                <th>{{ __('Customer', 'serviceorder') }}</th><td>{{ os.customer_name }}</td>
+                <th>{{ __('Phone') }}</th><td>{{ os.customer_phone }}</td>
+            </tr>
+            <tr>
+                <th>{{ _n('Email', 'Emails', 1) }}</th><td>{{ os.customer_email }}</td>
+                <th>{{ __('Technician') }}</th><td>{{ os.technician }}</td>
+            </tr>
+            <tr>
+                <th>{{ __('Service address', 'serviceorder') }}</th><td colspan="3" class="pre">{{ os.address }}</td>
+            </tr>
+            {% if os.equipment or os.serial %}
+                <tr>
+                    <th>{{ __('Equipment', 'serviceorder') }}</th>
+                    {% if os.serial %}
+                        <td>{{ os.equipment }}</td><th>{{ __('Serial number') }}</th><td>{{ os.serial }}</td>
+                    {% else %}
+                        <td colspan="3">{{ os.equipment }}</td>
+                    {% endif %}
+                </tr>
+            {% endif %}
+            <tr>
+                <th>{{ __('Opening date') }}</th><td>{{ os.date_open }}</td>
+                <th>{{ os.date_done ? __('Completion date', 'serviceorder') : __('Due date', 'serviceorder') }}</th><td>{{ os.date_done ?: os.date_due }}</td>
+            </tr>
+        </table>
+        <div class="a4-block">
+            <h3>{{ __('Reported defect', 'serviceorder') }}</h3>
+            <p class="pre">{{ os.reported_defect ?: '—' }}</p>
+        </div>
+        {% if os.diagnosis %}
+            <div class="a4-block">
+                <h3>{{ __('Technical report', 'serviceorder') }}</h3>
+                <p class="pre">{{ os.diagnosis }}</p>
+            </div>
+        {% endif %}
+
+        {% if os.visits is not empty %}
+            <table class="a4-lines">
+                <thead><tr>
+                    <th>#</th><th>{{ __('Technician') }}</th><th>{{ __('Check-in', 'serviceorder') }}</th><th>{{ __('Check-out', 'serviceorder') }}</th>
+                    <th class="r">{{ __('On site', 'serviceorder') }}</th><th class="r">{{ __('Travel', 'serviceorder') }}</th>
+                </tr></thead>
+                <tbody>
+                {% for v in os.visits %}
+                    <tr>
+                        <td>{{ v.rank }}</td>
+                        <td>{{ v.technician }}</td>
+                        <td>{{ v.checkin ?: v.date_scheduled ~ ' (' ~ v.status_label|lower ~ ')' }}</td>
+                        <td>{{ v.checkout ?: '—' }}</td>
+                        <td class="r">{{ v.on_site }}</td>
+                        <td class="r">{{ v.travel_km_display }}</td>
+                    </tr>
+                    {% if v.work_done %}<tr><td></td><td colspan="5" class="pre a4-muted">{{ v.work_done }}</td></tr>{% endif %}
+                {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr class="a4-total"><td colspan="4" class="r">{{ __('Total', 'serviceorder') }}</td><td class="r">{{ os.visit_totals.on_site }}</td><td class="r">{{ os.visit_totals.km }}</td></tr>
+                </tfoot>
+            </table>
+        {% endif %}
+
+        {% if os.lines is not empty %}
+            <table class="a4-lines">
+                <thead><tr>
+                    <th>{{ _n('Type', 'Types', 1) }}</th><th>{{ __('Description') }}</th><th class="r">{{ __('Qty', 'serviceorder') }}</th>
+                    {% if os.pricing %}<th class="r">{{ __('Unit price', 'serviceorder') }}</th><th class="r">{{ __('Total', 'serviceorder') }}</th>{% endif %}
+                </tr></thead>
+                <tbody>
+                {% for line in os.lines %}
+                    <tr>
+                        <td>{{ line.type_label }}</td><td>{{ line.description }}</td><td class="r">{{ line.qty_display }}</td>
+                        {% if os.pricing %}<td class="r">{{ line.unit_display }}</td><td class="r">{{ line.total_display }}</td>{% endif %}
+                    </tr>
+                {% endfor %}
+                </tbody>
+                {% if os.pricing %}
+                    <tfoot>
+                        <tr><td colspan="4" class="r">{{ __('Subtotal', 'serviceorder') }}</td><td class="r">{{ os.subtotal }}</td></tr>
+                        {% if os.discount %}<tr><td colspan="4" class="r">{{ __('Discount', 'serviceorder') }}</td><td class="r">− {{ os.discount }}</td></tr>{% endif %}
+                        <tr class="a4-total"><td colspan="4" class="r">{{ __('Total', 'serviceorder') }}</td><td class="r">{{ os.total }}</td></tr>
+                    </tfoot>
+                {% endif %}
+            </table>
+            {% if os.pricing and os.approval_status == 2 %}
+                <p class="a4-muted">{{ __('Quote approved by %1$s on %2$s.', 'serviceorder')|format(os.approval_name, os.approval_date) }}</p>
+            {% endif %}
+        {% endif %}
+
+        {% if photos is not empty %}
+            <div class="a4-block a4-photos-block">
+                <h3>{{ _n('Photo', 'Photos', 2, 'serviceorder') }}</h3>
+                {% for group in photos %}
+                    <div class="a4-photo-stage">{{ group.label }}</div>
+                    <div class="a4-photos">
+                        {% for p in group.items %}
+                            <figure><img src="{{ p.url }}" alt="">{% if p.caption %}<figcaption>{{ p.caption }}</figcaption>{% endif %}</figure>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% set signed = os.visits|filter(v => v.signature) %}
+        <div class="a4-signs">
+            {% for v in signed|slice(-2) %}
+                <div class="a4-sign">
+                    <img src="{{ v.signature }}" alt="">
+                    <div class="a4-sign-line">{{ __('Visit #%d', 'serviceorder')|format(v.rank) }} — {{ v.signature_name }}</div>
+                    <div class="a4-muted">{{ v.signature_date }}</div>
+                </div>
+            {% else %}
+                <div class="a4-sign">
+                    <div class="a4-sign-line">{{ __('Signature of who received the service', 'serviceorder') }}</div>
+                </div>
+            {% endfor %}
+            <div class="a4-qr">
+                {{ os.qr_svg|raw }}
+                <div class="a4-muted">{{ __('Follow your order', 'serviceorder') }}</div>
+            </div>
+        </div>
+        {% if os.company.terms %}<p class="a4-terms pre">{{ os.company.terms }}</p>{% endif %}
+    </div>
+{% endif %}
+</body>
+</html>

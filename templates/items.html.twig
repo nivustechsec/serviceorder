@@ -1,0 +1,127 @@
+{#
+ # Service Order plugin for GLPI - "Parts and services" tab ("Quote" with the values on): lines of the order.
+ # @license GPL-3.0-or-later
+ #}
+<div class="serviceorder-items">
+    {% if canedit %}
+        <form method="post" action="{{ form_url }}" class="card card-body mb-3" data-serviceorder-line-form>
+            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
+            <div class="row g-2 align-items-end">
+                <div class="col-12 col-lg-4">
+                    <label class="form-label">{{ __('From the catalog', 'serviceorder') }}</label>
+                    <select class="form-select" name="plugin_serviceorder_catalogitems_id" data-serviceorder-catalog>
+                        <option value="0">{{ __('— typed line —', 'serviceorder') }}</option>
+                        {% for id, entry in catalog %}
+                            <option value="{{ id }}" data-price="{{ entry.price }}" data-type="{{ entry.type }}">{{ entry.label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-12 {{ pricing ? 'col-lg-3' : 'col-lg-4' }}">
+                    <label class="form-label">{{ __('Description') }}</label>
+                    <input type="text" class="form-control" name="description" maxlength="255" placeholder="{{ __('Empty = name in the catalog', 'serviceorder') }}">
+                </div>
+                <div class="col-6 col-lg-1">
+                    <label class="form-label">{{ _n('Type', 'Types', 1) }}</label>
+                    <select class="form-select" name="type">
+                        {% for key, label in types %}
+                            <option value="{{ key }}">{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-6 col-lg-1">
+                    <label class="form-label">{{ __('Qty', 'serviceorder') }}</label>
+                    <input type="number" class="form-control" name="quantity" value="1" min="0.01" step="0.01" required>
+                </div>
+                {% if pricing %}
+                    <div class="col-6 col-lg-1">
+                        <label class="form-label">{{ __('Unit price', 'serviceorder') }}</label>
+                        <input type="number" class="form-control" name="unit_price" min="0" step="0.01" placeholder="0.00">
+                    </div>
+                    <div class="col-6 col-lg-1">
+                        <label class="form-label">{{ __('Discount', 'serviceorder') }}</label>
+                        <input type="number" class="form-control" name="discount" min="0" step="0.01" value="0">
+                    </div>
+                {% endif %}
+                <div class="col-12 {{ pricing ? 'col-lg-1' : 'col-lg-2' }}">
+                    <button type="submit" name="add" value="1" class="btn btn-primary w-100"><i class="ti ti-plus"></i> {{ _x('button', 'Add') }}</button>
+                </div>
+            </div>
+            {% if catalog is empty %}
+                <div class="text-muted small mt-2">
+                    {{ __('The catalog is empty: type the line or register services and parts first.', 'serviceorder') }}
+                    {% if can_catalog %}<a href="{{ catalog_url }}">{{ __('Add to the catalog', 'serviceorder') }}</a>{% endif %}
+                </div>
+            {% endif %}
+        </form>
+    {% elseif closed %}
+        <div class="alert alert-info"><i class="ti ti-lock"></i> {{ __('Completed or cancelled order: the parts and services can no longer change.', 'serviceorder') }}</div>
+    {% endif %}
+
+    <div class="table-responsive">
+        <table class="table table-hover card-table">
+            <thead>
+                <tr>
+                    <th>{{ _n('Type', 'Types', 1) }}</th>
+                    <th>{{ __('Description') }}</th>
+                    <th class="text-end">{{ __('Qty', 'serviceorder') }}</th>
+                    {% if pricing %}
+                        <th class="text-end">{{ __('Unit price', 'serviceorder') }}</th>
+                        <th class="text-end">{{ __('Discount', 'serviceorder') }}</th>
+                        <th class="text-end">{{ __('Total', 'serviceorder') }}</th>
+                    {% endif %}
+                    {% if canedit %}<th></th>{% endif %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for line in lines %}
+                    <tr>
+                        <td><span class="badge {{ line.type == 'part' ? 'bg-azure-lt' : 'bg-green-lt' }}">{{ line.type_label }}</span></td>
+                        <td>{{ line.description }}</td>
+                        <td class="text-end">{{ line.qty_display }}</td>
+                        {% if pricing %}
+                            <td class="text-end">{{ line.unit_display }}</td>
+                            <td class="text-end">{{ line.discount > 0 ? line.discount|number_format(2, ',', '.') : '—' }}</td>
+                            <td class="text-end fw-bold">{{ line.total_display }}</td>
+                        {% endif %}
+                        {% if canedit %}
+                            <td class="text-end">
+                                <form method="post" action="{{ form_url }}" class="d-inline">
+                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    <input type="hidden" name="id" value="{{ line.id }}">
+                                    <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ _x('button', 'Delete permanently') }}"
+                                            onclick="return confirm('{{ __('Remove this line?', 'serviceorder')|e('js') }}');">
+                                        <i class="ti ti-trash"></i>
+                                    </button>
+                                </form>
+                            </td>
+                        {% endif %}
+                    </tr>
+                {% else %}
+                    <tr><td colspan="7" class="text-center text-muted py-4">{{ __('No line yet.', 'serviceorder') }}</td></tr>
+                {% endfor %}
+            </tbody>
+            {% if pricing %}
+                <tfoot>
+                    <tr><td colspan="5" class="text-end">{{ __('Subtotal', 'serviceorder') }}</td><td class="text-end">{{ subtotal }}</td>{% if canedit %}<td></td>{% endif %}</tr>
+                    <tr><td colspan="5" class="text-end">{{ __('Discount on the order', 'serviceorder') }}</td><td class="text-end">− {{ discount }}</td>{% if canedit %}<td></td>{% endif %}</tr>
+                    <tr class="fs-3"><td colspan="5" class="text-end fw-bold">{{ __('Total', 'serviceorder') }}</td><td class="text-end fw-bold">{{ total }}</td>{% if canedit %}<td></td>{% endif %}</tr>
+                </tfoot>
+            {% endif %}
+        </table>
+    </div>
+</div>
+<script>
+(function () {
+    var form = document.querySelector('[data-serviceorder-line-form]');
+    if (!form) { return; }
+    var select = form.querySelector('[data-serviceorder-catalog]');
+    select.addEventListener('change', function () {
+        var opt = select.options[select.selectedIndex];
+        if (!opt || opt.value === '0') { return; }
+        var price = form.querySelector('[name=unit_price]');
+        if (price) { price.value = opt.dataset.price || ''; }
+        form.querySelector('[name=type]').value = opt.dataset.type || 'service';
+    });
+})();
+</script>

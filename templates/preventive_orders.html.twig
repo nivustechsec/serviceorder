@@ -1,0 +1,42 @@
+{#
+ # Service Order plugin for GLPI - "Service orders" tab of a preventive plan.
+ # @license GPL-3.0-or-later
+ #}
+<div class="serviceorder-preventive-orders">
+    {% if orders|length == 0 %}
+        <div class="alert alert-info"><i class="ti ti-info-circle"></i> {{ __('No order created by this plan yet. The automatic action creates the order of each date some days before it, or use "Create the next one now".', 'serviceorder') }}</div>
+    {% else %}
+        <div class="table-responsive">
+            <table class="table table-hover card-table">
+                <thead>
+                    <tr>
+                        <th>{{ __('Number', 'serviceorder') }}</th>
+                        <th>{{ __('Status') }}</th>
+                        <th>{{ __('Visit', 'serviceorder') }}</th>
+                        <th>{{ __('Technician') }}</th>
+                        <th>{{ __('Completion date', 'serviceorder') }}</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for o in orders %}
+                        <tr>
+                            <td class="fw-bold"><a href="{{ o.url }}">{{ o.number }}</a></td>
+                            <td><span class="badge" style="background: {{ o.status_color }}; color: #fff">{{ o.status_label }}</span></td>
+                            <td>
+                                {% if o.visit_url %}
+                                    <a href="{{ o.visit_url }}">{{ o.visit_date }}</a>
+                                    <span class="badge ms-1" style="background: {{ o.visit_color }}; color: #fff">{{ o.visit_label }}</span>
+                                {% else %}—{% endif %}
+                            </td>
+                            <td>{{ o.technician ?: '—' }}</td>
+                            <td>{{ o.date_done ?: '—' }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if orders|length >= limit %}
+            <div class="form-hint">{{ __('Showing the last %d orders. Search the list of orders by the plan to see all.', 'serviceorder')|format(limit) }}</div>
+        {% endif %}
+    {% endif %}
+</div>
