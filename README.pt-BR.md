@@ -7,7 +7,7 @@ até o usuário, a filial ou o cliente. A OS nasce do chamado (ou direto), as vi
 faz check-in e check-out pelo celular, registra o deslocamento e o que foi feito, colhe a assinatura de quem
 recebeu o atendimento, e o relatório de visita em PDF vai anexado à OS e ao chamado.
 
-- Chave do plugin: `serviceorder` · Versão: **0.16.5** · Licença: GPLv3+ · Desenvolvedor: NivusTec
+- Chave do plugin: `serviceorder` · Versão: **1.0.0-rc.1** · Licença: GPLv3+ · Desenvolvedor: NivusTec
 - Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 a 8.5, extensão GD)
 - Interface em português do Brasil e inglês
 
@@ -114,7 +114,7 @@ Ao lado de cada pacote fica o `.sha256` para conferir o download (`sha256sum -c 
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-tar -xjf /caminho/serviceorder-0.16.5.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.5.zip
+tar -xjf /caminho/serviceorder-1.0.0-rc.1.tar.bz2     # ou: unzip /caminho/serviceorder-1.0.0-rc.1.zip
 # a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
 ```
 
@@ -696,6 +696,8 @@ permissões existentes são mantidos.
 - Notificações novas: *Visita agendada* e *OS concluída*.
 
 **0.7.0 e 0.8.0:** não mudam o banco.
+
+**1.0.0-rc.1:** não muda o banco.
 
 **0.16.5:** não muda o banco.
 

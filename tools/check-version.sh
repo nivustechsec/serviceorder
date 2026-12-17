@@ -10,7 +10,7 @@ grep -q "Version: \*\*$V\*\*" README.md || { echo "README.md: cabeçalho não es
 grep -q "Versão: \*\*$V\*\*" README.pt-BR.md || { echo "README.pt-BR.md: cabeçalho não está em $V" >&2; ERR=1; }
 for R in README.md README.pt-BR.md; do
     grep -q "serviceorder-$V\.tar\.bz2" $R || { echo "$R: comando de instalação não está em serviceorder-$V" >&2; ERR=1; }
-    OUTRA=$(grep -o "serviceorder-[0-9][0-9.]*[0-9]" $R | grep -v "serviceorder-$V\$" | sort -u || true)
+    OUTRA=$(grep -oE "serviceorder-[0-9][0-9.]*[0-9](-[a-z]+\.[0-9]+)?" $R | grep -v "serviceorder-$V\$" | sort -u || true)
     [ -z "$OUTRA" ] || { echo "$R: versão antiga citada: $OUTRA" >&2; ERR=1; }
 done
 [ "$(grep -m1 '^## [0-9]' CHANGELOG.md | cut -d' ' -f2)" = "$V" ] || { echo "CHANGELOG.md: a primeira entrada não é $V" >&2; ERR=1; }

@@ -8,6 +8,17 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 1.0.0-rc.1 — 2026-12-17
+Candidata à 1.0.0. Mesmo código da 0.16.5: daqui até a 1.0.0 só entram correções de defeito encontradas no uso
+real (cada uma vira 1.0.0-rc.2, rc.3…), sem funcionalidade nova.
+
+Situação da candidata:
+- Funções da 1.0.0 concluídas: OS de campo, visitas com check-in/check-out e GPS, agenda, rota do dia,
+  planejamento do GLPI, técnico a caminho, checklist, visita preventiva recorrente, despesas com comprovante e
+  reembolso dos técnicos, relatório de visita, página do cliente com código, notificações e relatórios.
+- Testada nos PHP 8.2 a 8.5, em instalação do zero num GLPI 11 limpo (com desinstalação e reinstalação), com
+  revisão de segurança (0.16.4) e instalada a partir do pacote de release.
+
 ## 0.16.5 — 2026-12-17
 ### Corrigido
 - **Plugin em português para usuário em inglês**: sem tradução para o idioma do usuário, o GLPI usa a do idioma

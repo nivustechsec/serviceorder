@@ -7,7 +7,7 @@ customer. The order comes from a ticket (or is created directly), visits are sch
 and out from the phone, records the travel and the work done, collects the signature of whoever received the
 service, and the visit report (PDF) is attached to the order and to the ticket.
 
-- Plugin key: `serviceorder` · Version: **0.16.5** · License: GPLv3+ · Developer: NivusTec
+- Plugin key: `serviceorder` · Version: **1.0.0-rc.1** · License: GPLv3+ · Developer: NivusTec
 - Compatible with **GLPI 11.0.0 to 11.x** (PHP 8.2 to 8.5, GD extension)
 - Interface in English and Brazilian Portuguese
 
@@ -115,7 +115,7 @@ repository. Next to each package there is a `.sha256` file to check the download
 
 ```bash
 cd /var/www/glpi/plugins            # adjust to the path of your GLPI
-tar -xjf /path/serviceorder-0.16.5.tar.bz2     # or: unzip /path/serviceorder-0.16.5.zip
+tar -xjf /path/serviceorder-1.0.0-rc.1.tar.bz2     # or: unzip /path/serviceorder-1.0.0-rc.1.zip
 # the resulting folder must be /var/www/glpi/plugins/serviceorder
 ```
 
@@ -691,7 +691,7 @@ The upgrade only creates what is missing (new tables and rights). Existing order
 rights are kept. The database changes of each version are listed in [README.pt-BR.md](README.pt-BR.md#atualização)
 and in the [CHANGELOG](CHANGELOG.md).
 
-**0.16.5:** no database change.
+**1.0.0-rc.1:** no database change.
 
 ---
 

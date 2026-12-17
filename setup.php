@@ -20,7 +20,7 @@ use GlpiPlugin\Serviceorder\ServiceOrder;
 use GlpiPlugin\Serviceorder\TicketTab;
 use GlpiPlugin\Serviceorder\Visit;
 
-define('PLUGIN_SERVICEORDER_VERSION', '0.16.5');
+define('PLUGIN_SERVICEORDER_VERSION', '1.0.0-rc.1');
 define('PLUGIN_SERVICEORDER_MIN_GLPI', '11.0.0');
 define('PLUGIN_SERVICEORDER_MAX_GLPI', '11.99.99');
 
