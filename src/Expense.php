@@ -319,7 +319,7 @@ class Expense extends CommonDBChild
             $row = [static::$items_id => $visits_id, 'receipt_name' => $name, 'receipt_type' => 'jpg'];
             [$w] = Photo::writeJpeg($image, self::MAX_SIDE, (string) self::path($row), 85);
             Photo::writeJpeg($image, self::THUMB_SIDE, (string) self::path($row, true), 75);
-            imagedestroy($image);
+            unset($image);
             if ($w === 0) {
                 self::removeFiles($row);
                 return __('The receipt could not be saved.', 'serviceorder');

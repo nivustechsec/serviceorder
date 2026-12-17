@@ -702,7 +702,7 @@ class ServiceOrder extends CommonDBTM
         ob_start();
         imagepng($image, null, 9);
         $png = (string) ob_get_clean();
-        imagedestroy($image);
+        unset($image);
         return 'data:image/png;base64,' . base64_encode($png);
     }
 

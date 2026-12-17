@@ -8,6 +8,18 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 0.16.2 — 2026-12-17
+### Corrigido
+- **PHP 8.5**: `imagedestroy()` foi descontinuada e gerava aviso a cada foto, comprovante, QR code e logo
+  processados. Trocada por `unset()` (desde o PHP 8.0 a imagem é liberada sozinha).
+
+### Testado
+- Sintaxe e PHPCompatibility (8.2 a 8.5) sem erros.
+- GLPI 11.0.14 rodando em PHP 8.2.36, 8.3.37, 8.4.28 e 8.5.13 (modo de desenvolvimento, que registra até os
+  avisos de descontinuação): atualização do plugin, todas as páginas, OS, foto, visita, a caminho, check-in e
+  check-out com GPS, despesas com foto e PDF, assinatura, relatório de visita, impressão A4 e térmica, reembolso
+  (PDF, pagar e desfazer), preventiva, logo, página pública e as duas ações automáticas, sem erro do plugin no log.
+
 ## 0.16.1 — 2026-12-17
 ### Corrigido
 - **OS concluída ou cancelada com visita agendada**: a visita ficava presa (não dava mais para alterar) e seguia na

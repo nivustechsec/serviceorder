@@ -181,14 +181,14 @@ class Photo extends CommonDBChild
 
         $dir = self::baseDir() . '/' . $orders_id;
         if (!is_dir($dir) && !mkdir($dir, 0755, true)) {
-            imagedestroy($image);
+            unset($image);
             return __('the photo could not be saved.', 'serviceorder');
         }
         $name = bin2hex(random_bytes(16));
         $row = [static::$items_id => $orders_id, 'filename' => $name];
         [$w, $h] = self::writeJpeg($image, self::MAX_SIDE, (string) self::path($row), 82);
         self::writeJpeg($image, self::THUMB_SIDE, (string) self::path($row, true), 75);
-        imagedestroy($image);
+        unset($image);
 
         $size = @filesize((string) self::path($row));
         if ($w === 0 || $size === false) {
@@ -222,7 +222,7 @@ class Photo extends CommonDBChild
             $exif = @exif_read_data($tmp);
             $rotate = [3 => 180, 6 => -90, 8 => 90][(int) ($exif['Orientation'] ?? 1)] ?? 0;
             if ($rotate !== 0 && ($rotated = imagerotate($image, $rotate, 0)) !== false) {
-                imagedestroy($image);
+                unset($image);
                 $image = $rotated;
             }
         }
@@ -240,7 +240,7 @@ class Photo extends CommonDBChild
         imagefill($target, 0, 0, imagecolorallocate($target, 255, 255, 255)); // transparent PNG on white
         imagecopyresampled($target, $image, 0, 0, 0, 0, $nw, $nh, $w, $h);
         $ok = imagejpeg($target, $path, $quality);
-        imagedestroy($target);
+        unset($target);
         return $ok ? [$nw, $nh] : [0, 0];
     }
 

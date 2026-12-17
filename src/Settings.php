@@ -215,8 +215,8 @@ class Settings
             return __('The logo could not be saved.', 'serviceorder');
         }
         $ok = imagepng($target, self::logoPath(), 9);
-        imagedestroy($source);
-        imagedestroy($target);
+        unset($source);
+        unset($target);
         return $ok ? null : __('The logo could not be saved.', 'serviceorder');
     }
 

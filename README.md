@@ -5,8 +5,8 @@ até o usuário, a filial ou o cliente. A OS nasce do chamado (ou direto), as vi
 faz check-in e check-out pelo celular, registra o deslocamento e o que foi feito, colhe a assinatura de quem
 recebeu o atendimento, e o relatório de visita em PDF vai anexado à OS e ao chamado.
 
-- Chave do plugin: `serviceorder` · Versão: **0.16.1** · Licença: GPLv3+ · Desenvolvedor: NivusTec
-- Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 ou superior, extensão GD)
+- Chave do plugin: `serviceorder` · Versão: **0.16.2** · Licença: GPLv3+ · Desenvolvedor: NivusTec
+- Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 a 8.5, extensão GD)
 - Interface em português do Brasil e inglês
 
 > Histórico de versões: [CHANGELOG.md](CHANGELOG.md)
@@ -81,7 +81,8 @@ O plugin **não** faz financeiro, estoque nem emissão de nota fiscal.
 
 - GLPI **11.0.0 ou superior** (linha 11.x). Não funciona no GLPI 10 nem no 12.
 - PHP **8.2+** com a extensão **gd** (já presente na maioria das instalações do GLPI). A extensão **exif** é
-  recomendada: corrige a rotação de fotos tiradas com o celular deitado.
+  recomendada: corrige a rotação de fotos tiradas com o celular deitado. Testado com GLPI 11.0.14 nos PHP
+  **8.2, 8.3, 8.4 e 8.5** (as versões que o GLPI 11 aceita).
 - **URL da aplicação** configurada no GLPI (veja [Primeiros ajustes](#primeiros-ajustes)): é usada no link
   e no QR code enviados ao cliente.
 - **HTTPS** para registrar a localização (GPS) no check-in e check-out: os navegadores só informam a localização
@@ -104,7 +105,7 @@ A pasta do plugin **precisa** se chamar `serviceorder` e ficar dentro da pasta `
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-tar -xjf /caminho/serviceorder-0.16.1.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.1.zip
+tar -xjf /caminho/serviceorder-0.16.2.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.2.zip
 # a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
 ```
 
@@ -682,6 +683,8 @@ permissões existentes são mantidos.
 - Notificações novas: *Visita agendada* e *OS concluída*.
 
 **0.7.0 e 0.8.0:** não mudam o banco.
+
+**0.16.2:** não muda o banco.
 
 **0.16.1:** não muda o banco; cancela as visitas que ficaram agendadas em OS já concluídas ou canceladas.
 
