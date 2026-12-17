@@ -1492,6 +1492,9 @@ msgstr ""
 msgid "Visit report attached to the order and to the ticket."
 msgstr ""
 
+msgid "Visit report attached to the order."
+msgstr ""
+
 msgid "Visit scheduled"
 msgstr ""
 

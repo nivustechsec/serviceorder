@@ -8,6 +8,24 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 0.16.3 — 2026-12-17
+### Corrigido
+- **Mensagem do relatório de visita**: dizia "anexado à OS e ao chamado" também em OS sem chamado. Agora só cita o
+  chamado quando a OS tem um (no check-out e no botão *Anexar à OS*).
+
+### Testado
+- **Instalação do zero** num GLPI 11.0.14 novo (banco vazio): 11 tabelas, direitos nos 8 perfis, 2 ações
+  automáticas, 8 notificações e colunas padrão das listas. Estrutura das tabelas igual à de um GLPI atualizado
+  versão a versão desde a 0.1.0 (mesmas colunas, tipos, padrões e índices). Uso completo partindo do zero
+  (checklist, plano preventivo, OS, visita, despesas, reembolso, logo), sem erro no log.
+- **Desinstalação**: remove tabelas, direitos, ações automáticas, notificações (modelos, traduções e destinos),
+  colunas das listas, buscas salvas, configurações e a pasta `files/_plugins/serviceorder`. Ficam os relatórios
+  de visita (documentos do GLPI, podem estar em chamados). **Reinstalar** depois funciona.
+
+### Documentação
+- Atualização: recarregar o PHP quando o OPcache não revalida arquivos (senão o GLPI lê a versão antiga,
+  desativa o plugin e as páginas dão 404). Desinstalação: o que sai e o que fica.
+
 ## 0.16.2 — 2026-12-17
 ### Corrigido
 - **PHP 8.5**: `imagedestroy()` foi descontinuada e gerava aviso a cada foto, comprovante, QR code e logo

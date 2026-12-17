@@ -1492,6 +1492,9 @@ msgstr "Relatório de visita (PDF)"
 msgid "Visit report attached to the order and to the ticket."
 msgstr "Relatório de visita anexado à OS e ao chamado."
 
+msgid "Visit report attached to the order."
+msgstr "Relatório de visita anexado à OS."
+
 msgid "Visit scheduled"
 msgstr "Visita agendada"
 

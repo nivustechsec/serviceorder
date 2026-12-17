@@ -339,8 +339,17 @@ class Visit extends CommonDBChild
             return;
         }
         if ($this->attachReport()) {
-            Session::addMessageAfterRedirect(htmlescape(__('Visit report attached to the order and to the ticket.', 'serviceorder')));
+            Session::addMessageAfterRedirect(htmlescape($this->reportAttachedMessage()));
         }
+    }
+
+    /** "Attached to the order", and "to the ticket" only when the order has one. */
+    public function reportAttachedMessage(): string
+    {
+        $order = $this->getParentOrder();
+        return $order !== null && (int) $order->fields['tickets_id'] > 0
+            ? __('Visit report attached to the order and to the ticket.', 'serviceorder')
+            : __('Visit report attached to the order.', 'serviceorder');
     }
 
     public function post_purgeItem()

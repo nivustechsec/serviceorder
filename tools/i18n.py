@@ -619,6 +619,8 @@ PT_BR = {
     'No order completed in the period.': 'Nenhuma OS concluída no período.',
     'Empty = address of the location: %s': 'Vazio = endereço da localização: %s',
     'Customer and place': 'Cliente e local',
+    # 0.16.3
+    'Visit report attached to the order.': 'Relatório de visita anexado à OS.',
     # 0.16.1
     'Visit #%1$d cancelled: %2$s': 'Visita nº %1$d cancelada: %2$s',
     'the order was completed.': 'a OS foi concluída.',

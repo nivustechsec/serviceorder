@@ -95,7 +95,7 @@ if (isset($_POST['add'])) {
 } elseif (isset($_POST['attach'])) {
     $visit->check($id, UPDATE);
     if ($visit->attachReport()) {
-        Session::addMessageAfterRedirect(htmlescape(__('Visit report attached to the order and to the ticket.', 'serviceorder')));
+        Session::addMessageAfterRedirect(htmlescape($visit->reportAttachedMessage()));
     } else {
         Session::addMessageAfterRedirect(htmlescape(__('The visit report could not be attached.', 'serviceorder')), false, ERROR);
     }

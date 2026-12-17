@@ -5,7 +5,7 @@ até o usuário, a filial ou o cliente. A OS nasce do chamado (ou direto), as vi
 faz check-in e check-out pelo celular, registra o deslocamento e o que foi feito, colhe a assinatura de quem
 recebeu o atendimento, e o relatório de visita em PDF vai anexado à OS e ao chamado.
 
-- Chave do plugin: `serviceorder` · Versão: **0.16.2** · Licença: GPLv3+ · Desenvolvedor: NivusTec
+- Chave do plugin: `serviceorder` · Versão: **0.16.3** · Licença: GPLv3+ · Desenvolvedor: NivusTec
 - Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 a 8.5, extensão GD)
 - Interface em português do Brasil e inglês
 
@@ -105,7 +105,7 @@ A pasta do plugin **precisa** se chamar `serviceorder` e ficar dentro da pasta `
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-tar -xjf /caminho/serviceorder-0.16.2.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.2.zip
+tar -xjf /caminho/serviceorder-0.16.3.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.3.zip
 # a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
 ```
 
@@ -661,6 +661,10 @@ A tela **Configurações** do plugin exige o direito de alterar a configuração
 
 1. **Faça backup** do banco do GLPI e da pasta `files/_plugins/serviceorder` (logo e fotos).
 2. Substitua a pasta `plugins/serviceorder` pela versão nova (mantenha o nome da pasta).
+   Se o PHP usa **OPcache sem revalidar arquivos** (`opcache.validate_timestamps=0`, comum em PHP-FPM de
+   produção e em imagens Docker do GLPI), **recarregue o PHP** depois de copiar (`systemctl reload php-fpm` ou
+   reinicie o contêiner). Sem isso o GLPI continua lendo a versão antiga, desativa o plugin e as páginas dele dão
+   *404* até o PHP ser recarregado.
 3. Em **Configurar → Plug-ins**, clique em **Atualizar** no Service Order e depois em **Ativar**. Pelo console:
 
    ```bash
@@ -683,6 +687,8 @@ permissões existentes são mantidos.
 - Notificações novas: *Visita agendada* e *OS concluída*.
 
 **0.7.0 e 0.8.0:** não mudam o banco.
+
+**0.16.3:** não muda o banco.
 
 **0.16.2:** não muda o banco.
 
@@ -712,6 +718,10 @@ antigas ficam com 0 e usam o valor atual do km nos relatórios. As visitas passa
 > ⚠️ A desinstalação **apaga definitivamente** todas as ordens de serviço, visitas, peças e serviços, o catálogo,
 > as fotos, a logo, as configurações do plugin, o histórico das OS e as permissões dos perfis. Faça backup
 > antes. Para apenas desligar o plugin sem perder dados, use **Desativar**.
+
+Também saem as ações automáticas, as notificações e seus modelos, as colunas das listas e as buscas salvas do
+plugin. **Ficam** os relatórios de visita já gerados: são documentos do GLPI e podem estar anexados a chamados
+(**Gerência → Documentos**).
 
 ---
 
@@ -768,6 +778,7 @@ Inclua essa pasta no backup.
 | "Esta OS não tem e-mail cadastrado" | Preencha o e-mail do cliente na OS (ou escolha o usuário do GLPI, que traz o e-mail) |
 | Botão **WhatsApp** não aparece | Informe o telefone do cliente com DDD na OS |
 | Fotos de celular aparecem deitadas | Ative a extensão PHP **exif** no servidor |
+| Depois de atualizar, o plugin fica desativado e as páginas dão 404 | O OPcache ainda tem os arquivos antigos. Recarregue o PHP (`systemctl reload php-fpm` ou reinicie o contêiner), depois **Atualizar** e **Ativar** de novo |
 | Erro ao enviar fotos grandes sem JavaScript | Aumente `upload_max_filesize` e `post_max_size` do PHP (o navegador normalmente já reduz as fotos antes do envio) |
 | Peças e serviços não podem ser alterados | A OS está **Concluída** ou **Cancelada**: as linhas ficam bloqueadas |
 | Visita fora da **Rota do dia** | A OS não tem endereço nem localização com endereço ou coordenadas. Preencha o endereço da OS |
