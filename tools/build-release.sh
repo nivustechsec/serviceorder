@@ -21,6 +21,7 @@ TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 git show "$V:setup.php" > "$TMP/setup.php"
 git show "$V:README.md" > "$TMP/README.md"
+git show "$V:README.pt-BR.md" > "$TMP/README.pt-BR.md"
 git show "$V:CHANGELOG.md" > "$TMP/CHANGELOG.md"
 TV=$(sed -n "s/.*PLUGIN_SERVICEORDER_VERSION', '\([^']*\)'.*/\1/p" "$TMP/setup.php")
 [ "$TV" = "$V" ] || { echo "ERRO: a tag $V tem setup.php com a versão $TV" >&2; exit 1; }
@@ -36,12 +37,12 @@ git archive --worktree-attributes --format=zip -9 --prefix="$KEY/" -o "$OUT.zip"
 
 # Conferência do pacote: arquivos obrigatórios presentes e nada de desenvolvimento.
 LIST=$(tar -tjf "$OUT.tar.bz2")
-for f in setup.php hook.php LICENSE README.md CHANGELOG.md locales/pt_BR.mo; do
+for f in setup.php hook.php LICENSE README.md README.pt-BR.md CHANGELOG.md locales/pt_BR.mo locales/en_GB.mo locales/en_US.mo; do
     echo "$LIST" | grep -qx "$KEY/$f" || { echo "ERRO: falta $f no pacote" >&2; exit 1; }
 done
-if echo "$LIST" | grep -qE "^$KEY/(tools|docs|dist|\.git)"; then
+if echo "$LIST" | grep -qE "^$KEY/(tools|docs|dist|screenshots|\.git)"; then
     echo "ERRO: arquivo de desenvolvimento no pacote:" >&2
-    echo "$LIST" | grep -E "^$KEY/(tools|docs|dist|\.git)" >&2
+    echo "$LIST" | grep -E "^$KEY/(tools|docs|dist|screenshots|\.git)" >&2
     exit 1
 fi
 

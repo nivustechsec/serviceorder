@@ -1,5 +1,8 @@
 """Gera locales/serviceorder.pot, locales/pt_BR.po e locales/pt_BR.mo a partir do código.
 
+Também gera en_GB.mo e en_US.mo sem traduções (o texto do código já é inglês): sem eles, o GLPI usa a
+tradução do idioma padrão do GLPI para o usuário em inglês, e o plugin aparece em português.
+
 Uso (na pasta projeto/):  python tools/i18n.py
 As traduções ficam no dicionário PT_BR abaixo; frase nova sem tradução aparece como aviso.
 Não depende de gettext instalado: o .mo é escrito por este script.
@@ -690,14 +693,18 @@ def write_po(path, singles, plurals, translated):
     io.open(path, 'w', encoding='utf-8', newline='\n').write('\n'.join(out))
 
 
-def write_mo(path, singles, plurals):
-    entries = {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: pt_BR\nPlural-Forms: nplurals=2; plural=(n > 1);\n'}
-    for s in singles:
-        if PT_BR.get(s):
-            entries[s] = PT_BR[s]
-    for one, many in plurals:
-        if (one, many) in PLURALS:
-            entries[one + '\0' + many] = '\0'.join(PLURALS[(one, many)])
+def write_mo(path, singles, plurals, lang='pt_BR'):
+    if lang == 'pt_BR':
+        entries = {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: pt_BR\nPlural-Forms: nplurals=2; plural=(n > 1);\n'}
+        for s in singles:
+            if PT_BR.get(s):
+                entries[s] = PT_BR[s]
+        for one, many in plurals:
+            if (one, many) in PLURALS:
+                entries[one + '\0' + many] = '\0'.join(PLURALS[(one, many)])
+    else:
+        # English: only the header, every text stays as written in the code.
+        entries = {'': 'Content-Type: text/plain; charset=UTF-8\nLanguage: ' + lang + '\nPlural-Forms: nplurals=2; plural=(n != 1);\n'}
     keys = sorted(entries)
     ids = b''
     strs = b''
@@ -725,6 +732,8 @@ def main():
     write_po('locales/' + DOMAIN + '.pot', singles, plurals, False)
     write_po('locales/pt_BR.po', singles, plurals, True)
     write_mo('locales/pt_BR.mo', singles, plurals)
+    for lang in ('en_GB', 'en_US'):
+        write_mo('locales/' + lang + '.mo', singles, plurals, lang)
     print(len(singles), 'frases,', len(plurals), 'plurais')
     for m in missing:
         print('SEM TRADUÇÃO:', m)

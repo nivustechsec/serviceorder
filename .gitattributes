@@ -9,3 +9,4 @@
 /tools export-ignore
 /.gitattributes export-ignore
 /.gitignore export-ignore
+/screenshots export-ignore

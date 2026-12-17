@@ -1,134 +1,142 @@
-# Service Order — Ordem de Serviço de campo para GLPI 11
+# Service Order — field service orders for GLPI 11
 
-Plugin de **ordem de serviço (OS) para atendimento em campo** no GLPI: para a equipe de TI que se desloca
-até o usuário, a filial ou o cliente. A OS nasce do chamado (ou direto), as visitas são agendadas, o técnico
-faz check-in e check-out pelo celular, registra o deslocamento e o que foi feito, colhe a assinatura de quem
-recebeu o atendimento, e o relatório de visita em PDF vai anexado à OS e ao chamado.
+**English** · [Português](README.pt-BR.md)
 
-- Chave do plugin: `serviceorder` · Versão: **0.16.4** · Licença: GPLv3+ · Desenvolvedor: NivusTec
-- Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 a 8.5, extensão GD)
-- Interface em português do Brasil e inglês
+A **field service order** plugin for GLPI, for the IT team that travels to the user, the branch office or the
+customer. The order comes from a ticket (or is created directly), visits are scheduled, the technician checks in
+and out from the phone, records the travel and the work done, collects the signature of whoever received the
+service, and the visit report (PDF) is attached to the order and to the ticket.
 
-> Histórico de versões: [CHANGELOG.md](CHANGELOG.md)
+- Plugin key: `serviceorder` · Version: **0.16.5** · License: GPLv3+ · Developer: NivusTec
+- Compatible with **GLPI 11.0.0 to 11.x** (PHP 8.2 to 8.5, GD extension)
+- Interface in English and Brazilian Portuguese
 
----
+> Version history: [CHANGELOG.md](CHANGELOG.md) (in Portuguese)
 
-## Sumário
-
-1. [O que o plugin faz](#o-que-o-plugin-faz)
-2. [Requisitos](#requisitos)
-3. [Instalação](#instalação)
-4. [Primeiros ajustes](#primeiros-ajustes)
-5. [Uso no dia a dia](#uso-no-dia-a-dia)
-6. [Página do cliente](#página-do-cliente)
-7. [Avisos automáticos (notificações)](#avisos-automáticos-notificações)
-8. [Lembretes automáticos](#lembretes-automáticos)
-9. [Relatórios](#relatórios) e [Reembolso dos técnicos](#reembolso-dos-técnicos)
-10. [Permissões](#permissões)
-11. [Atualização](#atualização)
-12. [Desinstalação](#desinstalação)
-13. [Onde os dados ficam](#onde-os-dados-ficam)
-14. [Solução de problemas](#solução-de-problemas)
-15. [Desenvolvimento e traduções](#desenvolvimento-e-traduções)
-
----
-
-## O que o plugin faz
-
-| Recurso | Descrição |
+| Service order | Agenda and visit on the phone |
 |---|---|
-| OS ligada ao GLPI | Número próprio (`OS-000001`), entidade, técnico, grupo, chamado de origem, localização e ativo do inventário (opcional) |
-| Endereço do atendimento | Digitado na OS ou o da localização do GLPI, com botão para abrir no mapa |
-| Visitas | Uma OS pode ter várias visitas, cada uma com data, hora, duração prevista e técnico |
-| Agenda | Visitas do dia por técnico, com mapa, ligar, WhatsApp e check-in num toque; visitas atrasadas de dias anteriores |
-| Planejamento do GLPI | Visitas no planejamento do técnico (junto com tarefas e lembretes), arrastar para remarcar e aviso de técnico ocupado |
-| Check-in e check-out | Pelo celular, com hora e localização GPS (opcional); tempo no local calculado |
-| Deslocamento | Km rodados e tempo de viagem por visita |
-| Despesas com comprovante | Pedágio, estacionamento, combustível, alimentação... com foto ou PDF do recibo, tirada no celular |
-| Reembolso dos técnicos | Por técnico e mês: km × valor do km + despesas, com os comprovantes; PDF para o financeiro e registro do pagamento |
-| Relatório de visita (PDF) | OS, horários, deslocamento, serviço realizado, peças, fotos da visita e assinatura; anexado à OS e ao chamado |
-| Assinatura | Quem recebeu o atendimento assina na tela do celular (dedo ou caneta), com o nome |
-| Etapas | Aberta → Agendada → Em atendimento → Aguardando → Concluída (ou Cancelada) |
-| Peças e serviços | Lista do que foi usado, com catálogo próprio. Com **valores** ligados: preço, desconto, total e orçamento |
-| Aprovação do cliente (opcional) | Com valores ligados: o cliente aprova ou recusa o orçamento por um link, com nome e assinatura |
-| Página do cliente | Link público com status, próxima visita, visitas realizadas e peças; o cliente digita um código enviado ao e-mail |
-| Fotos | Câmera do celular ou galeria; antes, durante e depois do serviço; visível ao cliente ou interna |
-| Impressão | OS em A4 e cupom térmico 80 mm, com QR code para a página do cliente |
-| Avisos automáticos | E-mail ao cliente e ao técnico quando a OS abre, a visita é agendada, o técnico sai a caminho e a OS é concluída |
-| Técnico a caminho | Botão na agenda e na visita: avisa o cliente por e-mail (e WhatsApp) com a previsão de chegada |
-| Rota do dia | Abre no Google Maps todas as visitas do dia do técnico, em ordem, saindo de onde ele está |
-| Checklist por tipo de atendimento | Itens que o técnico marca na visita (feito / não se aplica), com obrigatórios que seguram o check-out; sai no PDF e na tarefa do chamado |
-| Visita preventiva recorrente | Planos que criam sozinhos a OS e a visita de rotina (todo mês na filial, a cada 3 meses no nobreak), com técnico, checklist e local |
-| Histórico no equipamento | Aba **Visitas em campo** no computador, impressora etc., com todas as OS e visitas e aviso de problema recorrente |
-| Lembrete | OS atrasada (previsão vencida), ao técnico e ao grupo |
-| Relatórios | Visitas, horas no local, km, despesas, OS concluídas, por técnico, peças mais usadas, próximas visitas e atrasadas; CSV |
-| WhatsApp | Botão que abre a conversa com o cliente já com a mensagem de status e o link |
-| Chamado | A OS é opcional: botão **Ordem de serviço** ao lado de **Responder** cria a OS já preenchida; a aba **Ordens de serviço** só aparece no chamado que tem OS |
-| Personalização | Logo, cor, dados da empresa, termos da OS e rodapé do cupom |
-
-**Dois modos de uso** (Configurações do plugin → *Usar valores*):
-
-- **Sem valores (TI interna):** a OS registra só as peças e serviços usados, as horas e os km. Não há preço,
-  orçamento, aprovação nem faturamento em nenhuma tela.
-- **Com valores (atendimento a cliente externo):** preços, orçamento aprovado pelo cliente pelo link e
-  faturamento nos relatórios.
-
-O plugin **não** faz financeiro, estoque nem emissão de nota fiscal.
+| ![Service order on the desktop](screenshots/en/service-order.png) | <img src="screenshots/en/agenda-phone.png" alt="Agenda on the phone" width="200"> <img src="screenshots/en/visit-phone.png" alt="Visit on the phone" width="200"> |
+| **Preventive plan** | **Refund of the technicians** |
+| ![Preventive plan](screenshots/en/preventive-plan.png) | ![Refund](screenshots/en/refund.png) |
 
 ---
 
-## Requisitos
+## Contents
 
-- GLPI **11.0.0 ou superior** (linha 11.x). Não funciona no GLPI 10 nem no 12.
-- PHP **8.2+** com a extensão **gd** (já presente na maioria das instalações do GLPI). A extensão **exif** é
-  recomendada: corrige a rotação de fotos tiradas com o celular deitado. Testado com GLPI 11.0.14 nos PHP
-  **8.2, 8.3, 8.4 e 8.5** (as versões que o GLPI 11 aceita).
-- **URL da aplicação** configurada no GLPI (veja [Primeiros ajustes](#primeiros-ajustes)): é usada no link
-  e no QR code enviados ao cliente.
-- **HTTPS** para registrar a localização (GPS) no check-in e check-out: os navegadores só informam a localização
-  em páginas seguras. Sem HTTPS o check-in funciona e registra "sem GPS".
-- **Envio de e-mail do GLPI configurado** (Configurar → Notificações → Configuração de notificações por e-mail):
-  usado nos avisos e no código de acesso do cliente. Sem e-mail, desligue o código nas configurações do plugin
-  (veja [Página do cliente](#página-do-cliente)).
-- Para o técnico usar a agenda e o check-in na rua, e o cliente abrir o link, o GLPI precisa estar acessível
-  de fora da rede (internet ou VPN).
+1. [What the plugin does](#what-the-plugin-does)
+2. [Requirements](#requirements)
+3. [Installation](#installation)
+4. [First settings](#first-settings)
+5. [Day-to-day use](#day-to-day-use)
+6. [Customer page](#customer-page)
+7. [Automatic notifications](#automatic-notifications)
+8. [Automatic reminders](#automatic-reminders)
+9. [Reports](#reports) and [Refund of the technicians](#refund-of-the-technicians)
+10. [Rights](#rights)
+11. [Upgrade](#upgrade)
+12. [Uninstall](#uninstall)
+13. [Where the data is stored](#where-the-data-is-stored)
+14. [Troubleshooting](#troubleshooting)
+15. [Development and translations](#development-and-translations)
 
 ---
 
-## Instalação
+## What the plugin does
 
-### 1. Copiar os arquivos
+| Feature | Description |
+|---|---|
+| Order linked to GLPI | Own number (`OS-000001`), entity, technician, group, source ticket, location and inventory asset (optional) |
+| Service address | Typed in the order or taken from the GLPI location, with a button to open it in the map |
+| Visits | An order can have several visits, each with date, time, planned duration and technician |
+| Agenda | Visits of the day per technician, with map, call, WhatsApp and one-tap check-in; overdue visits from previous days |
+| GLPI Planning | Visits in the technician's planning (with tasks and reminders), drag to reschedule and a warning when the technician is busy |
+| Check-in and check-out | From the phone, with time and GPS location (optional); time on site is calculated |
+| Travel | Km driven and travel time per visit |
+| Expenses with receipt | Toll, parking, fuel, meal... with a picture or PDF of the receipt, taken on the phone |
+| Refund of the technicians | Per technician and month: km × value of the km + expenses, with the receipts; PDF for the finance team and record of the payment |
+| Visit report (PDF) | Order, times, travel, work done, parts, photos of the visit and signature; attached to the order and to the ticket |
+| Signature | Whoever received the service signs on the phone screen (finger or pen), with the name |
+| Stages | Open → Scheduled → In progress → On hold → Completed (or Cancelled) |
+| Parts and services | What was used, with an own catalog. With **values** on: price, discount, total and quote |
+| Customer approval (optional) | With values on: the customer approves or rejects the quote through a link, with name and signature |
+| Customer page | Public link with status, next visit, visits done and parts; the customer types a code sent to the e-mail |
+| Photos | Phone camera or gallery; before, during and after the service; visible to the customer or internal |
+| Printing | A4 order and 80 mm thermal receipt, with a QR code to the customer page |
+| Automatic notifications | E-mail to the customer and to the technician when the order opens, the visit is scheduled, the technician is on the way and the order is completed |
+| Technician on the way | Button in the agenda and in the visit: tells the customer by e-mail (and WhatsApp) the expected arrival |
+| Route of the day | Opens in Google Maps all the visits of the technician's day, in order, starting from where they are |
+| Checklist per type of service | Items the technician checks in the visit (done / not applicable), with required ones that hold the check-out; printed in the PDF and in the ticket task |
+| Recurring preventive visit | Plans that create the routine order and visit by themselves (every month at the branch, every 3 months on the UPS), with technician, checklist and place |
+| History in the asset | **Field visits** tab in the computer, printer etc., with all the orders and visits and a warning of a recurring problem |
+| Reminder | Overdue order (due date passed), to the technician and to the group |
+| Reports | Visits, hours on site, km, expenses, completed orders, per technician, most used parts, next visits and overdue ones; CSV |
+| WhatsApp | Button that opens the chat with the customer with the status message and the link |
+| Ticket | The order is optional: a **Service order** button next to **Answer** creates the order already filled in; the **Service orders** tab only shows in a ticket that has an order |
+| Customization | Logo, color, company data, order terms and receipt footer |
 
-A pasta do plugin **precisa** se chamar `serviceorder` e ficar dentro da pasta `plugins` do GLPI.
+**Two ways of use** (plugin Settings → *Use values*):
 
-**Pelo pacote (.tar.bz2 ou .zip):** baixe o arquivo da versão na página *Releases* do repositório no GitHub.
-Ao lado de cada pacote fica o `.sha256` para conferir o download (`sha256sum -c serviceorder-<versão>.sha256`).
+- **Without values (internal IT):** the order records only the parts and services used, the hours and the km. There
+  is no price, quote, approval or revenue on any screen.
+- **With values (service to external customers):** prices, quote approved by the customer through the link, and
+  revenue in the reports.
+
+The plugin does **not** do accounting, stock control or invoicing.
+
+---
+
+## Requirements
+
+- GLPI **11.0.0 or later** (11.x line). It does not work on GLPI 10 or 12.
+- PHP **8.2+** with the **gd** extension (already present in most GLPI installations). The **exif** extension is
+  recommended: it fixes the rotation of photos taken with the phone sideways. Tested with GLPI 11.0.14 on PHP
+  **8.2, 8.3, 8.4 and 8.5** (the versions GLPI 11 accepts).
+- **Application URL** set in GLPI (see [First settings](#first-settings)): it is used in the link and in the QR
+  code sent to the customer.
+- **HTTPS** to record the location (GPS) at check-in and check-out: browsers only give the location to secure
+  pages. Without HTTPS the check-in works and records "no GPS".
+- **GLPI e-mail sending configured** (Setup → Notifications → Email followups configuration): used in the
+  notifications and in the customer access code. Without e-mail, turn the code off in the plugin settings (see
+  [Customer page](#customer-page)).
+- For the technician to use the agenda and the check-in on the road, and for the customer to open the link, GLPI
+  must be reachable from outside the network (internet or VPN).
+
+---
+
+## Installation
+
+### 1. Copy the files
+
+The plugin folder **must** be named `serviceorder` and be inside the GLPI `plugins` folder.
+
+**From the package (.tar.bz2 or .zip):** download the file of the version from the *Releases* page of the GitHub
+repository. Next to each package there is a `.sha256` file to check the download
+(`sha256sum -c serviceorder-<version>.sha256`).
 
 ```bash
-cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-tar -xjf /caminho/serviceorder-0.16.4.tar.bz2     # ou: unzip /caminho/serviceorder-0.16.4.zip
-# a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
+cd /var/www/glpi/plugins            # adjust to the path of your GLPI
+tar -xjf /path/serviceorder-0.16.5.tar.bz2     # or: unzip /path/serviceorder-0.16.5.zip
+# the resulting folder must be /var/www/glpi/plugins/serviceorder
 ```
 
-**A partir do código-fonte:** copie o conteúdo do repositório para `plugins/serviceorder`. A pasta `tools/`
-não é necessária em produção.
+**From the source code:** copy the content of the repository to `plugins/serviceorder`. The `tools/` and
+`screenshots/` folders are not needed in production.
 
-Ajuste o dono dos arquivos para o usuário do servidor web:
+Set the owner of the files to the web server user:
 
 ```bash
 chown -R www-data:www-data /var/www/glpi/plugins/serviceorder     # Debian/Ubuntu
 # chown -R apache:apache /var/www/glpi/plugins/serviceorder       # RHEL/Rocky/Alma
 ```
 
-**GLPI em Docker:** copie a pasta para o volume de plugins do contêiner (ou use `docker cp`) e ajuste o dono
-para o usuário que roda o PHP dentro do contêiner.
+**GLPI in Docker:** copy the folder to the plugins volume of the container (or use `docker cp`) and set the owner
+to the user that runs PHP inside the container.
 
-### 2. Instalar e ativar
+### 2. Install and activate
 
-**Pela interface:** **Configurar → Plug-ins**, localize **Service Order**, clique em **Instalar** e depois em
-**Ativar**.
+**From the interface:** **Setup → Plugins**, find **Service Order**, click **Install** and then **Enable**.
 
-**Pelo console** (na pasta do GLPI, com o usuário do servidor web):
+**From the console** (in the GLPI folder, as the web server user):
 
 ```bash
 php bin/console plugin:install serviceorder -u glpi
@@ -136,537 +144,542 @@ php bin/console plugin:activate serviceorder
 php bin/console cache:clear
 ```
 
-(`-u` é o login de um administrador do GLPI.)
+(`-u` is the login of a GLPI administrator.)
 
-A instalação cria as tabelas, dá as permissões padrão aos perfis (veja [Permissões](#permissões)) e adiciona
-o menu **Assistência → Ordens de serviço**.
+The installation creates the tables, gives the default rights to the profiles (see [Rights](#rights)) and adds the
+menu **Assistance → Service orders**.
 
-### 3. Entrar de novo
+### 3. Log in again
 
-As permissões são lidas no login. **Saia e entre de novo** no GLPI para o menu aparecer. Se o seu usuário
-abre no perfil **Self-Service**, troque para um perfil técnico ou administrativo no menu do avatar.
+Rights are read at login. **Log out and in again** for the menu to show. If your user opens in the
+**Self-Service** profile, switch to a technical or administrative profile in the avatar menu.
 
 ---
 
-## Primeiros ajustes
+## First settings
 
-### URL da aplicação
+### Application URL
 
-**Configurar → Geral → Configuração geral → URL da aplicação**: informe o endereço pelo qual técnicos e
-clientes vão acessar o GLPI, por exemplo `https://suporte.suaempresa.com.br`. É esse endereço que vai no link
-do cliente, no QR code e na mensagem de WhatsApp.
+**Setup → General → General setup → URL of the application**: type the address technicians and customers use to
+reach GLPI, for example `https://support.yourcompany.com`. This address goes in the customer link, in the QR code
+and in the WhatsApp message.
 
-### Configurações do plugin
+### Plugin settings
 
-**Configurar → Plug-ins → Service Order → Configurar**, ou o atalho **Configurações** na tela de
-Ordens de serviço. Disponível para quem pode alterar a configuração do GLPI.
+**Setup → Plugins → Service Order → Configure**, or the **Settings** shortcut in the Service orders screen.
+Available to whoever can change the GLPI configuration.
 
-| Campo | Efeito |
+| Field | Effect |
 |---|---|
-| Nome da empresa, CNPJ/CPF, endereço, telefone, WhatsApp, e-mail, site | Cabeçalho da OS A4, do cupom, do relatório de visita e da página do cliente |
-| Observação do cabeçalho | Linha curta sob os dados da empresa (ex.: horário de atendimento) |
-| Logo | OS A4, cupom (em tons de cinza), relatório de visita e página do cliente. PNG, JPG, WEBP ou GIF até 2 MB; reduzida para até 800 × 300 px |
-| Cor principal | Títulos da OS A4 e topo da página do cliente |
-| **Usar valores** | Ligado: preços, orçamento, aprovação e faturamento. Desligado (TI interna): só peças, horas e km |
-| **Registrar a localização (GPS)** | Pede a localização ao navegador no check-in e no check-out. Exige HTTPS |
-| **Anexar o relatório de visita** | No check-out, o PDF da visita vira documento da OS e do chamado |
-| **Criar tarefa no chamado no check-out** | Ligado (padrão): tarefa concluída no chamado da OS, com o tempo no local (veja [Tarefa no chamado](#tarefa-no-chamado)) |
-| **Duração padrão da visita** | Sugerida ao agendar (padrão 60 minutos) |
-| **Valor do km rodado** | Custo de cada km (veículo da empresa ou reembolso ao técnico). Vazio ou 0: os relatórios mostram só km e despesas. Veja [Relatórios](#relatórios) |
-| Termos na OS A4 | Rodapé da OS A4 (opcional). Ex.: responsabilidade pelo backup dos dados |
-| Rodapé do cupom 80 mm | Final do cupom térmico |
-| Página do cliente: pedir código por e-mail | Ligado (padrão): o cliente só vê a OS depois do código enviado ao e-mail da OS |
-| Avisar quando uma OS passar do prazo | Lembrete ao técnico e ao grupo (veja [Lembretes automáticos](#lembretes-automáticos)) |
+| Company name, tax id, address, phone, WhatsApp, e-mail, website | Header of the A4 order, of the receipt, of the visit report and of the customer page |
+| Header note | Short line under the company data (e.g. opening hours) |
+| Logo | A4 order, receipt (in grayscale), visit report and customer page. PNG, JPG, WEBP or GIF up to 2 MB; reduced to at most 800 × 300 px |
+| Main color | Titles of the A4 order and top of the customer page |
+| **Use values** | On: prices, quote, approval and revenue. Off (internal IT): only parts, hours and km |
+| **Record the location (GPS)** | Asks the browser for the location at check-in and check-out. Needs HTTPS |
+| **Attach the visit report** | At check-out, the PDF of the visit becomes a document of the order and of the ticket |
+| **Create a task in the ticket at check-out** | On (default): done task in the order's ticket, with the time on site (see [Task in the ticket](#task-in-the-ticket)) |
+| **Default visit duration** | Suggested when scheduling (default 60 minutes) |
+| **Value of the km driven** | Cost of each km (company vehicle or refund to the technician). Empty or 0: the reports show only km and expenses. See [Reports](#reports) |
+| Terms on the A4 order | Footer of the A4 order (optional). E.g. responsibility for the data backup |
+| Footer of the 80 mm receipt | End of the thermal receipt |
+| Customer page: ask for a code by e-mail | On (default): the customer only sees the order after the code sent to the order's e-mail |
+| Warn when an order passes its deadline | Reminder to the technician and to the group (see [Automatic reminders](#automatic-reminders)) |
 
-Campos da empresa deixados em branco usam os dados da **entidade** da OS (Administração → Entidades).
-Os botões **Ver A4** e **Ver cupom 80 mm** abrem a última OS para conferir o resultado.
+Company fields left blank use the data of the order's **entity** (Administration → Entities). The **See A4** and
+**See 80 mm receipt** buttons open the last order to check the result.
 
-> **Localização é dado pessoal (LGPD).** Se ligar o GPS, informe a equipe técnica de que a posição é gravada
-> no check-in e no check-out de cada visita e para que ela é usada. O navegador sempre pede permissão ao técnico.
+> **Location is personal data.** If you turn the GPS on, tell the technical team that the position is recorded at
+> the check-in and check-out of each visit and what it is used for. The browser always asks the technician for
+> permission.
 
-### Catálogo de serviços e peças
+### Catalog of services and parts
 
-**Assistência → Ordens de serviço → Catálogo de serviços e peças** (também em
-**Configurar → Listas suspensas**). Para cada item: nome, tipo (serviço ou peça), unidade, preço (só com valores
-ligados) e se está ativo. Itens inativos não aparecem para escolha na OS.
+**Assistance → Service orders → Catalog of services and parts** (also in **Setup → Dropdowns**). For each item:
+name, type (service or part), unit, price (only with values on) and whether it is active. Inactive items are not
+offered in the order.
 
-### Endereços
+### Addresses
 
-O endereço do atendimento pode ser digitado em cada OS ou vir da **localização** do GLPI
-(**Configurar → Listas suspensas → Localizações**: endereço, cidade, CEP e, se quiser, latitude e longitude).
-Com latitude e longitude cadastradas, o botão do mapa leva direto ao ponto.
+The service address can be typed in each order or come from the GLPI **location** (**Setup → Dropdowns →
+Locations**: address, town, postal code and, if you want, latitude and longitude). With latitude and longitude, the
+map button goes straight to the point.
 
 ---
 
-## Uso no dia a dia
+## Day-to-day use
 
-### 1. Abrir a OS
+### 1. Open the order
 
-- **A partir de um chamado:** botão **Ordem de serviço** no rodapé do chamado, ao lado de **Responder**
-  (no celular, só o ícone de prancheta). Nem todo chamado vira OS: o plugin nunca cria OS sozinho, e a aba
-  **Ordens de serviço** só aparece nos chamados que já têm OS (lá também há o botão para criar outra).
-  O botão não aparece em chamado fechado nem na interface simplificada (Self-Service).
-  A OS já vem com entidade, localização, problema (descrição do chamado), cliente (primeiro requerente),
-  técnico atribuído e o primeiro item ligado ao chamado.
-- **Direto:** **Assistência → Ordens de serviço → Adicionar**.
+- **From a ticket:** **Service order** button in the ticket footer, next to **Answer** (on the phone, only the
+  clipboard icon). Not every ticket becomes an order: the plugin never creates an order by itself, and the
+  **Service orders** tab only shows in tickets that already have an order (with a button to create another).
+  The button does not show in a closed ticket or in the simplified interface (Self-Service).
+  The order comes with entity, location, problem (ticket description), customer (first requester), assigned
+  technician and the first item linked to the ticket.
+- **Directly:** **Assistance → Service orders → Add**.
 
-Preencha:
+Fill in:
 
-- **Cliente e local:** um usuário do GLPI (nome, telefone e e-mail são copiados) ou nome, telefone com DDD
-  (usado nos botões de ligar e WhatsApp), e-mail, localização e/ou **endereço do atendimento**.
-- **Serviço:** **problema relatado**, depois o **laudo técnico** (resumo para o cliente e a impressão) e
-  **notas internas** (nunca aparecem para o cliente).
-- **Equipamento (opcional):** um ativo do GLPI ou uma descrição livre e o número de série.
-- **Previsão de entrega**, técnico e grupo encarregado.
+- **Customer and place:** a GLPI user (name, phone and e-mail are copied) or name, phone with area code (used by the
+  call and WhatsApp buttons), e-mail, location and/or **service address**.
+- **Service:** **reported defect**, later the **technical report** (summary for the customer and the printout) and
+  **internal notes** (never shown to the customer).
+- **Equipment (optional):** a GLPI asset or a free description and the serial number.
+- **Due date**, technician and group in charge.
 
-Ao salvar, a OS ganha o número `OS-000001`, `OS-000002`...
+When saved, the order gets the number `OS-000001`, `OS-000002`...
 
-### 2. Agendar a visita
+### 2. Schedule the visit
 
-Aba **Visitas** da OS (ou o botão **Visitas** no topo): escolha **data e hora**, **duração** e **técnico** e
-clique em **Agendar visita**. A OS passa para **Agendada** e o cliente e o técnico recebem um e-mail com a data.
-Uma OS pode ter várias visitas (por exemplo, voltar para terminar o serviço).
+**Visits** tab of the order (or the **Visits** button at the top): choose **date and time**, **duration** and
+**technician** and click **Schedule visit**. The order moves to **Scheduled** and the customer and the technician
+get an e-mail with the date. An order can have several visits (e.g. coming back to finish the service).
 
-Para mudar a data ou o técnico, abra a visita, altere e salve (o aviso sai de novo), ou arraste a visita no
-[Planejamento](#planejamento-do-glpi). Uma visita pode ser cancelada e reagendada; visitas canceladas não contam
-nos relatórios. Ao concluir ou cancelar a OS, as visitas ainda agendadas dela são canceladas (fica no histórico).
+To change the date or the technician, open the visit, change it and save (the notification goes out again), or drag
+the visit in the [Planning](#glpi-planning). A visit can be cancelled and rescheduled; cancelled visits do not count
+in the reports. When the order is completed or cancelled, its visits still scheduled are cancelled (recorded in the
+history).
 
-Se o técnico já tiver tarefa, lembrete ou outra visita no mesmo horário, o GLPI mostra
-*"O usuário … está ocupado no período selecionado"* com o que está no caminho. É só um aviso: a visita é salva.
+If the technician already has a task, reminder or another visit at the same time, GLPI shows *"The user … is busy at
+the selected timeframe"* with what is in the way. It is only a warning: the visit is saved.
 
-### 3. Agenda do técnico
+### 3. Technician's agenda
 
-**Ordens de serviço → Agenda**: as visitas do dia, por técnico (ou a equipe toda), com as setas para o dia
-anterior e o próximo. Cada cartão mostra hora, OS, cliente, endereço, problema e os botões **Mapa**, **Ligar**,
-**WhatsApp**, **Abrir visita** e **Check-in**. Visitas de dias anteriores ainda não finalizadas aparecem
-numa lista separada. O botão **Planejamento** abre o planejamento do GLPI.
+**Service orders → Agenda**: the visits of the day, per technician (or the whole team), with arrows to the previous
+and next day. Each card shows time, order, customer, address, problem and the **Map**, **Call**, **WhatsApp**,
+**Open visit** and **Check-in** buttons. Visits from previous days not finished yet show in a separate list. The
+**Planning** button opens the GLPI planning.
 
-### Rota do dia
+### Route of the day
 
-Na agenda de **um técnico**, o botão **Rota do dia** abre o Google Maps com as visitas do dia que ainda
-faltam (agendadas e em atendimento), na ordem dos horários. A rota sai de onde o celular está, porque o
-Google Maps usa a localização do aparelho como ponto de partida.
+In the agenda of **one technician**, the **Route of the day** button opens Google Maps with the visits of the day
+still to do (scheduled and in progress), in the order of the times. The route starts where the phone is, because
+Google Maps uses the location of the device as the starting point.
 
-- **Quais endereços:** o endereço digitado na OS. Sem endereço digitado, a latitude e a longitude da
-  localização do GLPI; sem elas, o endereço da localização. Duas visitas seguidas no mesmo lugar viram
-  uma parada só.
-- **Visitas sem endereço** ficam fora da rota e aparecem listadas embaixo do botão.
-- **Mais de 10 visitas:** o Google Maps aceita até 10 paradas por link, então a rota vira partes
-  (**Rota do dia (paradas 1 a 10)**, **(paradas 11 a 20)**…). Cada parte começa na última parada da anterior.
-- **Navegador do celular:** sem o app Google Maps instalado, o navegador do celular mostra só as 4 primeiras
-  paradas. Com o app, ou no computador, aparecem todas.
-- Com **todos os técnicos** escolhidos, a agenda pede para escolher um, para não misturar rotas.
+- **Which addresses:** the address typed in the order. Without it, the latitude and longitude of the GLPI location;
+  without them, the address of the location. Two visits in a row at the same place become one stop.
+- **Visits without an address** are left out of the route and listed under the button.
+- **More than 10 visits:** Google Maps accepts up to 10 stops per link, so the route is split (**Route of the day
+  (stops 1 to 10)**, **(stops 11 to 20)**…). Each part starts at the last stop of the previous one.
+- **Phone browser:** without the Google Maps app installed, the phone browser shows only the first 4 stops. With
+  the app, or on the computer, all of them show.
+- With **all technicians** chosen, the agenda asks to choose one, so routes are not mixed.
 
-Nada é enviado ao Google pelo GLPI: o link só abre quando o técnico toca no botão.
+GLPI sends nothing to Google: the link only opens when the technician taps the button.
 
-### Planejamento do GLPI
+### GLPI Planning
 
-As visitas aparecem em **Assistência → Planejamento** (e em *Seu planejamento*, na página inicial), no
-planejamento do técnico de cada visita, junto com as tarefas de chamado, lembretes e eventos.
+Visits show in **Assistance → Planning** (and in *Your planning*, on the home page), in the planning of the
+technician of each visit, together with ticket tasks, reminders and events.
 
-- **Filtro "Visita"** na coluna da esquerda: liga e desliga as visitas e escolhe a cor da borda.
-- **Bloco da visita**: `OS-000002 · Cliente`, com nº da visita, status e endereço. Passe o mouse para ver
-  horário, técnico, telefone, equipamento e problema. Clique para abrir a visita.
-- **Visita agendada**: arraste para outro dia ou horário, estique a borda de baixo para mudar a duração, ou
-  arraste para outro técnico na *Linha do tempo semanal*. A visita é remarcada e o cliente e o técnico recebem o
-  aviso de visita agendada de novo.
-- **Em atendimento e realizada**: não podem ser movidas. Mostram o horário real, do check-in ao check-out
-  (no mínimo 15 minutos, para o bloco ficar visível). Realizadas seguem o filtro *Elementos concluídos*.
-- Visitas canceladas não aparecem.
-- Quem vê: o planejamento segue as regras do GLPI (direito *Planejamento*: meu, do grupo ou de todos) e as
-  entidades do usuário; a visita também exige o direito *Ordens de serviço*.
-- As exportações do planejamento (**iCal/WebCal** e **CSV**) incluem as visitas.
+- **"Visits" filter** in the left column: turns the visits on and off and chooses the border color.
+- **Visit block**: `OS-000002 · Customer`, with visit number, status and address. Hover to see time, technician,
+  phone, equipment and problem. Click to open the visit.
+- **Scheduled visit**: drag to another day or time, stretch the bottom border to change the duration, or drag to
+  another technician in the *Timeline Week*. The visit is rescheduled and the customer and the technician get the
+  scheduled-visit notification again.
+- **In progress and done**: cannot be moved. They show the real time, from check-in to check-out (at least 15
+  minutes, so the block is visible). Done visits follow the *Done elements* filter.
+- Cancelled visits do not show.
+- Who sees: the planning follows the GLPI rules (*Planning* right: mine, my groups or all) and the user's entities;
+  the visit also needs the *Service orders* right.
+- The planning exports (**iCal/WebCal** and **CSV**) include the visits.
 
-> O GLPI só carrega tipos novos do planejamento quando a página é aberta: depois de instalar ou atualizar,
-> abra o Planejamento uma vez (ou saia e entre de novo) para o filtro **Visita** aparecer.
+> GLPI only loads new planning types when the page opens: after installing or upgrading, open the Planning once (or
+> log out and in again) for the **Visits** filter to show.
 
-### Técnico a caminho
+### Technician on the way
 
-Na agenda ou na página da visita **agendada**, ao sair para o atendimento:
+In the agenda or in the page of a **scheduled** visit, when leaving for the service:
 
-1. Escolha a previsão (**chego em 10, 15, 20, 30, 45, 60, 90 ou 120 min**).
-2. Toque em **A caminho**: o cliente recebe o e-mail *Técnico a caminho* com o nome do técnico, a chegada
-   prevista e o endereço; o histórico da OS registra a saída.
-3. Ou toque em **A caminho + WhatsApp** (aparece quando a OS tem telefone): faz o mesmo e abre o WhatsApp em
-   outra aba com a mensagem pronta (*"Olá, …! Aqui é …, técnico da ordem de serviço OS-… Estou a caminho,
-   chegada prevista por volta das …"* e o link da OS). É só tocar em enviar.
+1. Choose the expected arrival (**arrive in 10, 15, 20, 30, 45, 60, 90 or 120 min**).
+2. Tap **On the way**: the customer gets the *Technician on the way* e-mail with the technician's name, the
+   expected arrival and the address; the order history records the departure.
+3. Or tap **On the way + WhatsApp** (shown when the order has a phone): does the same and opens WhatsApp in another
+   tab with the message ready (greeting, technician, order number, expected arrival and the order link). Just tap
+   send.
 
-O cartão passa a mostrar **"A caminho desde 14:05 · chegada por volta das 14:35"**, e a página do cliente
-mostra *"Técnico a caminho. Chegada prevista por volta das …"*. Atrasou? Escolha outra previsão e toque em
-**Atualizar chegada** (o cliente é avisado de novo). Remarcar a visita (outra data ou técnico) apaga o
-"a caminho"; o check-in encerra.
+The card then shows **"On the way since 14:05 · arrival around 14:35"**, and the customer page shows *"Technician on
+the way. Expected arrival around …"*. Running late? Choose another estimate and tap **Update arrival** (the customer
+is told again). Rescheduling the visit (another date or technician) clears the "on the way"; the check-in ends it.
 
-### 4. No local: check-in, registro e check-out
+### 4. On site: check-in, record and check-out
 
-1. **Check-in** (na agenda ou na página da visita): grava a hora e, com GPS ligado e HTTPS, a posição do aparelho.
-   A OS passa para **Em atendimento**.
-2. Durante o atendimento, na página da visita: **km rodados**, **tempo de deslocamento**, **despesas** e a
-   descrição, **serviço realizado** (aparece para o cliente e no relatório) e **notas internas**.
-   Fotos vão na aba **Fotos** da OS; peças e serviços usados, na aba **Peças e serviços** (ou **Orçamento**).
-3. **Assinatura:** quem recebeu o atendimento assina na tela e digita o nome.
-4. **Salvar e sair (check-out):** grava tudo, a hora de saída e a posição. Marque **O serviço terminou:
-   concluir a OS** para concluir a OS junto; deixe desmarcado se vai haver outra visita.
+1. **Check-in** (in the agenda or in the visit page): records the time and, with GPS on and HTTPS, the position of
+   the device. The order moves to **In progress**.
+2. During the service, in the visit page: **km driven**, **travel time**, **expenses** and the description, **work
+   done** (shown to the customer and in the report) and **internal notes**. Photos go in the **Photos** tab of the
+   order; parts and services used, in the **Parts and services** (or **Quote**) tab.
+3. **Signature:** whoever received the service signs on the screen and types the name.
+4. **Save and leave (check-out):** saves everything, the leaving time and the position. Tick **The service is
+   finished: complete the order** to complete the order at the same time; leave it unticked if there will be
+   another visit.
 
-Check-in e check-out ficam no **histórico** da OS, com o técnico, a hora e a posição (ou o motivo de não
-haver posição: GPS desligado, página sem HTTPS, permissão negada, sem sinal a tempo). Se o aparelho não
-responder, o check-in segue sem posição depois de uns 12 segundos.
+Check-in and check-out go to the order **history**, with technician, time and position (or the reason there is no
+position: GPS off, page without HTTPS, permission denied, no signal in time). If the device does not answer, the
+check-in goes on without a position after about 12 seconds.
 
-### 5. Relatório de visita
+### 5. Visit report
 
-Na página da visita, **Relatório de visita (PDF)** abre o PDF com empresa, OS, cliente, endereço, horários,
-tempo no local, deslocamento, problema, serviço realizado, peças, fotos tiradas durante a visita (só as
-visíveis ao cliente) e a assinatura. Com **Anexar o relatório** ligado, ele é gerado no check-out e anexado
-à OS e ao chamado de origem (aba **Documentos**); o botão **Anexar à OS e ao chamado** refaz o anexo.
+In the visit page, **Visit report (PDF)** opens the PDF with company, order, customer, address, times, time on
+site, travel, problem, work done, parts, photos taken during the visit (only those visible to the customer) and the
+signature. With **Attach the visit report** on, it is generated at check-out and attached to the order and to the
+source ticket (**Documents** tab); the **Attach to the order and to the ticket** button attaches it again.
 
-### Tarefa no chamado
+### Task in the ticket
 
-Com **Criar tarefa no chamado no check-out** ligado (padrão), o check-out de uma visita de OS ligada a um
-chamado cria uma **tarefa concluída** nesse chamado:
+With **Create a task in the ticket at check-out** on (default), the check-out of a visit of an order linked to a
+ticket creates a **done task** in that ticket:
 
-- **Duração** = tempo no local (check-in → check-out). Entra na duração do chamado, nos custos e nas
-  estatísticas do GLPI, sem digitar de novo.
-- **Técnico** = técnico da visita. A tarefa é privada se o GLPI estiver configurado para criar tarefas privadas
-  por padrão (preferência do usuário).
-- **Texto:** nº da visita e da OS (com link), horários no local, endereço, deslocamento (km, tempo, despesas),
-  serviço realizado e quem recebeu o atendimento.
-- Corrigir depois o serviço realizado, os km, o tempo de viagem, as despesas ou o nome de quem recebeu
-  **atualiza a mesma tarefa** (não cria outra).
-- OS sem chamado não gera tarefa. Chamado **fechado** também não: aparece um aviso.
-- O tempo de deslocamento fica no texto, não na duração da tarefa.
-- A tarefa não entra no Planejamento (a visita já aparece lá), para não aparecer duas vezes.
+- **Duration** = time on site (check-in → check-out). It goes into the ticket duration, costs and GLPI statistics,
+  without typing it again.
+- **Technician** = technician of the visit. The task is private if GLPI is set to create private tasks by default
+  (user preference).
+- **Text:** visit and order number (with link), times on site, address, travel (km, time, expenses), work done and
+  who received the service.
+- Correcting later the work done, the km, the travel time, the expenses or the name of who received the service
+  **updates the same task** (no new one).
+- An order without a ticket does not create a task. A **closed** ticket neither: a warning shows.
+- The travel time is in the text, not in the task duration.
+- The task does not go to the Planning (the visit is already there), so it does not show twice.
 
-### 6. Valores, orçamento e aprovação (opcional)
+### 6. Values, quote and approval (optional)
 
-Só com **Usar valores** ligado:
+Only with **Use values** on:
 
-1. Aba **Orçamento**: escolha um item do catálogo ou digite uma descrição; informe quantidade, preço e desconto.
-2. Mude o status para **Aguardando aprovação** e envie o link: botão **WhatsApp** ou **Copiar link do cliente**.
-3. O cliente confere, informa o nome, pode assinar e clica em **Aprovar** ou **Recusar**.
-4. A OS muda sozinha: aprovado → **Agendada** (se já houver visita) ou **Aberta**; recusado → **Aguardando**.
+1. **Quote** tab: choose an item of the catalog or type a description; type quantity, price and discount.
+2. Change the status to **Waiting for approval** and send the link: **WhatsApp** or **Copy customer link** button.
+3. The customer checks it, types the name, can sign and clicks **Approve** or **Reject**.
+4. The order changes by itself: approved → **Scheduled** (if there is already a visit) or **Open**; rejected → **On
+   hold**.
 
-### 7. Conclusão
+### 7. Completion
 
-A OS fica **Concluída** pelo check-out com *concluir a OS* marcado ou mudando o status. A data de conclusão é
-gravada e o cliente recebe o aviso. Uma OS concluída ou cancelada não aceita mais visitas nem peças; mude o
-status para reabrir.
+The order becomes **Completed** by the check-out with *complete the order* ticked or by changing the status. The
+completion date is recorded and the customer gets the notification. A completed or cancelled order no longer accepts
+visits or parts; change the status to reopen it.
 
-### Checklist por tipo de atendimento
+### Checklist per type of service
 
-Para padronizar o serviço, cadastre um checklist para cada tipo de atendimento em
-**Ordens de serviço → Checklists** (o mesmo cadastro aparece em **Configurar → Listas suspensas**).
-Quem pode cadastrar é quem tem o direito do catálogo de serviços e peças.
+To standardize the service, create a checklist for each type of service in **Service orders → Checklists** (the
+same list is in **Setup → Dropdowns**). Whoever has the catalog right can create them.
 
-- **Itens:** um por linha. A linha que começa com `*` é **obrigatória**. Exemplo:
+- **Items:** one per line. A line starting with `*` is **required**. Example:
 
   ```text
-  * Backup dos dados do usuário
-  * Antivírus instalado e atualizado
-  Impressora padrão configurada
-  * Máquina cadastrada no inventário do GLPI
-  E-mail configurado
+  * Backup of the user's data
+  * Antivirus installed and up to date
+  Default printer configured
+  * Computer registered in the GLPI inventory
+  E-mail configured
   ```
 
-- **Na OS:** escolha o checklist no campo **Checklist (tipo de atendimento)**. Toda visita nova dessa OS
-  já vem com os itens. Visitas que já existiam não mudam.
-- **Na visita:** o cartão **Checklist** aparece no topo. Cada item é marcado como **Feito**, **Não se aplica**
-  ou **Pendente**, com observação opcional, e é salvo junto com a visita (botão **Salvar** ou check-out).
-  Enquanto nenhum item foi respondido, dá para escolher outro checklist ou removê-lo.
-- **Check-out:** só sai quando todos os itens obrigatórios estão feitos ou marcados como não se aplica.
-  Os itens opcionais podem ficar pendentes.
-- **Saídas:** o checklist aparece no relatório de visita (PDF) e na tarefa criada no chamado. Corrigir as
-  respostas depois do check-out atualiza a tarefa.
-- Os itens são copiados para a visita quando o checklist é aplicado: mudar o cadastro depois não altera
-  visitas que já têm checklist.
+- **In the order:** choose the checklist in the **Checklist (type of service)** field. Every new visit of that order
+  comes with the items. Existing visits do not change.
+- **In the visit:** the **Checklist** card shows at the top. Each item is marked **Checked**, **N/A** or
+  **Pending**, with an optional note, and is saved with the visit (**Save** button or check-out). While no item has
+  an answer, another checklist can be chosen or it can be removed.
+- **Check-out:** only goes through when all required items are checked or marked N/A. Optional items can stay
+  pending.
+- **Outputs:** the checklist is printed in the visit report (PDF) and in the task created in the ticket. Correcting
+  the answers after the check-out updates the task.
+- The items are copied to the visit when the checklist is applied: changing the checklist later does not change
+  visits that already have it.
 
-### Visita preventiva recorrente
+### Recurring preventive visit
 
-Para a rotina que se repete: revisar a filial todo mês, testar o nobreak a cada 3 meses, trocar o toner toda
-semana. Cadastre o plano em **Ordens de serviço → Planos preventivos → Adicionar**:
+For the routine that repeats: check the branch every month, test the UPS every 3 months, change the toner every
+week. Create the plan in **Service orders → Preventive plans → Add**:
 
-| Campo | Para que serve |
+| Field | What it is for |
 |---|---|
-| **Nome** | Vira o problema relatado da OS: *Visita preventiva: Visita mensal - Filial 2* |
-| **A cada** / **Unidade** | Frequência: dias, semanas ou meses (ex.: a cada 3 meses) |
-| **Primeira visita** e **Horário da visita** | As próximas datas seguem desta: todo mês no dia 10, toda terça... Começando no dia 31, os meses mais curtos usam o último dia |
-| **Sábado e domingo passam para segunda** | Ligado (padrão): data que cai no fim de semana vai para a segunda-feira. Feriados não são considerados |
-| **Criar a OS com quantos dias de antecedência** | Padrão 7: a OS e a visita aparecem na agenda e no Planejamento esses dias antes, e o cliente recebe o e-mail de visita agendada |
-| **Data final** | Opcional: contrato ou período que termina; nenhuma OS depois dela |
-| **Técnico**, **Grupo**, **Checklist**, **O que fazer** | Copiados para cada OS. O checklist já vem na visita |
-| **Localização**, **Endereço**, **Cliente**, **Ativo do GLPI** | Local e equipamento de cada OS |
+| **Name** | Becomes the reported defect of the order: *Preventive visit: Monthly visit - Branch 2* |
+| **Every** / **Unit** | Frequency: days, weeks or months (e.g. every 3 months) |
+| **First visit** and **Time of the visit** | The next dates follow from it: every month on the 10th, every Tuesday... Starting on the 31st, shorter months use the last day |
+| **Saturday and Sunday move to Monday** | On (default): a date on the weekend moves to Monday. Holidays are not considered |
+| **Create the order how many days before** | Default 7: the order and the visit show in the agenda and in the Planning these days before, and the customer gets the scheduled-visit e-mail |
+| **End date** | Optional: contract or period that ends; no order after it |
+| **Technician**, **Group**, **Checklist**, **What to do** | Copied to each order. The checklist comes with the visit |
+| **Location**, **Address**, **Customer**, **Asset of GLPI** | Place and equipment of each order |
 
-Como funciona:
+How it works:
 
-- A **ação automática `serviceorderpreventive`** (Configurar → Ações automáticas) roda a cada hora e cria a OS
-  de cada data quando ela entra na antecedência: uma OS por data, já com a visita agendada.
-- O topo do plano mostra a **próxima visita**, o **dia em que a OS será criada**, as **próximas datas** e a
-  última visita gerada. A aba **Ordens de serviço** do plano lista as OS que ele criou.
-- **Gerar a próxima agora:** salva o plano e cria na hora a OS da próxima data, sem esperar a antecedência.
-- **Pausar:** mude **Ativo** para *Não*. Ao reativar, o plano continua da próxima data que ainda vai acontecer:
-  as datas perdidas não viram OS atrasadas.
-- Mudar a frequência, a data ou o horário recalcula as próximas datas, sem repetir a data já gerada.
-- A OS criada mostra **Plano preventivo: nome** no topo, com link para o plano, e o histórico registra de qual
-  plano ela veio. Na lista de OS, a coluna **Plano preventivo** filtra as preventivas.
-- Excluir o plano mantém as OS já criadas.
+- The **automatic action `serviceorderpreventive`** (Setup → Automatic actions) runs every hour and creates the
+  order of each date when it enters the advance period: one order per date, with the visit already scheduled.
+- The top of the plan shows the **next visit**, the **day the order will be created**, the **next dates** and the
+  last visit created. The **Service orders** tab of the plan lists the orders it created.
+- **Create the next one now:** saves the plan and creates right away the order of the next date, without waiting
+  for the advance period.
+- **Pause:** set **Active** to *No*. When reactivated, the plan goes on from the next date still to come: missed
+  dates do not become overdue orders.
+- Changing the frequency, the date or the time recalculates the next dates, without repeating a date already
+  created.
+- The created order shows **Preventive plan: name** at the top, with a link to the plan, and the history records the
+  plan it came from. In the list of orders, the **Preventive plan** column filters the preventive ones.
+- Deleting the plan keeps the orders already created.
 
-Para testar sem esperar a hora: `php front/cron.php --force serviceorderpreventive` (como o usuário do
-servidor web, na pasta do GLPI).
+To test without waiting for the hour: `php front/cron.php --force serviceorderpreventive` (as the web server user,
+in the GLPI folder).
 
-### Histórico no equipamento
+### History in the asset
 
-Nos ativos que podem ser ligados a chamados (computador, impressora, monitor, telefone...), a aba
-**Visitas em campo** reúne tudo o que já foi feito naquele equipamento. A aba só aparece quando o ativo
-já teve alguma OS.
+In assets that can be linked to tickets (computer, printer, monitor, phone...), the **Field visits** tab gathers
+everything already done on that equipment. The tab only shows when the asset already had an order.
 
-- **Resumo:** total de OS, visitas realizadas, tempo no local somado e data da última visita.
-- **Cada OS:** número, status, data de abertura, técnico, chamado, problema relatado, laudo e as visitas
-  (data, status, técnico, tempo no local, serviço realizado e o botão **Relatório** em PDF).
-- **Pelo número de série:** uma OS em que o equipamento foi só digitado, sem escolher o ativo do GLPI,
-  também entra quando o número de série é igual ao do ativo.
-- **Problema recorrente?** aparece quando o equipamento teve 2 ou mais OS nos últimos 90 dias.
-- **Nova OS para este equipamento** abre uma OS já com o ativo, o número de série, a entidade, a localização
-  e o usuário do ativo como cliente.
+- **Summary:** total of orders, visits done, total time on site and date of the last visit.
+- **Each order:** number, status, opening date, technician, ticket, reported defect, technical report and the
+  visits (date, status, technician, time on site, work done and the **Report** button in PDF).
+- **By serial number:** an order where the equipment was only typed, without choosing the GLPI asset, also counts
+  when the serial number is the same as the asset's.
+- **Recurring problem?** shows when the equipment had 2 or more orders in the last 90 days.
+- **New service order for this equipment** opens an order with the asset, serial number, entity, location and the
+  asset's user as customer.
 
-Só entram as OS das entidades que o usuário pode ver.
+Only orders of entities the user can see are included.
 
-### Impressões
+### Printing
 
-| Botão | Formato | Conteúdo |
+| Button | Format | Content |
 |---|---|---|
-| Imprimir A4 | Folha A4 | Empresa e logo, dados da OS, endereço, problema, laudo, visitas com serviço realizado e totais, peças (com valores, se ligados), fotos visíveis ao cliente, assinaturas das últimas visitas, QR code e termos |
-| Cupom 80 mm | Impressora térmica de 80 mm | Empresa, OS, cliente, endereço, problema, visitas, peças, QR code, linha de assinatura e rodapé |
-| Relatório de visita | PDF A4 | Uma visita (veja acima) |
+| Print A4 | A4 sheet | Company and logo, order data, address, problem, technical report, visits with work done and totals, parts (with values, if on), photos visible to the customer, signatures of the last visits, QR code and terms |
+| Receipt 80 mm | 80 mm thermal printer | Company, order, customer, address, problem, visits, parts, QR code, signature line and footer |
+| Visit report | A4 PDF | One visit (see above) |
 
-A página de impressão abre numa nova aba; use **Imprimir** e escolha a impressora. Para o cupom, selecione o
-papel de 80 mm e margens **nenhuma** no diálogo de impressão do navegador.
+The print page opens in a new tab; use **Print** and choose the printer. For the receipt, select 80 mm paper and
+margins **none** in the browser print dialog.
 
-### Fotos
+### Photos
 
-- Até **60 fotos por OS**, separadas por etapa (Antes do serviço, Durante o serviço, Depois do serviço).
-- As fotos são **reduzidas no navegador** antes do envio (até 1600 px), o que economiza dados móveis, e
-  **regravadas no servidor**, sem localização GPS nem outros dados da câmera.
-- **Cliente vê** desmarcado = foto **interna**: aparece só na aba Fotos, com a etiqueta *Interna*, e não vai
-  para a impressão, o relatório de visita nem a página do cliente.
-- Em cada foto dá para mudar legenda, etapa e visibilidade, ou remover. Clicar na miniatura abre o original.
+- Up to **60 photos per order**, grouped by stage (Before the service, During the service, After the service).
+- Photos are **reduced in the browser** before upload (up to 1600 px), which saves mobile data, and **re-encoded on
+  the server**, without GPS location or other camera data.
+- **Customer sees** unticked = **internal** photo: shows only in the Photos tab, with the *Internal* label, and does
+  not go to the printout, the visit report or the customer page.
+- Each photo's caption, stage and visibility can be changed, or the photo removed. Clicking the thumbnail opens the
+  original.
 
 ---
 
-## Página do cliente
+## Customer page
 
-Endereço: `<URL da aplicação>/plugins/serviceorder/front/public.php?t=<código>`
+Address: `<application URL>/plugins/serviceorder/front/public.php?t=<code>`
 
-- Não exige conta no GLPI. O link leva o **código aleatório de 48 caracteres** da OS; um link errado mostra
-  "OS não encontrada".
-- **Código por e-mail (ligado por padrão):** com o link, o cliente vê só a empresa, o número e o status da OS.
-  Para ver o restante, clica em **Enviar código por e-mail**, recebe um código de 6 dígitos no e-mail cadastrado
-  na OS (mostrado mascarado, ex.: `ma***@ex***.com`) e o digita.
-  - O código vale **10 minutos** e só o último enviado funciona; **5 tentativas** erradas invalidam o código.
-  - No máximo **1 envio por minuto** e **5 por hora** por OS. O código é guardado cifrado (HMAC), nunca em texto.
-  - Depois do código certo, aquele navegador vê a OS por **12 horas**.
-  - Envio e uso do código ficam no **histórico** da OS, com o e-mail mascarado e o IP.
-  - **OS sem e-mail:** o cliente vê só número e status e a orientação de falar com a empresa.
-  - Para desligar (o link volta a bastar): Configurações do plugin → **Página do cliente**.
-- Mostra: status e etapas, cliente, endereço, equipamento, técnico, **próxima visita**, problema, laudo,
-  **visitas realizadas** (horário, serviço feito e quem assinou), peças (e o orçamento, com valores ligados) e
-  as fotos marcadas como **Cliente vê**. Não mostra notas internas, fotos internas, km, despesas, posição GPS,
-  o chamado de origem nem o histórico da OS.
-- Com valores ligados, o cliente só consegue responder ao orçamento enquanto a OS está **Aguardando aprovação**,
-  e só uma vez.
-- A página não é indexada por buscadores e não envia o endereço para outros sites.
+- No GLPI account needed. The link carries the **random 48-character code** of the order; a wrong link shows
+  "order not found".
+- **Code by e-mail (on by default):** with the link, the customer sees only the company, the number and the status
+  of the order. To see the rest, they click **Send code by e-mail**, get a 6-digit code at the e-mail of the order
+  (shown masked, e.g. `ma***@ex***.com`) and type it.
+  - The code is valid for **10 minutes** and only the last one sent works; **5 wrong attempts** invalidate it.
+  - At most **1 code per minute** and **5 per hour** per order. The code is stored hashed (HMAC), never in plain
+    text.
+  - After the right code, that browser sees the order for **12 hours**.
+  - Sending and using the code go to the order **history**, with the masked e-mail and the IP.
+  - **Order without e-mail:** the customer sees only number and status and is told to contact the company.
+  - To turn it off (the link alone is enough again): plugin Settings → **Customer page**.
+- Shows: status and stages, customer, address, equipment, technician, **next visit**, problem, technical report,
+  **visits done** (time, work done and who signed), parts (and the quote, with values on) and the photos marked
+  **Customer sees**. It does not show internal notes, internal photos, km, expenses, GPS position, the source
+  ticket or the order history.
+- With values on, the customer can only answer the quote while the order is **Waiting for approval**, and only
+  once.
+- The page is not indexed by search engines and does not send its address to other sites.
 
-Com o código desligado, trate o link como uma senha: quem tiver o link vê a OS.
+With the code off, treat the link as a password: whoever has the link sees the order.
 
 ---
 
-## Avisos automáticos (notificações)
+## Automatic notifications
 
-O plugin usa as **notificações do GLPI**: os modelos ficam em **Configurar → Notificações** e podem ser
-editados como os de chamado. A instalação cria estas notificações (nome começando com *Service Order*):
+The plugin uses the **GLPI notifications**: the templates are in **Setup → Notifications** and can be edited like
+the ticket ones. The installation creates these notifications (name starting with *Service Order*):
 
-| Evento | Quando dispara | Quem recebe |
+| Event | When it fires | Who gets it |
 |---|---|---|
-| Nova ordem de serviço | A OS é criada | Cliente |
-| Visita agendada | Uma visita é agendada, ou muda de data ou de técnico | Cliente e técnico da visita |
-| Técnico a caminho | O técnico toca em **A caminho** (ou **Atualizar chegada**) | Cliente |
-| Orçamento aguardando aprovação | Status muda para *Aguardando aprovação* (com valores) | Cliente |
-| Orçamento aprovado pelo cliente | O cliente aprova pela página | Técnico e grupo encarregado |
-| Orçamento recusado pelo cliente | O cliente recusa pela página | Técnico e grupo encarregado |
-| OS concluída | Status muda para *Concluída* | Cliente |
-| Lembrete: OS atrasada | Veja [Lembretes automáticos](#lembretes-automáticos) | Técnico e grupo encarregado |
+| New service order | The order is created | Customer |
+| Visit scheduled | A visit is scheduled, or its date or technician changes | Customer and technician of the visit |
+| Technician on the way | The technician taps **On the way** (or **Update arrival**) | Customer |
+| Quote waiting for approval | Status changes to *Waiting for approval* (with values) | Customer |
+| Quote approved by the customer | The customer approves through the page | Technician and group in charge |
+| Quote rejected by the customer | The customer rejects through the page | Technician and group in charge |
+| Order completed | Status changes to *Completed* | Customer |
+| Reminder: overdue order | See [Automatic reminders](#automatic-reminders) | Technician and group in charge |
 
-- **Cliente** é o e-mail preenchido na OS. Ele recebe mesmo sem conta no GLPI. Sem e-mail na OS, o aviso não sai.
-- Os avisos ao cliente levam o link da página do cliente (que continua pedindo o código, se ligado).
-- Para não avisar algum evento, desative a notificação dele. Para avisar outras pessoas, inclua destinatários
-  na aba **Destinatários** da notificação.
-- Ao atualizar de uma versão anterior à 0.6.0, as notificações de balcão (pronta, entregue, retirada e garantia)
-  são removidas.
+- **Customer** is the e-mail filled in the order. They get it even without a GLPI account. Without e-mail in the
+  order, the notification does not go out.
+- Notifications to the customer carry the link to the customer page (which still asks for the code, if on).
+- To skip an event, disable its notification. To notify other people, add recipients in the **Recipients** tab of
+  the notification.
+- When upgrading from a version before 0.6.0, the counter-service notifications (ready, delivered, pick-up and
+  warranty) are removed.
 
-**Para os e-mails saírem**, no GLPI:
+**For the e-mails to go out**, in GLPI:
 
-1. **Configurar → Notificações**: ligue *Habilitar notificações* e *Habilitar notificações por e-mail*.
-2. **Configurar → Notificações → Configuração de notificações por e-mail**: configure o servidor SMTP e
-   use o botão de envio de e-mail de teste.
-3. A **ação automática `queuednotification`** (Configurar → Ações automáticas) precisa rodar. O ideal é o cron
-   do sistema chamando `php bin/console cron` a cada minuto. Os avisos ficam na fila
-   (**Administração → Fila de notificação**) até essa ação rodar.
+1. **Setup → Notifications**: turn on *Enable followup* and *Enable followups via email*.
+2. **Setup → Notifications → Email followups configuration**: configure the SMTP server and use the test e-mail
+   button.
+3. The **automatic action `queuednotification`** (Setup → Automatic actions) must run. Ideally the system cron calls
+   `php bin/console cron` every minute. Notifications wait in the queue (**Administration → Notification queue**)
+   until this action runs.
 
-O e-mail com o **código de acesso** não passa pela fila: sai na hora, pelo mesmo SMTP.
+The e-mail with the **access code** does not go through the queue: it is sent right away, through the same SMTP.
 
-**Tags disponíveis nos modelos** (use com `##` dos dois lados, ex.: `##serviceorder.number##`):
+**Tags available in the templates** (use with `##` on both sides, e.g. `##serviceorder.number##`):
 
-| Tag | Conteúdo |
+| Tag | Content |
 |---|---|
-| `serviceorder.number`, `serviceorder.status` | Número e status |
-| `serviceorder.customer` | Nome do cliente |
-| `serviceorder.address`, `serviceorder.mapurl` | Endereço do atendimento e link do mapa |
-| `serviceorder.equipment`, `serviceorder.serial` | Equipamento e número de série |
-| `serviceorder.defect`, `serviceorder.diagnosis` | Problema relatado e laudo |
-| `serviceorder.technician` | Técnico da OS |
-| `serviceorder.dateopen`, `serviceorder.datedue`, `serviceorder.datedone` | Abertura, previsão e conclusão |
-| `serviceorder.visitdate`, `serviceorder.visittech`, `serviceorder.visitduration` | Data, técnico e duração da visita (aviso de visita agendada) |
-| `serviceorder.eta` | Hora prevista de chegada (aviso de técnico a caminho) |
-| `serviceorder.visitsdone`, `serviceorder.timeonsite`, `serviceorder.workdone` | Visitas realizadas, tempo total no local e serviço realizado |
-| `serviceorder.quote`, `serviceorder.total` | Peças e serviços (e valores, se ligados) e total |
-| `serviceorder.approvalname`, `serviceorder.approvalcomment` | Quem aprovou/recusou e o comentário |
-| `serviceorder.customerurl` | Link da página do cliente |
-| `serviceorder.url` | Link da OS dentro do GLPI (para a equipe) |
-| `serviceorder.company`, `serviceorder.companyphone`, `serviceorder.companywhatsapp`, `serviceorder.companyemail`, `serviceorder.companyaddress` | Dados da empresa (Configurações do plugin ou entidade) |
-| `serviceorder.daysoverdue` | Dias de atraso em relação à previsão |
-| `serviceorder.action` | Nome do evento |
+| `serviceorder.number`, `serviceorder.status` | Number and status |
+| `serviceorder.customer` | Customer name |
+| `serviceorder.address`, `serviceorder.mapurl` | Service address and map link |
+| `serviceorder.equipment`, `serviceorder.serial` | Equipment and serial number |
+| `serviceorder.defect`, `serviceorder.diagnosis` | Reported defect and technical report |
+| `serviceorder.technician` | Technician of the order |
+| `serviceorder.dateopen`, `serviceorder.datedue`, `serviceorder.datedone` | Opening, due and completion dates |
+| `serviceorder.visitdate`, `serviceorder.visittech`, `serviceorder.visitduration` | Date, technician and duration of the visit (scheduled-visit notification) |
+| `serviceorder.eta` | Expected arrival time (technician-on-the-way notification) |
+| `serviceorder.visitsdone`, `serviceorder.timeonsite`, `serviceorder.workdone` | Visits done, total time on site and work done |
+| `serviceorder.quote`, `serviceorder.total` | Parts and services (and values, if on) and total |
+| `serviceorder.approvalname`, `serviceorder.approvalcomment` | Who approved/rejected and the comment |
+| `serviceorder.customerurl` | Link to the customer page |
+| `serviceorder.url` | Link to the order inside GLPI (for the team) |
+| `serviceorder.company`, `serviceorder.companyphone`, `serviceorder.companywhatsapp`, `serviceorder.companyemail`, `serviceorder.companyaddress` | Company data (plugin Settings or entity) |
+| `serviceorder.daysoverdue` | Days late compared to the due date |
+| `serviceorder.action` | Name of the event |
 
 ---
 
-## Lembretes automáticos
+## Automatic reminders
 
-Um lembrete, enviado pela **ação automática `serviceorderreminders`** (Configurar → Ações automáticas), que
-roda a cada hora entre 8h e 20h:
+One reminder, sent by the **automatic action `serviceorderreminders`** (Setup → Automatic actions), which runs every
+hour between 8:00 and 20:00:
 
-| Lembrete | Quando | Quem recebe |
+| Reminder | When | Who gets it |
 |---|---|---|
-| OS atrasada | Previsão de entrega vencida e OS ainda não concluída nem cancelada; uma vez por previsão | Técnico e grupo encarregado |
+| Overdue order | Due date passed and order not completed or cancelled; once per due date | Technician and group in charge |
 
-- Ligue ou desligue em **Configurações do plugin → Lembretes automáticos**.
-- Mudar a **previsão de entrega** libera um novo aviso de atraso.
-- Cada lembrete enviado fica no **histórico** da OS.
-- Os lembretes usam o mesmo caminho dos avisos: precisam do e-mail configurado e da ação `queuednotification`
-  rodando (veja [Avisos automáticos](#avisos-automáticos-notificações)).
+- Turn it on or off in **plugin Settings → Automatic reminders**.
+- Changing the **due date** allows a new overdue reminder.
+- Each reminder sent goes to the order **history**.
+- Reminders use the same path as the notifications: they need e-mail configured and the `queuednotification`
+  action running (see [Automatic notifications](#automatic-notifications)).
 
-Para testar sem esperar o horário: `php front/cron.php --force serviceorderreminders` (como o usuário do
-servidor web, na pasta do GLPI).
+To test without waiting for the time: `php front/cron.php --force serviceorderreminders` (as the web server user, in
+the GLPI folder).
 
-A **ação automática `serviceorderpreventive`** cria as OS dos planos preventivos (veja
-[Visita preventiva recorrente](#visita-preventiva-recorrente)).
-
----
-
-## Relatórios
-
-Menu **Assistência → Ordens de serviço → Relatórios** (direito de leitura de OS; só as entidades do usuário).
-
-- **Período:** datas *De* e *Até*, ou os atalhos *Este mês*, *Mês passado*, *Últimos 30 dias* e *Este ano*.
-- **Números do período:** OS abertas, OS concluídas, tempo médio para concluir (abertura → conclusão, em dias),
-  visitas realizadas, tempo no local (check-in → check-out), km e tempo de deslocamento e despesas.
-  Com valores ligados, também faturamento das concluídas e taxa de aprovação dos orçamentos.
-- **OS em aberto agora:** quantas há em cada etapa (independe do período).
-- **Por técnico:** OS abertas e concluídas, visitas, tempo no local, km e despesas (e faturamento, com valores).
-  Com o valor do km definido, também **custo do km** e **custo de deslocamento**.
-- **Peças e serviços mais usados:** os 10 itens mais usados nas OS concluídas no período (por valor, com valores
-  ligados; por quantidade, sem valores).
-- **Próximas visitas (7 dias)** e **Atrasadas** (previsão vencida), com link para a visita e a OS.
-- **Exportar CSV:** as OS abertas ou concluídas no período, com endereço, visitas, minutos no local, km, custo
-  do km, despesas e custo de deslocamento (e aprovação e total, com valores), separadas por `;` em UTF-8 (abre
-  direto no Excel).
-
-Visitas contam no período pela data do **check-out**; uma visita finalizada conta no mínimo 1 minuto no local.
-
-### Custo do km
-
-Defina o **Valor do km rodado** nas configurações do plugin (ex.: `1,50`). Os relatórios passam a mostrar:
-
-- **Custo do km** = km rodados × valor do km;
-- **Custo de deslocamento** = custo do km + despesas (pedágio, estacionamento etc.).
-
-O cartão *Despesas de deslocamento* vira *Custo de deslocamento*, com a divisão entre km e despesas e o valor
-atual do km. A tabela por técnico e o CSV ganham as colunas *Custo do km* e *Custo de deslocamento*.
-
-**Cada visita guarda o valor do km no check-out.** Se o valor mudar depois, o custo das visitas já
-finalizadas não muda. Visitas finalizadas antes de existir um valor (ou com a versão anterior à 0.9.0)
-usam o valor atual.
-
-Exemplo: valor R$ 1,50; uma visita de 10 km é finalizada (custo 15,00); o valor muda para R$ 2,00. Essa visita
-continua custando 15,00, e as próximas custam 2,00 por km.
-
-### Despesas e comprovantes
-
-Na página da visita, o cartão **Despesas e comprovantes** recebe cada gasto do deslocamento:
-
-- **Tipo** (pedágio, estacionamento, combustível, alimentação, transporte, hospedagem, outra), **valor**, **data**
-  e **descrição**.
-- **Comprovante:** foto (no celular, a câmera abre na hora) ou PDF (nota fiscal eletrônica). A foto é reduzida e
-  gravada sem os dados de localização (EXIF), como as fotos da OS. Limite: 20 MB por foto e 10 MB por PDF.
-- O comprovante pode ser anexado depois (**Anexar comprovante**) ou trocado. Despesa sem comprovante aparece com
-  o selo **sem comprovante** na visita, no reembolso e no PDF.
-- Dá para lançar despesas depois do check-out e com a OS concluída (o recibo costuma chegar depois). Não dá em
-  visita cancelada.
-- O campo **Despesas** do registro da visita mostra a soma; o relatório de visita, a tarefa do chamado e os
-  relatórios usam essa soma.
-- Ao atualizar para a 0.16.0, o valor e a observação de despesa de cada visita viram uma despesa do tipo
-  *Outra*, sem comprovante.
-
-### Reembolso dos técnicos
-
-**Ordens de serviço → Reembolsos** mostra, por técnico e por mês, as visitas finalizadas no mês (data do
-check-out):
-
-| Coluna | Cálculo |
-|---|---|
-| **Km** e **Valor do km** | Km rodados × valor do km guardado no check-out da visita (veja [Custo do km](#custo-do-km)) |
-| **Despesas** | Cada despesa da visita, com link para o comprovante |
-| **Total do mês** | Valor do km + despesas, separado em **pago** e **pendente** |
-
-- **PDF para o financeiro:** tabela do mês, totais, despesas sem comprovante, linhas de assinatura (técnico e
-  aprovação) e, nas páginas seguintes, as fotos dos comprovantes. Comprovantes em PDF ficam listados e são
-  abertos no GLPI.
-- **Marcar como pago:** registra o reembolso do que está pendente (com observação, ex.: *PIX em 05/01*). A partir
-  daí o km das visitas e as despesas pagas **não podem mais ser alterados nem removidos**. Cada pagamento tem o
-  próprio PDF, só com o que ele pagou.
-- **Despesa lançada depois** numa visita já paga fica pendente e entra num novo pagamento.
-- **Desfazer** um pagamento devolve as visitas e despesas dele para pendente.
-- Quem vê: com o direito **Reembolso dos técnicos → Ver todos os técnicos**, todos os técnicos; sem ele, cada
-  técnico vê só o próprio reembolso. **Marcar como pago** e **Desfazer** pedem o direito *Marcar como pago*.
+The **automatic action `serviceorderpreventive`** creates the orders of the preventive plans (see
+[Recurring preventive visit](#recurring-preventive-visit)).
 
 ---
 
-## Permissões
+## Reports
 
-Em **Administração → Perfis → (perfil) → aba Ordens de serviço** (só em perfis da interface padrão; o Self-Service não tem acesso à OS):
+Menu **Assistance → Service orders → Reports** (read right on orders; only the user's entities).
 
-| Direito | Controla |
+- **Period:** *From* and *To* dates, or the shortcuts *This month*, *Last month*, *Last 30 days* and *This year*.
+- **Figures of the period:** orders opened, orders completed, average time to complete (opening → completion, in
+  days), visits done, time on site (check-in → check-out), km and travel time, and expenses. With values on, also
+  revenue of the completed orders and approval rate of the quotes.
+- **Orders open now:** how many in each stage (regardless of the period).
+- **Per technician:** orders opened and completed, visits, time on site, km and expenses (and revenue, with values).
+  With the value of the km set, also **cost of the km** and **travel cost**.
+- **Most used parts and services:** the 10 items most used in the orders completed in the period (by value, with
+  values on; by quantity, without values).
+- **Next visits (7 days)** and **Overdue** (due date passed), with links to the visit and the order.
+- **Export CSV:** the orders opened or completed in the period, with address, visits, minutes on site, km, cost of
+  the km, expenses and travel cost (and approval and total, with values), separated by `;` in UTF-8 (opens straight
+  in Excel).
+
+Visits count in the period by the **check-out** date; a finished visit counts at least 1 minute on site.
+
+### Cost of the km
+
+Set the **Value of the km driven** in the plugin settings (e.g. `1.50`). The reports then show:
+
+- **Cost of the km** = km driven × value of the km;
+- **Travel cost** = cost of the km + expenses (toll, parking etc.).
+
+The *Travel expenses* card becomes *Travel cost*, split between km and expenses and with the current value of the
+km. The per-technician table and the CSV get the *Cost of the km* and *Travel cost* columns.
+
+**Each visit saves the value of the km at check-out.** If the value changes later, the cost of visits already
+finished does not change. Visits finished before there was a value (or with a version before 0.9.0) use the current
+value.
+
+Example: value 1.50; a 10 km visit is finished (cost 15.00); the value changes to 2.00. That visit still costs
+15.00, and the next ones cost 2.00 per km.
+
+### Expenses and receipts
+
+In the visit page, the **Expenses and receipts** card takes each travel expense:
+
+- **Type** (toll, parking, fuel, meal, transport, lodging, other), **value**, **date** and **description**.
+- **Receipt:** picture (on the phone, the camera opens right away) or PDF (electronic invoice). The picture is
+  reduced and saved without location data (EXIF), like the order photos. Limit: 20 MB per picture and 10 MB per PDF.
+- The receipt can be attached later (**Attach receipt**) or replaced. An expense without a receipt shows the **no
+  receipt** label in the visit, in the refund and in the PDF.
+- Expenses can be added after the check-out and with the order completed (the receipt often comes later). Not in a
+  cancelled visit.
+- The **Expenses** field of the visit record shows the sum; the visit report, the ticket task and the reports use
+  that sum.
+- When upgrading to 0.16.0, the expense value and note of each visit become an expense of type *Other*, without a
+  receipt.
+
+### Refund of the technicians
+
+**Service orders → Refunds** shows, per technician and per month, the visits finished in the month (check-out
+date):
+
+| Column | Calculation |
 |---|---|
-| **Ordens de serviço** (`plugin_serviceorder`) | Ver, criar, alterar, excluir e eliminar OS, visitas (agendar, check-in, check-out), peças e serviços, fotos e planos preventivos |
-| **Catálogo de serviços e peças** (`plugin_serviceorder_catalog`) | Ver e manter o catálogo |
-| **Reembolso dos técnicos** (`plugin_serviceorder_refund`) | *Ver todos os técnicos* na página de reembolso e *Marcar como pago* (e desfazer). Sem ele, o técnico vê só o próprio reembolso. Na instalação, vem ligado nos perfis que alteram a configuração |
+| **Km** and **Km value** | Km driven × value of the km saved at the visit's check-out (see [Cost of the km](#cost-of-the-km)) |
+| **Expenses** | Each expense of the visit, with a link to the receipt |
+| **Total of the month** | Km value + expenses, split into **paid** and **pending** |
 
-Permissões dadas na **primeira instalação** (depois disso, o plugin não altera o que você ajustou):
+- **PDF for the finance team:** table of the month, totals, expenses without receipt, signature lines (technician
+  and approval) and, on the following pages, the pictures of the receipts. PDF receipts are listed and opened in
+  GLPI.
+- **Mark as paid:** records the refund of what is pending (with a note, e.g. *bank transfer on 01/05*). From then
+  on, the km of the visits and the paid expenses **can no longer be changed or removed**. Each payment has its own
+  PDF, only with what it paid.
+- **An expense added later** to a visit already paid stays pending and goes into a new payment.
+- **Undo** a payment puts its visits and expenses back to pending.
+- Who sees: with the **Refund of the technicians → See all technicians** right, all technicians; without it, each
+  technician sees only their own refund. **Mark as paid** and **Undo** need the *Mark as paid* right.
 
-| Perfis | Ordens de serviço | Catálogo |
+---
+
+## Rights
+
+In **Administration → Profiles → (profile) → Service orders tab** (only in profiles of the standard interface;
+Self-Service has no access to orders):
+
+| Right | Controls |
+|---|---|
+| **Service orders** (`plugin_serviceorder`) | Read, create, update, delete and purge orders, visits (schedule, check-in, check-out), parts and services, photos and preventive plans |
+| **Catalog of services and parts** (`plugin_serviceorder_catalog`) | Read and maintain the catalog |
+| **Refund of the technicians** (`plugin_serviceorder_refund`) | *See all technicians* in the refund page and *Mark as paid* (and undo). Without it, the technician sees only their own refund. At installation, it is on in the profiles that can change the configuration |
+
+Rights given at the **first installation** (after that, the plugin does not change what you adjusted):
+
+| Profiles | Service orders | Catalog |
 |---|---|---|
-| Que podem alterar a configuração do GLPI (ex.: Super-Admin) | Todos | Todos |
-| Que podem alterar chamados (ex.: Admin, Technician, Hotliner, Supervisor) | Ler, criar, alterar | Ler |
-| Demais (Self-Service, Observer, Read-Only) | Nenhum | Nenhum |
+| Can change the GLPI configuration (e.g. Super-Admin) | All | All |
+| Can update tickets (e.g. Admin, Technician, Hotliner, Supervisor) | Read, create, update | Read |
+| Others (Self-Service, Observer, Read-Only) | None | None |
 
-A tela **Configurações** do plugin exige o direito de alterar a configuração do GLPI.
+The plugin **Settings** screen needs the right to change the GLPI configuration.
 
 ---
 
-## Atualização
+## Upgrade
 
-1. **Faça backup** do banco do GLPI e da pasta `files/_plugins/serviceorder` (logo e fotos).
-2. Substitua a pasta `plugins/serviceorder` pela versão nova (mantenha o nome da pasta).
-   Se o PHP usa **OPcache sem revalidar arquivos** (`opcache.validate_timestamps=0`, comum em PHP-FPM de
-   produção e em imagens Docker do GLPI), **recarregue o PHP** depois de copiar (`systemctl reload php-fpm` ou
-   reinicie o contêiner). Sem isso o GLPI continua lendo a versão antiga, desativa o plugin e as páginas dele dão
-   *404* até o PHP ser recarregado.
-3. Em **Configurar → Plug-ins**, clique em **Atualizar** no Service Order e depois em **Ativar**. Pelo console:
+1. **Back up** the GLPI database and the `files/_plugins/serviceorder` folder (logo, photos and receipts).
+2. Replace the `plugins/serviceorder` folder with the new version (keep the folder name).
+   If PHP uses **OPcache without revalidating files** (`opcache.validate_timestamps=0`, common in production
+   PHP-FPM and in GLPI Docker images), **reload PHP** after copying (`systemctl reload php-fpm` or restart the
+   container). Otherwise GLPI keeps reading the old version, disables the plugin and its pages return *404* until
+   PHP is reloaded.
+3. In **Setup → Plugins**, click **Upgrade** on Service Order and then **Enable**. From the console:
 
    ```bash
    php bin/console plugin:install serviceorder -u glpi --force
@@ -674,185 +687,157 @@ A tela **Configurações** do plugin exige o direito de alterar a configuração
    php bin/console cache:clear
    ```
 
-A atualização cria apenas o que falta (tabelas e direitos novos). OS, catálogo, fotos, configurações e
-permissões existentes são mantidos.
+The upgrade only creates what is missing (new tables and rights). Existing orders, catalog, photos, settings and
+rights are kept. The database changes of each version are listed in [README.pt-BR.md](README.pt-BR.md#atualização)
+and in the [CHANGELOG](CHANGELOG.md).
 
-**De uma versão anterior à 0.6.0 (balcão → campo):**
-
-- Status: *Orçamento* vira **Aberta**; *Pronta* e *Entregue* viram **Concluída** (a data de entrega vira a data
-  de conclusão quando não havia uma).
-- **Usar valores** vem ligado se alguma linha de orçamento tinha preço; senão, desligado.
-- Somem das telas: tipo de atendimento, acessórios, estado na entrada, assinaturas de entrada e retirada,
-  etiqueta, garantia, lembretes de retirada e de garantia e as notificações de pronta, entregue, retirada e
-  garantia. **Os dados continuam no banco**, só deixam de aparecer.
-- Notificações novas: *Visita agendada* e *OS concluída*.
-
-**0.7.0 e 0.8.0:** não mudam o banco.
-
-**0.16.4:** não muda o banco.
-
-**0.16.3:** não muda o banco.
-
-**0.16.2:** não muda o banco.
-
-**0.16.1:** não muda o banco; cancela as visitas que ficaram agendadas em OS já concluídas ou canceladas.
-
-**0.16.0:** cria as tabelas `glpi_plugin_serviceorder_expenses` e `glpi_plugin_serviceorder_refunds`, a coluna
-`plugin_serviceorder_refunds_id` nas visitas e o direito *Reembolso dos técnicos*, e copia a despesa digitada em
-cada visita para uma despesa sem comprovante.
-
-**0.15.0:** cria a tabela `glpi_plugin_serviceorder_preventives`, a coluna `plugin_serviceorder_preventives_id`
-nas OS e a ação automática `serviceorderpreventive`.
-
-**0.11.0:** cria as colunas `date_onroute` e `date_eta` nas visitas e a notificação *Técnico a caminho*.
-
-**0.10.0:** cria a coluna `tickettasks_id` em `glpi_plugin_serviceorder_visits` (tarefa do chamado criada
-pela visita). Visitas finalizadas antes da 0.10.0 não ganham tarefa.
-
-**0.9.0:** cria a coluna `km_rate` em `glpi_plugin_serviceorder_visits` (valor do km de cada visita). Visitas
-antigas ficam com 0 e usam o valor atual do km nos relatórios. As visitas passam a aparecer no Planejamento do GLPI.
+**0.16.5:** no database change.
 
 ---
 
-## Desinstalação
+## Uninstall
 
-**Configurar → Plug-ins → Service Order → Desinstalar.**
+**Setup → Plugins → Service Order → Uninstall.**
 
-> ⚠️ A desinstalação **apaga definitivamente** todas as ordens de serviço, visitas, peças e serviços, o catálogo,
-> as fotos, a logo, as configurações do plugin, o histórico das OS e as permissões dos perfis. Faça backup
-> antes. Para apenas desligar o plugin sem perder dados, use **Desativar**.
+> ⚠️ Uninstalling **permanently deletes** all service orders, visits, parts and services, the catalog, the photos,
+> the receipts, the logo, the plugin settings, the order history and the profile rights. Back up first. To only
+> turn the plugin off without losing data, use **Disable**.
 
-Também saem as ações automáticas, as notificações e seus modelos, as colunas das listas e as buscas salvas do
-plugin. **Ficam** os relatórios de visita já gerados: são documentos do GLPI e podem estar anexados a chamados
-(**Gerência → Documentos**).
+The automatic actions, the notifications and their templates, the list columns and the saved searches of the plugin
+are removed too. The visit reports already created **stay**: they are GLPI documents and may be attached to tickets
+(**Management → Documents**).
 
 ---
 
-## Onde os dados ficam
+## Where the data is stored
 
-| Dado | Local |
+| Data | Place |
 |---|---|
-| Ordens de serviço | Tabela `glpi_plugin_serviceorder_serviceorders` |
-| Visitas (agenda, check-in/out, GPS, deslocamento, assinatura) | Tabela `glpi_plugin_serviceorder_visits` |
-| Planos preventivos | Tabela `glpi_plugin_serviceorder_preventives`; a OS guarda o plano em `plugin_serviceorder_preventives_id` |
-| Checklists e respostas das visitas | Tabelas `glpi_plugin_serviceorder_checklists` e `glpi_plugin_serviceorder_visitchecks` |
-| Peças e serviços / linhas do orçamento | Tabela `glpi_plugin_serviceorder_serviceorderitems` |
-| Relatórios de visita (PDF) | Documentos do GLPI (`files/data-documents/PDF/`), ligados à OS e ao chamado |
-| Catálogo | Tabela `glpi_plugin_serviceorder_catalogitems` |
-| Fotos (registro) | Tabela `glpi_plugin_serviceorder_photos` |
-| Fotos (arquivos JPEG) | `files/_plugins/serviceorder/photos/<id da OS>/` |
-| Despesas e reembolsos | Tabelas `glpi_plugin_serviceorder_expenses` e `glpi_plugin_serviceorder_refunds` |
-| Comprovantes (JPEG ou PDF) | `files/_plugins/serviceorder/receipts/<id da visita>/` |
+| Service orders | Table `glpi_plugin_serviceorder_serviceorders` |
+| Visits (agenda, check-in/out, GPS, travel, signature) | Table `glpi_plugin_serviceorder_visits` |
+| Preventive plans | Table `glpi_plugin_serviceorder_preventives`; the order keeps the plan in `plugin_serviceorder_preventives_id` |
+| Checklists and visit answers | Tables `glpi_plugin_serviceorder_checklists` and `glpi_plugin_serviceorder_visitchecks` |
+| Parts and services / quote lines | Table `glpi_plugin_serviceorder_serviceorderitems` |
+| Visit reports (PDF) | GLPI documents (`files/data-documents/PDF/`), linked to the order and to the ticket |
+| Catalog | Table `glpi_plugin_serviceorder_catalogitems` |
+| Photos (record) | Table `glpi_plugin_serviceorder_photos` |
+| Photos (JPEG files) | `files/_plugins/serviceorder/photos/<order id>/` |
+| Expenses and refunds | Tables `glpi_plugin_serviceorder_expenses` and `glpi_plugin_serviceorder_refunds` |
+| Receipts (JPEG or PDF) | `files/_plugins/serviceorder/receipts/<visit id>/` |
 | Logo | `files/_plugins/serviceorder/logo.png` |
-| Configurações | Tabela `glpi_configs`, contexto `plugin:serviceorder` |
-| Códigos de acesso | Tabela `glpi_plugin_serviceorder_accesscodes` (só o HMAC do código, validade, tentativas e IP) |
-| Assinaturas | Na visita (e, com valores, na aprovação da OS): imagem PNG validada; fora do histórico |
-| Histórico | Histórico padrão do GLPI (aba Histórico da OS) |
+| Settings | Table `glpi_configs`, context `plugin:serviceorder` |
+| Access codes | Table `glpi_plugin_serviceorder_accesscodes` (only the HMAC of the code, validity, attempts and IP) |
+| Signatures | In the visit (and, with values, in the order approval): validated PNG image; not in the history |
+| History | Standard GLPI history (History tab of the order) |
 
-A pasta `files/` é a pasta de dados do GLPI (`GLPI_VAR_DIR`, por padrão `/var/lib/glpi/files` nos pacotes e
-imagens Docker). Fotos e logo ficam **fora** da pasta pública do servidor web e só são entregues pelo
-próprio plugin, com checagem de permissão (equipe) ou do código da OS (cliente, só fotos visíveis).
-Inclua essa pasta no backup.
+The `files/` folder is the GLPI data folder (`GLPI_VAR_DIR`, by default `/var/lib/glpi/files` in packages and Docker
+images). Photos, receipts and logo are **outside** the public folder of the web server and are only served by the
+plugin itself, with a rights check (team) or the order code (customer, only visible photos). Include this folder in
+the backup.
 
 ---
 
-## Solução de problemas
+## Troubleshooting
 
-| Sintoma | Causa provável e solução |
+| Symptom | Likely cause and fix |
 |---|---|
-| O menu **Ordens de serviço** não aparece | Permissões são lidas no login: saia e entre de novo. Confira se o perfil ativo tem o direito *Ordens de serviço* e se não está no perfil Self-Service |
-| No celular, o item não aparece no menu **Assistência** | Role a lista do menu. Temas personalizados que limitam a altura do menu podem esconder o último item |
-| Cliente não recebe os avisos (OS aberta, visita agendada, concluída) | Veja a linha abaixo |
-| Link do cliente ou QR code com endereço errado | Ajuste **URL da aplicação** em Configurar → Geral |
-| O cliente não consegue abrir o link | O GLPI não está acessível de fora da rede da empresa. Publique o GLPI (com HTTPS) ou use VPN |
-| Avisos não chegam | Confira se as notificações e o e-mail estão ligados, se a OS tem e-mail do cliente e se a ação automática `queuednotification` está rodando (veja [Avisos automáticos](#avisos-automáticos-notificações)). A fila fica em Administração → Fila de notificação |
-| Lembrete de atraso não sai | Confira se a ação automática `serviceorderreminders` está *Agendada* e rodando (Configurar → Ações automáticas → aba Logs), se o lembrete está ligado nas configurações do plugin e se a OS tem técnico ou grupo com e-mail |
-| Check-in registra "sem GPS: o navegador só informa a localização em HTTPS" | O GLPI está em `http://`. Publique com HTTPS (certificado) ou desligue o GPS nas configurações |
-| Check-in registra "localização negada" | O técnico negou a permissão. No celular: configurações do navegador → Permissões do site → Localização → Permitir |
-| A tarefa não apareceu no chamado | Confira se *Criar tarefa no chamado no check-out* está ligado, se a OS tem chamado e se o chamado não está fechado. Se o perfil não vê tarefas privadas, a tarefa pode estar privada (preferência do usuário) |
-| Relatório de visita não foi anexado | Confira se *Anexar o relatório de visita* está ligado e se o usuário pode criar documentos. Use **Anexar à OS e ao chamado** na página da visita; erros ficam em `files/_log/php-errors.log` |
-| Não consigo agendar nem fazer check-in | A OS está **Concluída** ou **Cancelada**: mude o status para reabrir |
-| Visitas não aparecem no Planejamento | Confira o filtro **Visita** (marcado), se o planejamento do técnico da visita está na lista *Planejamentos* e se o perfil tem os direitos *Planejamento* e *Ordens de serviço*. Depois de atualizar, saia e entre de novo |
-| Não consigo arrastar a visita no Planejamento | Só visitas **agendadas** se movem; em atendimento, realizadas e visitas de OS concluída ou cancelada ficam travadas |
-| Aviso "está ocupado no período selecionado" | O técnico tem outra tarefa, lembrete ou visita no horário. É só aviso: confira o Planejamento e ajuste se precisar |
-| Não aparecem preços, orçamento nem aprovação | *Usar valores* está desligado (modo TI interna). Ligue nas configurações do plugin |
-| A lista de OS mostra só a coluna Número | Instalação anterior à 0.4.0: reinstale/atualize o plugin ou escolha as colunas no ícone de colunas da lista |
-| Cliente não recebe o código | Confira o envio de e-mail do GLPI (Configurar → Notificações → botão de teste) e a pasta de spam do cliente. Erros de envio ficam em `files/_log/mail-error.log` |
-| "Esta OS não tem e-mail cadastrado" | Preencha o e-mail do cliente na OS (ou escolha o usuário do GLPI, que traz o e-mail) |
-| Botão **WhatsApp** não aparece | Informe o telefone do cliente com DDD na OS |
-| Fotos de celular aparecem deitadas | Ative a extensão PHP **exif** no servidor |
-| Depois de atualizar, o plugin fica desativado e as páginas dão 404 | O OPcache ainda tem os arquivos antigos. Recarregue o PHP (`systemctl reload php-fpm` ou reinicie o contêiner), depois **Atualizar** e **Ativar** de novo |
-| Erro ao enviar fotos grandes sem JavaScript | Aumente `upload_max_filesize` e `post_max_size` do PHP (o navegador normalmente já reduz as fotos antes do envio) |
-| Peças e serviços não podem ser alterados | A OS está **Concluída** ou **Cancelada**: as linhas ficam bloqueadas |
-| Visita fora da **Rota do dia** | A OS não tem endereço nem localização com endereço ou coordenadas. Preencha o endereço da OS |
-| Rota do dia mostra só 4 paradas no celular | É limite do Google Maps no navegador do celular. Instale o app Google Maps, ou abra pelo computador |
-| "Check-out não feito: há itens obrigatórios do checklist pendentes" | Marque os itens listados como **Feito** ou **Não se aplica** no cartão Checklist da visita |
-| Plano preventivo não criou a OS | Confira se o plano está **Ativo**, se a próxima data já entrou na antecedência e se a ação `serviceorderpreventive` roda (Configurar → Ações automáticas). O topo do plano mostra o dia em que a OS será criada |
-| Comprovante recusado | Envie foto JPG, PNG ou WEBP (até 20 MB) ou PDF (até 10 MB). A despesa fica salva; anexe o comprovante depois |
-| Não consigo alterar o km ou remover uma despesa | Já foram reembolsados ao técnico. Quem tem *Marcar como pago* pode **Desfazer** o pagamento em Reembolsos |
-| Técnico vê só o próprio reembolso | É o padrão. Para ver todos, dê o direito *Reembolso dos técnicos → Ver todos os técnicos* no perfil |
-| Plano preventivo **Encerrado** | A próxima data passou da **Data final**. Apague ou mude a data final |
-| Não aparece a opção de escolher checklist na visita | A visita já tem um checklist com item respondido, ou já foi finalizada, ou não há checklist ativo na entidade |
-| Textos em inglês | O idioma do usuário não é português, ou faltou limpar o cache: `php bin/console cache:clear` |
+| The **Service orders** menu does not show | Rights are read at login: log out and in again. Check that the active profile has the *Service orders* right and is not Self-Service |
+| On the phone, the item is not in the **Assistance** menu | Scroll the menu list. Custom themes that limit the menu height can hide the last item |
+| The plugin shows in another language | The user's language is not English or Portuguese: GLPI then uses the translation of the GLPI default language. Clear the cache after upgrading: `php bin/console cache:clear` |
+| Customer link or QR code with a wrong address | Set **URL of the application** in Setup → General |
+| The customer cannot open the link | GLPI is not reachable from outside the company network. Publish GLPI (with HTTPS) or use a VPN |
+| Notifications do not arrive | Check that notifications and e-mail are on, that the order has the customer e-mail and that the `queuednotification` automatic action runs (see [Automatic notifications](#automatic-notifications)). The queue is in Administration → Notification queue |
+| The overdue reminder does not go out | Check that the `serviceorderreminders` automatic action is *Scheduled* and running (Setup → Automatic actions → Logs tab), that the reminder is on in the plugin settings and that the order has a technician or group with e-mail |
+| Check-in records "no GPS: the browser only gives the location over HTTPS" | GLPI is on `http://`. Publish it with HTTPS (certificate) or turn the GPS off in the settings |
+| Check-in records "location denied" | The technician denied the permission. On the phone: browser settings → Site permissions → Location → Allow |
+| The task did not show in the ticket | Check that *Create a task in the ticket at check-out* is on, that the order has a ticket and that the ticket is not closed. If the profile does not see private tasks, the task may be private (user preference) |
+| The visit report was not attached | Check that *Attach the visit report* is on and that the user can create documents. Use **Attach to the order and to the ticket** in the visit page; errors go to `files/_log/php-errors.log` |
+| I cannot schedule or check in | The order is **Completed** or **Cancelled**: change the status to reopen it |
+| A ticket or asset was not linked to the order ("you cannot see it") | The user has no access to that ticket or asset (another entity). Link one the user can see, or ask someone with access |
+| Visits do not show in the Planning | Check the **Visits** filter (ticked), that the planning of the visit's technician is in the *Plannings* list and that the profile has the *Planning* and *Service orders* rights. After upgrading, log out and in again |
+| I cannot drag the visit in the Planning | Only **scheduled** visits move; in progress, done and visits of completed or cancelled orders are locked |
+| Warning "is busy at the selected timeframe" | The technician has another task, reminder or visit at that time. It is only a warning: check the Planning and adjust if needed |
+| No prices, quote or approval show | *Use values* is off (internal IT mode). Turn it on in the plugin settings |
+| The list of orders shows only the Number column | Installation before 0.4.0: reinstall/upgrade the plugin or choose the columns in the columns icon of the list |
+| The customer does not get the code | Check GLPI e-mail sending (Setup → Notifications → test button) and the customer's spam folder. Sending errors go to `files/_log/mail-error.log` |
+| "This order has no e-mail" | Fill in the customer e-mail in the order (or choose the GLPI user, which brings the e-mail) |
+| The **WhatsApp** button does not show | Type the customer phone with area code in the order |
+| Phone photos show sideways | Enable the PHP **exif** extension on the server |
+| After upgrading, the plugin is disabled and the pages return 404 | OPcache still has the old files. Reload PHP (`systemctl reload php-fpm` or restart the container), then **Upgrade** and **Enable** again |
+| Error when uploading big photos without JavaScript | Raise PHP `upload_max_filesize` and `post_max_size` (the browser normally reduces the photos before upload) |
+| Parts and services cannot be changed | The order is **Completed** or **Cancelled**: the lines are locked |
+| A visit is not in the **Route of the day** | The order has no address and no location with address or coordinates. Fill in the order address |
+| The route of the day shows only 4 stops on the phone | It is a Google Maps limit in the phone browser. Install the Google Maps app, or open it on the computer |
+| "Check-out not done: there are required checklist items pending" | Mark the listed items as **Checked** or **N/A** in the Checklist card of the visit |
+| The preventive plan did not create the order | Check that the plan is **Active**, that the next date is already within the advance period and that the `serviceorderpreventive` action runs (Setup → Automatic actions). The top of the plan shows the day the order will be created |
+| Receipt refused | Send a JPG, PNG or WEBP picture (up to 20 MB) or a PDF (up to 10 MB). The expense is saved; attach the receipt later |
+| I cannot change the km or remove an expense | They were already refunded to the technician. Whoever has *Mark as paid* can **Undo** the payment in Refunds |
+| The technician sees only their own refund | That is the default. To see all, give the *Refund of the technicians → See all technicians* right in the profile |
+| Preventive plan **Ended** | The next date is after the **End date**. Clear or change the end date |
+| No option to choose a checklist in the visit | The visit already has a checklist with an answered item, or is finished, or there is no active checklist in the entity |
 
-Erros do PHP ficam em `files/_log/php-errors.log` do GLPI.
+PHP errors go to `files/_log/php-errors.log` of GLPI.
 
 ---
 
-## Desenvolvimento e traduções
+## Development and translations
 
-Estrutura:
+Structure:
 
 ```
 serviceorder/
-├── setup.php            # registro, versão, requisitos e ganchos
-├── hook.php             # instalação, atualização e desinstalação
+├── setup.php            # registration, version, requirements and hooks
+├── hook.php             # install, upgrade and uninstall
 ├── src/                 # classes (GlpiPlugin\Serviceorder\...)
-├── front/               # páginas (formulários, visitas, agenda, relatórios, impressão, página do cliente, fotos, configurações)
-├── templates/           # telas em Twig
-├── public/              # CSS e JavaScript
-├── locales/             # traduções (.pot, .po, .mo)
+├── front/               # pages (forms, visits, agenda, reports, printing, customer page, photos, settings)
+├── templates/           # Twig screens
+├── public/              # CSS and JavaScript
+├── locales/             # translations (.pot, .po, .mo)
+├── screenshots/         # pictures used in the READMEs (not in the package)
 └── tools/
-    ├── i18n.py          # gera os arquivos de tradução
-    ├── check-version.sh # confere a versão no README e no CHANGELOG
-    ├── build-release.sh # gera o pacote de distribuição a partir da tag da versão
-    └── deploy-lab.sh    # publica no GLPI de testes (roda o check-version antes)
+    ├── i18n.py          # builds the translation files
+    ├── check-version.sh # checks the version in the READMEs and the CHANGELOG
+    ├── build-release.sh # builds the distribution package from the version tag
+    └── deploy-lab.sh    # publishes to the test GLPI (runs check-version first)
 ```
 
-**Traduções:** os textos do código estão em inglês com o domínio `serviceorder`. As traduções em português
-ficam no dicionário de `tools/i18n.py`. Depois de criar ou alterar textos:
+**Translations:** the texts in the code are in English with the `serviceorder` domain. The Portuguese
+translations are in the dictionary of `tools/i18n.py`. After creating or changing texts:
 
 ```bash
-python tools/i18n.py      # gera locales/serviceorder.pot, pt_BR.po e pt_BR.mo (não precisa de gettext)
+python tools/i18n.py      # builds locales/serviceorder.pot, pt_BR.po, pt_BR.mo, en_GB.mo and en_US.mo (no gettext needed)
 ```
 
-O script avisa quais frases ficaram sem tradução. Para outro idioma, use `locales/serviceorder.pot` num
-editor de traduções (Poedit, por exemplo) e salve como `locales/<idioma>.po` e `.mo`.
+The script lists the sentences without translation. For another language, open `locales/serviceorder.pot` in a
+translation editor (Poedit, for example) and save it as `locales/<language>.po` and `.mo`. `en_GB.mo` and
+`en_US.mo` have no translations (the code is already in English) but must exist: without them, GLPI shows an
+English user the translation of the GLPI default language.
 
-**Versão:** a constante `PLUGIN_SERVICEORDER_VERSION` em `setup.php`. Suba a versão a cada mudança
-publicada (o GLPI só relê nome, autor e versão quando ela muda) e registre no [CHANGELOG.md](CHANGELOG.md).
-Regra: só correções → último número (0.3.0 → 0.3.1); funcionalidade nova → número do meio, zerando o último
-(0.3.1 → 0.4.0); quebra de compatibilidade → primeiro número, a partir da 1.0.0.
+**Version:** the `PLUGIN_SERVICEORDER_VERSION` constant in `setup.php`. Raise it for each published change (GLPI
+only reads name, author and version again when it changes) and record it in the [CHANGELOG.md](CHANGELOG.md).
+Rule: only fixes → last number (0.3.0 → 0.3.1); new feature → middle number, resetting the last one (0.3.1 →
+0.4.0); breaking change → first number, from 1.0.0 on.
 
-A cada versão nova, atualize também o **cabeçalho** deste README (*Versão: …*), o **comando de instalação**
-(`serviceorder-<versão>.tar.bz2`) e a primeira entrada do CHANGELOG. `sh tools/check-version.sh` confere os três
-e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
+For each new version, also update the **header** of both READMEs (*Version: …* and *Versão: …*), the **install
+command** (`serviceorder-<version>.tar.bz2`) and the first CHANGELOG entry. A change in the text of one README also
+goes to the other ([README.pt-BR.md](README.pt-BR.md) in Portuguese). `sh tools/check-version.sh` checks all of
+them and `deploy-lab.sh` does not publish while one is out of date.
 
-**Pacote de release:** depois do commit e da tag da versão (`git tag -a X.Y.Z -m "Service Order X.Y.Z"`):
+**Release package:** after the commit and the version tag (`git tag -a X.Y.Z -m "Service Order X.Y.Z"`):
 
 ```bash
-sh tools/build-release.sh                                   # gera dist/serviceorder-X.Y.Z.tar.bz2, .zip, .sha256 e notas-X.Y.Z.md
-PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh  # instala o próprio pacote no GLPI de testes
+sh tools/build-release.sh                                   # builds dist/serviceorder-X.Y.Z.tar.bz2, .zip, .sha256 and notas-X.Y.Z.md
+PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh  # installs the package itself in the test GLPI
 gh release create X.Y.Z dist/serviceorder-X.Y.Z.* --title "Service Order X.Y.Z" --notes-file dist/notas-X.Y.Z.md
 ```
 
-O pacote sai só do que está na tag (nada que não foi commitado entra), dentro da pasta `serviceorder/`, sem
-`tools/` e sem os arquivos do git (marcados com `export-ignore` no `.gitattributes`). O script confere a versão
-da tag, os arquivos obrigatórios e que nada de desenvolvimento entrou. Enquanto a versão for 0.x ou *-rc*,
-publique o Release como pré-lançamento (`--prerelease`).
+The package only has what is in the tag (nothing uncommitted), inside the `serviceorder/` folder, without `tools/`,
+`screenshots/` and the git files (marked `export-ignore` in `.gitattributes`). The script checks the tag version,
+the required files and that nothing of development got in. While the version is 0.x or *-rc*, publish the Release
+as a pre-release (`--prerelease`).
 
 ---
 
-## Licença
+## License
 
-GPLv3 ou posterior. Copyright (C) 2026 NivusTec.
+GPLv3 or later. Copyright (C) 2026 NivusTec.

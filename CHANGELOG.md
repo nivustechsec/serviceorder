@@ -8,6 +8,20 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 0.16.5 — 2026-12-17
+### Corrigido
+- **Plugin em português para usuário em inglês**: sem tradução para o idioma do usuário, o GLPI usa a do idioma
+  padrão do GLPI antes do inglês. Num GLPI em português, quem usa o GLPI em inglês via o plugin em português.
+  Agora o plugin traz `en_GB.mo` e `en_US.mo` (sem traduções, o texto do código já é inglês).
+
+### Documentação
+- **README em inglês** (`README.md`); o português passou para `README.pt-BR.md`, com link entre os dois.
+- **Capturas de tela** da 0.16.5 nos dois idiomas em `screenshots/` (OS, agenda e visita no celular, plano
+  preventivo, reembolso), mostradas no início dos READMEs. Ficam fora do pacote.
+- `check-version.sh` confere a versão nos dois READMEs; o pacote exige os dois READMEs e os `.mo` em inglês.
+- **Pacote de release** (`tools/build-release.sh`), feito depois da 0.16.4: gera `serviceorder-<versão>.tar.bz2`
+  e `.zip`, com `.sha256` e as notas do CHANGELOG, a partir da tag da versão, sem `tools/` nem arquivos do git.
+
 ## 0.16.4 — 2026-12-17
 ### Segurança
 Revisão de segurança do plugin (página pública, uploads, arquivos servidos, direitos por perfil e entidade, CSRF,
@@ -29,11 +43,6 @@ Conferido sem problema: token da página pública (48 caracteres aleatórios) e 
 constante; fotos e comprovantes só com direito na OS e na entidade, servidos com `nosniff` e sandbox; imagens
 regravadas pelo GD; nomes de arquivo aleatórios e validados; CSRF do GLPI em todos os formulários; HTML
 escapado nos templates; consultas pelo construtor do GLPI.
-
-### Distribuição
-- **Pacote de release**: `tools/build-release.sh` gera `serviceorder-<versão>.tar.bz2` e `.zip` (com `.sha256` e as
-  notas do CHANGELOG) a partir da tag da versão, sem `tools/` nem arquivos do git, e confere o conteúdo.
-  `deploy-lab.sh` instala o pacote com `PKG=…` para testá-lo antes de publicar.
 
 ## 0.16.3 — 2026-12-17
 ### Corrigido
