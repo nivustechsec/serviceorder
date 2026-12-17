@@ -1,6 +1,7 @@
 # Rodada completa do técnico no celular (Edge headless + CDP), por HTTPS e com GPS simulado. Só para o lab.
-# Usa a visita 10 e o usuário tecnico.teste (senha em glpi-teste.env). Ajuste os ids antes de rodar.
-param([string]$Saida = "$env:TEMP\so-roteiro-tecnico")
+# Usuário tecnico.teste (senha em glpi-teste.env). -Visita: visita agendada do técnico; -Data: dia dela.
+# Textos com acento vão como \u00xx no JavaScript: o PowerShell 5.1 lê este arquivo como ANSI.
+param([int]$Visita = 10, [string]$Data = '2027-02-01', [string]$Saida = "$env:TEMP\so-roteiro-tecnico")
 $ErrorActionPreference = 'Stop'
 $Url = 'https://glpi.example:8445'
 $envf = 'glpi-teste.env'
@@ -68,15 +69,16 @@ try {
   Start-Sleep 6
   Write-Host ('login: ' + (Invoke-Js "location.protocol + ' ' + location.pathname + ' | seguro=' + window.isSecureContext + ' | ' + document.title"))
 
-  Write-Host '1. agenda do dia 01/02/2027'
-  Go '/plugins/serviceorder/front/agenda.php?date=2027-02-01'
+  Write-Host "1. agenda do dia $Data"
+  Go "/plugins/serviceorder/front/agenda.php?date=$Data"
   Write-Host ('   ' + (Invoke-Js "document.querySelector('main, .page-body').innerText.replace(/\s+/g,' ').slice(0,300)"))
   Save-Shot 'agenda' -Inteira
 
-  Write-Host '2. visita 10 e aviso a caminho'
-  Go '/plugins/serviceorder/front/visit.form.php?id=10'
+  Write-Host "2. visita $Visita e aviso a caminho"
+  Go "/plugins/serviceorder/front/visit.form.php?id=$Visita"
+  Set-Mark
   Invoke-Js "var e=document.querySelector('[name=eta_minutes]'); if(e){e.value=20}; document.querySelector('button[name=onroute][value=mail]').click(); 'ok'" | Out-Null
-  Start-Sleep 6
+  Write-Host ('   ' + (Wait-Reload))
   Write-Host ('   ' + (Show-Page))
   Save-Shot 'a-caminho'
 
@@ -94,11 +96,11 @@ try {
  var ok=0; document.querySelectorAll('input.btn-check[value="1"]').forEach(function(r){r.checked=true;ok++});
  var n=document.querySelector('[name$="[note]"]'); if(n){n.value='Nobreak com 92% de bateria';}
  document.getElementById('so_v_km').value='18.5'; document.getElementById('so_v_travel').value='25';
- document.getElementById('so_v_work').value='Revisão mensal da filial: rack organizado, nobreak testado, backup do switch conferido.';
+ document.getElementById('so_v_work').value='Revis\u00e3o mensal da filial: rack organizado, nobreak testado, backup do switch conferido.';
  var c=document.querySelector('[data-serviceorder-signature] canvas'); var r=c.getBoundingClientRect();
  function ev(t,x,y){c.dispatchEvent(new PointerEvent(t,{bubbles:true,pointerId:1,pointerType:'touch',clientX:r.left+x*r.width,clientY:r.top+y*r.height}));}
  ev('pointerdown',0.08,0.6); for(var i=1;i<=40;i++){var x=0.08+i*0.02; ev('pointermove',x,0.55+0.25*Math.sin(i/3));} ev('pointerup',0.88,0.6);
- document.querySelector('[name=signature_name]').value='Ana Recepção';
+ document.querySelector('[name=signature_name]').value='Ana Recep\u00e7\u00e3o';
  return 'itens marcados: '+ok+' | assinatura: '+(document.querySelector('[name=_signature]').value.length)+' bytes';
 })()
 '@
@@ -130,36 +132,30 @@ try {
 
   Write-Host '6. check-out com GPS (saindo da filial)'
   Set-Geo -19.9251 -43.9360 25
-  Go '/plugins/serviceorder/front/visit.form.php?id=10'
+  Go "/plugins/serviceorder/front/visit.form.php?id=$Visita"
   Set-Mark
   Invoke-Js "document.querySelector('[name=complete_order]').checked=true; document.querySelector('#so-visit-form button[name=checkout]').click(); 'ok'" | Out-Null
   Write-Host ('   ' + (Wait-Reload))
   Write-Host ('   ' + (Show-Page))
   Save-Shot 'check-out' -Inteira
 
-  Write-Host '6b. check-out da visita 9 (check-in foi sem GPS)'
-  Go '/plugins/serviceorder/front/visit.form.php?id=9'
-  Set-Mark
-  Invoke-Js "document.getElementById('so_v_km').value='12'; document.querySelector('#so-visit-form button[name=checkout]').click(); 'ok'" | Out-Null
-  Write-Host ('   ' + (Wait-Reload))
-  Write-Host ('   ' + (Show-Page))
-
-  Write-Host '7. reembolso do tecnico (dezembro)'
-  Go '/plugins/serviceorder/front/refund.php?period=2026-12'
+  $Periodo = $Data.Substring(0, 7)
+  Write-Host "7. reembolso do tecnico ($Periodo)"
+  Go "/plugins/serviceorder/front/refund.php?period=$Periodo"
   Write-Host ('   ' + (Invoke-Js "document.querySelector('main, .page-body').innerText.replace(/\s+/g,' ').slice(0,700)"))
   Write-Host ('   botao pagar: ' + (Invoke-Js "!!document.querySelector('[name=pay]')") + ' | escolha de tecnico: ' + (Invoke-Js "!!document.querySelector('select[name=users_id]')"))
   Save-Shot 'reembolso' -Inteira
 
   Write-Host '8. tentar ver o reembolso de outro tecnico (users_id=2)'
-  Go '/plugins/serviceorder/front/refund.php?period=2026-12&users_id=2'
+  Go "/plugins/serviceorder/front/refund.php?period=$Periodo&users_id=2"
   Write-Host ('   ' + (Invoke-Js "document.querySelector('main, .page-body').innerText.replace(/\s+/g,' ').slice(0,300)"))
 
   Write-Host '9. tentar marcar como pago (POST direto)'
   $js = @'
-(function(){var t=document.querySelector('meta[property="glpi:csrf_token"]').content;var f=new FormData();f.append('_glpi_csrf_token',t);f.append('pay','1');f.append('users_id','7');f.append('period','2026-12');
+(function(){var t=document.querySelector('meta[property="glpi:csrf_token"]').content;var f=new FormData();f.append('_glpi_csrf_token',t);f.append('pay','1');f.append('users_id','7');f.append('period','__PERIODO__');
 var x=new XMLHttpRequest();x.open('POST','/plugins/serviceorder/front/refund.php',false);x.send(f);return x.status+' '+x.responseURL.replace(location.origin,'');})()
 '@
-  Write-Host ('   ' + (Invoke-Js $js))
+  Write-Host ('   ' + (Invoke-Js $js.Replace('__PERIODO__', $Periodo)))
 } finally {
   Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
   Start-Sleep 1; Remove-Item -Recurse -Force $prof -ErrorAction SilentlyContinue
