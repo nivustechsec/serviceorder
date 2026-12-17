@@ -1,10 +1,10 @@
-# Rodada completa do técnico no celular (Edge headless + CDP), por HTTPS e com GPS simulado. Só para o lab.
-# Usuário tecnico.teste (senha em glpi-teste.env). -Visita: visita agendada do técnico; -Data: dia dela.
+# Rodada completa do técnico no celular (Edge headless + CDP), por HTTPS e com GPS simulado, num GLPI de teste.
+# -Url: endereço HTTPS do GLPI. -EnvFile: arquivo com GLPI_TECNICO_TESTE_USER e GLPI_TECNICO_TESTE_PASSWORD
+# (fora do repositório). -Visita: visita agendada do técnico; -Data: dia dela.
 # Textos com acento vão como \u00xx no JavaScript: o PowerShell 5.1 lê este arquivo como ANSI.
-param([int]$Visita = 10, [string]$Data = '2027-02-01', [string]$Saida = "$env:TEMP\so-roteiro-tecnico")
+param([Parameter(Mandatory)][string]$Url, [Parameter(Mandatory)][string]$EnvFile, [int]$Visita = 10, [string]$Data = '2027-02-01', [string]$Saida = "$env:TEMP\so-roteiro-tecnico")
 $ErrorActionPreference = 'Stop'
-$Url = 'https://glpi.example:8445'
-$envf = 'glpi-teste.env'
+$envf = $EnvFile
 function Get-EnvValue($k) { ((Select-String -Path $envf -Pattern "^$k=").Line -split '=', 2)[1] }
 $Usuario = Get-EnvValue 'GLPI_TECNICO_TESTE_USER'; $Senha = Get-EnvValue 'GLPI_TECNICO_TESTE_PASSWORD'
 $L = 412; $A = 915

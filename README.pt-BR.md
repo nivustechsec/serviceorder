@@ -870,7 +870,7 @@ e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
 
 ```bash
 sh tools/build-release.sh                                   # gera dist/serviceorder-X.Y.Z.tar.bz2, .zip, .sha256 e notas-X.Y.Z.md
-PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh  # instala o próprio pacote no GLPI de testes
+PKG=dist/serviceorder-X.Y.Z.tar.bz2 HOST=... CT=... DB=... sh tools/deploy-lab.sh  # instala o próprio pacote num GLPI de teste (Docker por SSH)
 gh release create X.Y.Z dist/serviceorder-X.Y.Z.* --title "Service Order X.Y.Z" --notes-file dist/notas-X.Y.Z.md
 ```
 

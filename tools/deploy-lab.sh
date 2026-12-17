@@ -1,13 +1,14 @@
 #!/bin/sh
-# Copia o plugin para o GLPI 11 do lab (contêiner glpi-11 no servidor de teste) e instala/atualiza.
-# Uso (Git Bash, na pasta do repositório): sh tools/deploy-lab.sh
-#   PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh   instala o pacote de release (teste do pacote)
-# Backup do banco glpi11 antes de cada implantação em ~/backups no servidor.
+# Copia o plugin para um GLPI de teste em Docker (acesso por SSH) e instala/atualiza.
+# Uso (Git Bash, na pasta do repositório):
+#   HOST=<servidor ssh> CT=<contêiner do GLPI> DB=<banco> sh tools/deploy-lab.sh
+#   PKG=dist/serviceorder-X.Y.Z.tar.bz2 HOST=... CT=... DB=... sh tools/deploy-lab.sh   instala o pacote de release
+# Espera um contêiner "mariadb" no servidor. Backup do banco antes de cada implantação em ~/backups no servidor.
 set -eu
 cd "$(dirname "$0")/.."
-HOST=${HOST:-servidor-teste}
-CT=${CT:-glpi-11}
-DB=${DB:-glpi11}
+HOST=${HOST:?defina HOST (servidor ssh do GLPI de teste)}
+CT=${CT:?defina CT (contêiner do GLPI)}
+DB=${DB:?defina DB (banco do GLPI)}
 P=/usr/share/glpi/plugins/serviceorder
 sh tools/check-version.sh
 ssh "$HOST" "docker exec mariadb sh -c 'mariadb-dump -uroot -p\"\$MARIADB_ROOT_PASSWORD\" --single-transaction $DB' | gzip > ~/backups/${DB}_antes-serviceorder_\$(date +%F-%H%M%S).sql.gz"

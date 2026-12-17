@@ -837,7 +837,7 @@ them and `deploy-lab.sh` does not publish while one is out of date.
 
 ```bash
 sh tools/build-release.sh                                   # builds dist/serviceorder-X.Y.Z.tar.bz2, .zip, .sha256 and notas-X.Y.Z.md
-PKG=dist/serviceorder-X.Y.Z.tar.bz2 sh tools/deploy-lab.sh  # installs the package itself in the test GLPI
+PKG=dist/serviceorder-X.Y.Z.tar.bz2 HOST=... CT=... DB=... sh tools/deploy-lab.sh  # installs the package itself in a test GLPI (Docker over SSH)
 gh release create X.Y.Z dist/serviceorder-X.Y.Z.* --title "Service Order X.Y.Z" --notes-file dist/notas-X.Y.Z.md
 ```
 
