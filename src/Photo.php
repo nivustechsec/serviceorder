@@ -16,21 +16,36 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Photo for GLPI 12. */
+    abstract class PhotoBase extends CommonDBChild
+    {
+        public static string $itemtype = ServiceOrder::class;
+        public static string $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+    }
+} else {
+    /** @internal Properties of Photo for GLPI 11. */
+    abstract class PhotoBase extends CommonDBChild
+    {
+        public static $itemtype = ServiceOrder::class;
+        public static $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+    }
+}
+
 /**
  * Photos of an order (equipment at check-in, during the service and at delivery).
  * Each upload is re-encoded as JPEG (EXIF/GPS removed, rotation applied, at most 1600 px)
  * and kept in the plugin documents folder, outside the web root; files are served by
  * front/photo.php (logged users) and front/public.php (customer page, visible photos only).
  */
-class Photo extends CommonDBChild
+class Photo extends PhotoBase
 {
-    public static $itemtype = ServiceOrder::class;
-    public static $items_id = 'plugin_serviceorder_serviceorders_id';
-
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-
     public const STAGE_ENTRY = 'entry';
     public const STAGE_SERVICE = 'service';
     public const STAGE_DELIVERY = 'delivery';

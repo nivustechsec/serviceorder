@@ -22,19 +22,35 @@ use Html;
 use Log;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Preventive for GLPI 12. */
+    abstract class PreventiveBase extends CommonDBTM
+    {
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+        public array $history_blacklist = ['date_mod', 'date_next', 'date_last_visit', 'date_last_run', 'generated_count'];
+    }
+} else {
+    /** @internal Properties of Preventive for GLPI 11. */
+    abstract class PreventiveBase extends CommonDBTM
+    {
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+        public $history_blacklist = ['date_mod', 'date_next', 'date_last_visit', 'date_last_run', 'generated_count'];
+    }
+}
+
 /**
  * Preventive plan: a visit that repeats (every month at the branch, every 3 months on the UPS...).
  * The automatic action serviceorderpreventive creates the service order and schedules its visit some days
  * before the date (days_ahead), with the technician, the checklist, the place and the equipment of the plan.
  * Missed dates (plan paused, GLPI off) are skipped: only dates still to come are created.
  */
-class Preventive extends CommonDBTM
+class Preventive extends PreventiveBase
 {
     // Whoever creates service orders keeps the plans that create them.
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-    public $history_blacklist = ['date_mod', 'date_next', 'date_last_visit', 'date_last_run', 'generated_count'];
 
     public const UNIT_DAY   = 'day';
     public const UNIT_WEEK  = 'week';
@@ -387,7 +403,7 @@ class Preventive extends CommonDBTM
             'date_last_run'   => self::now(),
             'generated_count' => new QueryExpression($DB->quoteName('generated_count') . ' + 1'),
         ], ['id' => $this->getID(), 'date_next' => $date]);
-        if ($DB->affectedRows() !== 1) {
+        if (Compat::affectedRows() !== 1) {
             $this->getFromDB($this->getID());
             return 0;
         }

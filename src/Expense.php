@@ -16,21 +16,36 @@ use Html;
 use Log;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Expense for GLPI 12. */
+    abstract class ExpenseBase extends CommonDBChild
+    {
+        public static string $itemtype = Visit::class;
+        public static string $items_id = 'plugin_serviceorder_visits_id';
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+    }
+} else {
+    /** @internal Properties of Expense for GLPI 11. */
+    abstract class ExpenseBase extends CommonDBChild
+    {
+        public static $itemtype = Visit::class;
+        public static $items_id = 'plugin_serviceorder_visits_id';
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+    }
+}
+
 /**
  * Expense of a visit (toll, parking, fuel, meal...) with its receipt: a picture (re-encoded as JPEG, like the
  * photos) or a PDF, kept in the plugin documents folder, outside the web root, and served by front/receipt.php.
  * The total of the expenses is kept in the visit (expense_amount). An expense paid back to the technician
  * (Refund) can no longer change.
  */
-class Expense extends CommonDBChild
+class Expense extends ExpenseBase
 {
-    public static $itemtype = Visit::class;
-    public static $items_id = 'plugin_serviceorder_visits_id';
-
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-
     public const TYPE_TOLL      = 'toll';
     public const TYPE_PARKING   = 'parking';
     public const TYPE_FUEL      = 'fuel';

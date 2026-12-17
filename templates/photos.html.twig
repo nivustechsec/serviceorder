@@ -5,7 +5,7 @@
 <div class="so-photos-tab">
     {% if canedit %}
         <form method="post" action="{{ action }}" enctype="multipart/form-data" class="card mb-3 so-photo-upload" data-so-photo-upload>
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            {{ include('@serviceorder/csrf.html.twig') }}
             <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
             <input type="hidden" name="upload" value="1">
             <div class="card-body">
@@ -67,7 +67,7 @@
                     <div class="card-body p-2">
                         {% if canedit %}
                             <form method="post" action="{{ action }}" class="d-grid gap-1">
-                                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                {{ include('@serviceorder/csrf.html.twig') }}
                                 <input type="hidden" name="id" value="{{ p.id }}">
                                 <input type="text" class="form-control form-control-sm" name="caption" value="{{ p.caption }}" maxlength="255" placeholder="{{ __('Caption (optional)', 'serviceorder') }}">
                                 <select class="form-select form-select-sm" name="stage">

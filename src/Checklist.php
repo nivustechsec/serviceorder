@@ -14,16 +14,31 @@ namespace GlpiPlugin\Serviceorder;
 use CommonDropdown;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Checklist for GLPI 12. */
+    abstract class ChecklistBase extends CommonDropdown
+    {
+        public static string $rightname = 'plugin_serviceorder_catalog';
+        public bool $dohistory = true;
+    }
+} else {
+    /** @internal Properties of Checklist for GLPI 11. */
+    abstract class ChecklistBase extends CommonDropdown
+    {
+        public static $rightname = 'plugin_serviceorder_catalog';
+        public $dohistory = true;
+    }
+}
+
 /**
  * Checklist of a type of service ("Workstation install", "Printer maintenance"...): items the technician
  * ticks during the visit. Items are typed one per line; a line starting with * is required.
  */
-class Checklist extends CommonDropdown
+class Checklist extends ChecklistBase
 {
     // Same right as the catalog: whoever keeps the catalog of services keeps the checklists.
-    public static $rightname = 'plugin_serviceorder_catalog';
-
-    public $dohistory = true;
 
     /** Most items of one checklist. */
     public const MAX_ITEMS = 60;

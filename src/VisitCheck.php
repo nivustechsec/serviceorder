@@ -14,14 +14,28 @@ namespace GlpiPlugin\Serviceorder;
 use CommonDBTM;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of VisitCheck for GLPI 12. */
+    abstract class VisitCheckBase extends CommonDBTM
+    {
+        public static string $rightname = 'plugin_serviceorder';
+    }
+} else {
+    /** @internal Properties of VisitCheck for GLPI 11. */
+    abstract class VisitCheckBase extends CommonDBTM
+    {
+        public static $rightname = 'plugin_serviceorder';
+    }
+}
+
 /**
  * Checklist items of one visit, copied from a Checklist when it is applied (later changes to the checklist do
  * not change visits already started), and the answer of the technician: pending, done or not applicable.
  */
-class VisitCheck extends CommonDBTM
+class VisitCheck extends VisitCheckBase
 {
-    public static $rightname = 'plugin_serviceorder';
-
     public const STATE_PENDING = 0;
     public const STATE_DONE    = 1;
     public const STATE_NA      = 2;

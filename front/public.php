@@ -12,6 +12,7 @@
 
 use Glpi\Application\View\TemplateRenderer;
 use GlpiPlugin\Serviceorder\AccessCode;
+use GlpiPlugin\Serviceorder\Compat;
 use GlpiPlugin\Serviceorder\Photo;
 use GlpiPlugin\Serviceorder\ServiceOrder;
 
@@ -94,7 +95,7 @@ TemplateRenderer::getInstance()->display('@serviceorder/public.html.twig', [
     ] : null,
     'os'        => $found ? ($unlocked ? $order->getPrintableData() : $order->getLockedData()) : null,
     'token'     => $token,
-    'csrf'      => Session::getNewCSRFToken(),
+    'csrf'      => Compat::csrfToken(),
     'message'   => $message,
     'can_answer' => $unlocked && (int) $order->fields['approval_status'] === ServiceOrder::APPROVAL_PENDING,
     'css'       => ServiceOrder::assetUrl('css/public.css'),

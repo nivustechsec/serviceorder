@@ -1,0 +1,2 @@
+{# CSRF token of a plugin form. GLPI 11 requires it; GLPI 12 checks the browser headers instead and deprecates the token. #}
+{% if constant('GLPI_VERSION') starts with '11.' %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">{% endif %}

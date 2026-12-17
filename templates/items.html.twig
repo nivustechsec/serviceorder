@@ -5,7 +5,7 @@
 <div class="serviceorder-items">
     {% if canedit %}
         <form method="post" action="{{ form_url }}" class="card card-body mb-3" data-serviceorder-line-form>
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            {{ include('@serviceorder/csrf.html.twig') }}
             <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
             <div class="row g-2 align-items-end">
                 <div class="col-12 col-lg-4">
@@ -87,7 +87,7 @@
                         {% if canedit %}
                             <td class="text-end">
                                 <form method="post" action="{{ form_url }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    {{ include('@serviceorder/csrf.html.twig') }}
                                     <input type="hidden" name="id" value="{{ line.id }}">
                                     <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ _x('button', 'Delete permanently') }}"
                                             onclick="return confirm('{{ __('Remove this line?', 'serviceorder')|e('js') }}');">

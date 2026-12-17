@@ -17,6 +17,22 @@ use Html;
 use Session;
 use TCPDF;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Refund for GLPI 12. */
+    abstract class RefundBase extends CommonDBTM
+    {
+        public static string $rightname = 'plugin_serviceorder_refund';
+    }
+} else {
+    /** @internal Properties of Refund for GLPI 11. */
+    abstract class RefundBase extends CommonDBTM
+    {
+        public static $rightname = 'plugin_serviceorder_refund';
+    }
+}
+
 /**
  * Refund of a technician for a month: km driven × value of the km (kept at each check-out) plus the expenses
  * of the visits checked out in the month. Marking the month as paid keeps a Refund with the totals and links
@@ -26,10 +42,8 @@ use TCPDF;
  * Right plugin_serviceorder_refund: READ = see every technician; UPDATE = mark as paid (and undo).
  * Without it, a technician sees only the own refund.
  */
-class Refund extends CommonDBTM
+class Refund extends RefundBase
 {
-    public static $rightname = 'plugin_serviceorder_refund';
-
     /** Visits listed in one month of one technician. */
     private const MAX_VISITS = 500;
     /** Pictures of receipts printed in the PDF. */

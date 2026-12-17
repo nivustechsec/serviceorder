@@ -20,9 +20,9 @@ use GlpiPlugin\Serviceorder\ServiceOrder;
 use GlpiPlugin\Serviceorder\TicketTab;
 use GlpiPlugin\Serviceorder\Visit;
 
-define('PLUGIN_SERVICEORDER_VERSION', '1.0.0-rc.1');
+define('PLUGIN_SERVICEORDER_VERSION', '1.0.0-rc.2');
 define('PLUGIN_SERVICEORDER_MIN_GLPI', '11.0.0');
-define('PLUGIN_SERVICEORDER_MAX_GLPI', '11.99.99');
+define('PLUGIN_SERVICEORDER_MAX_GLPI', '12.99.99');
 
 /**
  * Plugin initialization: hooks and class registration.
@@ -31,6 +31,7 @@ function plugin_init_serviceorder(): void
 {
     global $PLUGIN_HOOKS;
 
+    // Required by GLPI 11; GLPI 12 checks CSRF by browser headers and ignores this hook.
     $PLUGIN_HOOKS['csrf_compliant']['serviceorder'] = true;
 
     // Customer page (follow-up and approval of the quote) is opened without a GLPI account:

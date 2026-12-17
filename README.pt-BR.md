@@ -1,4 +1,4 @@
-# Service Order — Ordem de Serviço de campo para GLPI 11
+# Service Order — Ordem de Serviço de campo para GLPI 11 e 12
 
 [English](README.md) · **Português**
 
@@ -7,8 +7,8 @@ até o usuário, a filial ou o cliente. A OS nasce do chamado (ou direto), as vi
 faz check-in e check-out pelo celular, registra o deslocamento e o que foi feito, colhe a assinatura de quem
 recebeu o atendimento, e o relatório de visita em PDF vai anexado à OS e ao chamado.
 
-- Chave do plugin: `serviceorder` · Versão: **1.0.0-rc.1** · Licença: GPLv3+ · Desenvolvedor: NivusTec
-- Compatível com **GLPI 11.0.0 a 11.x** (PHP 8.2 a 8.5, extensão GD)
+- Chave do plugin: `serviceorder` · Versão: **1.0.0-rc.2** · Licença: GPLv3+ · Desenvolvedor: NivusTec
+- Compatível com **GLPI 11.x e 12.x** (PHP 8.2 a 8.5, extensão GD)
 - Interface em português do Brasil e inglês
 
 > Histórico de versões: [CHANGELOG.md](CHANGELOG.md)
@@ -87,10 +87,11 @@ O plugin **não** faz financeiro, estoque nem emissão de nota fiscal.
 
 ## Requisitos
 
-- GLPI **11.0.0 ou superior** (linha 11.x). Não funciona no GLPI 10 nem no 12.
+- GLPI **11.x ou 12.x** (a partir da 11.0.0). O mesmo pacote serve aos dois. Não funciona no GLPI 10.
 - PHP **8.2+** com a extensão **gd** (já presente na maioria das instalações do GLPI). A extensão **exif** é
   recomendada: corrige a rotação de fotos tiradas com o celular deitado. Testado com GLPI 11.0.14 nos PHP
-  **8.2, 8.3, 8.4 e 8.5** (as versões que o GLPI 11 aceita).
+  **8.2, 8.3, 8.4 e 8.5** (as versões que o GLPI 11 aceita) e com GLPI 12.0.3 no PHP 8.3 (o GLPI 12 pede
+  PHP 8.3 ou superior).
 - **URL da aplicação** configurada no GLPI (veja [Primeiros ajustes](#primeiros-ajustes)): é usada no link
   e no QR code enviados ao cliente.
 - **HTTPS** para registrar a localização (GPS) no check-in e check-out: os navegadores só informam a localização
@@ -114,7 +115,7 @@ Ao lado de cada pacote fica o `.sha256` para conferir o download (`sha256sum -c 
 
 ```bash
 cd /var/www/glpi/plugins            # ajuste para o caminho do seu GLPI
-tar -xjf /caminho/serviceorder-1.0.0-rc.1.tar.bz2     # ou: unzip /caminho/serviceorder-1.0.0-rc.1.zip
+tar -xjf /caminho/serviceorder-1.0.0-rc.2.tar.bz2     # ou: unzip /caminho/serviceorder-1.0.0-rc.2.zip
 # a pasta resultante deve ser /var/www/glpi/plugins/serviceorder
 ```
 
@@ -697,7 +698,7 @@ permissões existentes são mantidos.
 
 **0.7.0 e 0.8.0:** não mudam o banco.
 
-**1.0.0-rc.1:** não muda o banco.
+**1.0.0-rc.1 e 1.0.0-rc.2:** não mudam o banco.
 
 **0.16.5:** não muda o banco.
 
@@ -855,6 +856,15 @@ A cada versão nova, atualize também o **cabeçalho** dos dois READMEs (*Versã
 **comando de instalação** (`serviceorder-<versão>.tar.bz2`) e a primeira entrada do CHANGELOG. Mudança no texto
 de um README vai também para o outro ([README.md](README.md) em inglês). `sh tools/check-version.sh` confere os três
 e o `deploy-lab.sh` não publica enquanto algum estiver desatualizado.
+
+**GLPI 11 e 12:** um só pacote serve aos dois, e as diferenças ficam em `src/Compat.php`.
+- **Propriedades com tipo.** O GLPI 12 dá tipo às propriedades herdadas (`$rightname`, `$itemtype`,
+  `$items_id`, `$dohistory`, `$history_blacklist`), e o GLPI 11 proíbe esses tipos. Por isso elas não ficam
+  declaradas na classe: cada classe estende uma `<Classe>Base` pequena, declarada no topo do próprio arquivo,
+  na forma que o GLPI em execução espera.
+- **Token de CSRF.** O formulário o coloca com `{{ include('@serviceorder/csrf.html.twig') }}`. O token só vai
+  para o GLPI 11, porque o GLPI 12 confere os cabeçalhos do navegador.
+- **Testes.** Teste toda mudança nas duas versões.
 
 **Pacote de release:** depois do commit e da tag da versão (`git tag -a X.Y.Z -m "Service Order X.Y.Z"`):
 

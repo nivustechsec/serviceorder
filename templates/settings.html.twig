@@ -13,7 +13,7 @@
 
 <div class="container-fluid so-settings">
     <form method="post" action="{{ action }}" enctype="multipart/form-data">
-        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+        {{ include('@serviceorder/csrf.html.twig') }}
 
         <div class="card mb-3">
             <div class="card-header">

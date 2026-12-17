@@ -265,7 +265,7 @@ class AccessCode
             ['attempts' => new \Glpi\DBAL\QueryExpression($DB->quoteName('attempts') . ' + 1')],
             ['id' => $last['id'], 'attempts' => ['<', self::MAX_ATTEMPTS]],
         );
-        if ($DB->affectedRows() < 1) {
+        if (Compat::affectedRows() < 1) {
             return __('Too many wrong attempts. Ask for a new code.', 'serviceorder');
         }
         $attempts = (int) $last['attempts'] + 1;

@@ -15,17 +15,31 @@ use CommonDropdown;
 use Dropdown;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of CatalogItem for GLPI 12. */
+    abstract class CatalogItemBase extends CommonDropdown
+    {
+        public static string $rightname = 'plugin_serviceorder_catalog';
+        public bool $dohistory = true;
+    }
+} else {
+    /** @internal Properties of CatalogItem for GLPI 11. */
+    abstract class CatalogItemBase extends CommonDropdown
+    {
+        public static $rightname = 'plugin_serviceorder_catalog';
+        public $dohistory = true;
+    }
+}
+
 /**
  * Catalog of services and parts used in a service order (unit and, with the values on, price).
  */
-class CatalogItem extends CommonDropdown
+class CatalogItem extends CatalogItemBase
 {
-    public static $rightname = 'plugin_serviceorder_catalog';
-
     public const TYPE_SERVICE = 'service';
     public const TYPE_PART    = 'part';
-
-    public $dohistory = true;
 
     public static function getTypeName($nb = 0)
     {

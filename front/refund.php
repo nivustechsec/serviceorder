@@ -7,6 +7,8 @@
  */
 
 use Glpi\Application\View\TemplateRenderer;
+use Glpi\Exception\Http\AccessDeniedHttpException;
+use Glpi\Exception\Http\NotFoundHttpException;
 use GlpiPlugin\Serviceorder\Refund;
 use GlpiPlugin\Serviceorder\ServiceOrder;
 
@@ -23,7 +25,7 @@ $users_id = $all ? (int) ($_REQUEST['users_id'] ?? 0) : $me;
 
 if (isset($_POST['pay'])) {
     if (!Refund::canPay()) {
-        Html::displayRightError();
+        throw new AccessDeniedHttpException();
     }
     $id = Refund::pay((int) $_POST['users_id'], $period, (string) ($_POST['comment'] ?? ''));
     if ($id > 0) {
@@ -34,7 +36,7 @@ if (isset($_POST['pay'])) {
     Html::back();
 } elseif (isset($_POST['undo'])) {
     if (!Refund::canPay()) {
-        Html::displayRightError();
+        throw new AccessDeniedHttpException();
     }
     if (Refund::undo((int) $_POST['refunds_id'])) {
         Session::addMessageAfterRedirect(htmlescape(__('Refund undone: its visits and expenses are pending again.', 'serviceorder')));
@@ -45,7 +47,7 @@ if (isset($_POST['pay'])) {
 if (!empty($_GET['pdf']) && $users_id > 0) {
     $pdf = Refund::buildPdf($users_id, $period, (int) ($_GET['refund'] ?? 0));
     if ($pdf === '') {
-        Html::displayNotFoundError();
+        throw new NotFoundHttpException();
     }
     header('Content-Type: application/pdf');
     header('Content-Disposition: inline; filename="' . (new Refund())->getPdfFilename($users_id, $period) . '"');

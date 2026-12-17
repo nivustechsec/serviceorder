@@ -25,24 +25,41 @@ use TCPDF;
 use Ticket;
 use TicketTask;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of Visit for GLPI 12. */
+    abstract class VisitBase extends CommonDBChild
+    {
+        public static string $itemtype = ServiceOrder::class;
+        public static string $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+        /** The signature image does not go into the history (only who signed and when). */
+        public array $history_blacklist = ['signature', 'date_mod'];
+    }
+} else {
+    /** @internal Properties of Visit for GLPI 11. */
+    abstract class VisitBase extends CommonDBChild
+    {
+        public static $itemtype = ServiceOrder::class;
+        public static $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+        /** The signature image does not go into the history (only who signed and when). */
+        public $history_blacklist = ['signature', 'date_mod'];
+    }
+}
+
 /**
  * Visit of a field service order: schedule (date, technician, planned duration), check-in and check-out
  * on site (time and, when the browser gives it, the GPS position), travel (km, travel time, expenses),
  * work done and signature of who received the service. The signed visit report is a PDF attached to the
  * order and to its ticket.
  */
-class Visit extends CommonDBChild
+class Visit extends VisitBase
 {
     use VisitPlanning;
-
-    public static $itemtype = ServiceOrder::class;
-    public static $items_id = 'plugin_serviceorder_serviceorders_id';
-
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-    /** The signature image does not go into the history (only who signed and when). */
-    public $history_blacklist = ['signature', 'date_mod'];
 
     public const STATUS_SCHEDULED = 1;
     public const STATUS_ON_SITE   = 2;

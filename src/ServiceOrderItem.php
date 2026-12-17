@@ -16,20 +16,35 @@ use CommonGLPI;
 use Glpi\Application\View\TemplateRenderer;
 use Session;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of ServiceOrderItem for GLPI 12. */
+    abstract class ServiceOrderItemBase extends CommonDBChild
+    {
+        public static string $itemtype = ServiceOrder::class;
+        public static string $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+    }
+} else {
+    /** @internal Properties of ServiceOrderItem for GLPI 11. */
+    abstract class ServiceOrderItemBase extends CommonDBChild
+    {
+        public static $itemtype = ServiceOrder::class;
+        public static $items_id = 'plugin_serviceorder_serviceorders_id';
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+    }
+}
+
 /**
  * Part or service used in a service order, from the catalog or typed on the spot. With the values on
  * (Settings::pricing()) the lines have prices and make the quote. The lines of a completed or cancelled
  * order cannot change.
  */
-class ServiceOrderItem extends CommonDBChild
+class ServiceOrderItem extends ServiceOrderItemBase
 {
-    public static $itemtype = ServiceOrder::class;
-    public static $items_id = 'plugin_serviceorder_serviceorders_id';
-
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-
     public static function getTypeName($nb = 0)
     {
         return Settings::pricing()

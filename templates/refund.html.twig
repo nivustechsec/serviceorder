@@ -136,7 +136,7 @@
                                 <a href="{{ r.pdf_url }}" target="_blank" rel="noopener"><i class="ti ti-file-type-pdf"></i> PDF</a>
                                 {% if can_pay %}
                                     <form method="post" action="{{ action }}" class="d-inline" onsubmit="return confirm('{{ __('Undo this refund? Its visits and expenses become pending again.', 'serviceorder')|e('js') }}');">
-                                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                        {{ include('@serviceorder/csrf.html.twig') }}
                                         <input type="hidden" name="period" value="{{ p.period }}">
                                         <input type="hidden" name="refunds_id" value="{{ r.id }}">
                                         <button type="submit" name="undo" value="1" class="btn btn-ghost-danger btn-sm"><i class="ti ti-arrow-back-up me-1"></i>{{ __('Undo', 'serviceorder') }}</button>
@@ -150,7 +150,7 @@
             {% if can_pay and p.has_pending %}
                 <div class="card-footer">
                     <form method="post" action="{{ action }}" class="d-flex flex-wrap align-items-center gap-2">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                        {{ include('@serviceorder/csrf.html.twig') }}
                         <input type="hidden" name="period" value="{{ p.period }}">
                         <input type="hidden" name="users_id" value="{{ p.users_id }}">
                         <input type="text" class="form-control w-auto flex-grow-1" name="comment" maxlength="1000" placeholder="{{ __('Note (optional): PIX on 05/01, payroll...', 'serviceorder') }}">

@@ -8,6 +8,42 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 1.0.0-rc.2 — 2026-12-17
+Funciona também no **GLPI 12**. É a única função nova depois da rc.1, uma exceção pedida para a 1.0.0 sair já
+compatível. O mesmo pacote serve ao GLPI 11 e ao 12, e o período de uso no lab recomeça.
+
+### Novo
+- **GLPI 12.x** (até 12.99.99) além do 11.x.
+
+### Alterado
+- **Propriedades com tipo.** O GLPI 12 dá tipo às propriedades `$rightname`, `$itemtype`, `$items_id`,
+  `$dohistory` e `$history_blacklist`, e o GLPI 11 proíbe esses tipos. Sem mudança, o plugin não carregava no
+  GLPI 12 (*Fatal error: Type of …::$rightname must be string*). Agora as 10 classes que redeclaram essas
+  propriedades estendem uma base pequena, declarada na forma que o GLPI em execução espera (`src/Compat.php`).
+- **CSRF.** O GLPI 12 confere os cabeçalhos `Sec-Fetch-Site`/`Origin` e descontinuou o token dos formulários.
+  O token só vai para o GLPI 11 (`templates/csrf.html.twig`, `Compat::csrfToken()`).
+- **Linhas alteradas no banco.** No GLPI 12, `DBmysql::affectedRows()` foi descontinuado, e o plugin passa a usar
+  `getAffectedRows()`. Isso vale para o limite de tentativas do código de acesso e para a geração da visita
+  preventiva.
+- **Acesso negado no reembolso.** `front/refund.php` usava `Html::displayRightError()` e
+  `Html::displayNotFoundError()`, que o GLPI 12 removeu. Agora lança `AccessDeniedHttpException` e
+  `NotFoundHttpException`, que existem nas duas versões.
+
+### Testado
+- **GLPI 12.0.3 limpo** (PHP 8.3, modo de desenvolvimento):
+  - instalação e o fluxo completo: plano preventivo, OS, foto, visita, a caminho, check-in e check-out com GPS,
+    despesas com foto e PDF, assinatura, relatório, reembolso (pagar e desfazer), logo e relatórios;
+  - página do cliente com código por e-mail: 4 erros seguidos do código certo liberam a página, e depois de 5
+    erros nem o certo passa;
+  - POST de outro site recusado (403);
+  - ações automáticas, desinstalação sem sobras e reinstalação.
+
+  Nenhum erro nem aviso de descontinuação do plugin no log. Fica só um aviso do próprio GLPI 12:
+  `iconv(): Wrong encoding … macintosh` ao gerar PDF com subconjunto de fonte. Ele vem da biblioteca de PDF
+  nova com o `iconv` da imagem, atinge também os PDFs do GLPI, e o PDF sai normal.
+- **GLPI 11.0.14 limpo:** o mesmo fluxo completo. No GLPI 11 do lab, os formulários levam o token e salvam
+  normalmente.
+
 ## 1.0.0-rc.1 — 2026-12-17
 Candidata à 1.0.0. Mesmo código da 0.16.5: daqui até a 1.0.0 só entram correções de defeito encontradas no uso
 real (cada uma vira 1.0.0-rc.2, rc.3…), sem funcionalidade nova.

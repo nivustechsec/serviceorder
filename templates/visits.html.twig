@@ -6,7 +6,7 @@
 <div class="serviceorder-visits">
     {% if canedit %}
         <form method="post" action="{{ form_url }}" class="card card-body mb-3">
-            <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+            {{ include('@serviceorder/csrf.html.twig') }}
             <input type="hidden" name="plugin_serviceorder_serviceorders_id" value="{{ order.getID() }}">
             <div class="row g-2 align-items-end">
                 <div class="col-12 col-md-3">
@@ -67,7 +67,7 @@
                             <a class="btn btn-sm btn-outline-secondary" href="{{ v.report_url }}" target="_blank" rel="noopener" title="{{ __('Visit report (PDF)', 'serviceorder') }}"><i class="ti ti-file-type-pdf"></i></a>
                             {% if canedit and v.status in [1, 4] %}
                                 <form method="post" action="{{ form_url }}" class="d-inline">
-                                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+                                    {{ include('@serviceorder/csrf.html.twig') }}
                                     <input type="hidden" name="id" value="{{ v.id }}">
                                     <button type="submit" name="purge" value="1" class="btn btn-sm btn-ghost-danger" title="{{ _x('button', 'Delete permanently') }}"
                                             onclick="return confirm('{{ __('Remove this visit?', 'serviceorder')|e('js') }}');">

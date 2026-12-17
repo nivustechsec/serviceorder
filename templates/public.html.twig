@@ -54,7 +54,7 @@
                 {% if gate.has_code %}
                     <p>{{ __('Type the 6-digit code sent to %1$s. It is valid for %2$d minutes.', 'serviceorder')|format(gate.email, gate.minutes) }}</p>
                     <form method="post" action="{{ action }}" class="so-code-form">
-                        <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                        {% if csrf %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">{% endif %}
                         <input type="hidden" name="t" value="{{ token }}">
                         <input type="text" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required
                                class="so-code-input" placeholder="000000" aria-label="{{ __('Access code', 'serviceorder') }}" autofocus>
@@ -65,7 +65,7 @@
                 {% endif %}
 
                 <form method="post" action="{{ action }}" class="so-resend">
-                    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                    {% if csrf %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">{% endif %}
                     <input type="hidden" name="t" value="{{ token }}">
                     {% if gate.wait > 0 %}
                         <p class="so-muted" data-so-wait="{{ gate.wait }}">{{ __('You can ask for a new code in %s seconds.', 'serviceorder')|e|format('<span data-so-count>' ~ gate.wait ~ '</span>')|raw }}</p>
@@ -195,7 +195,7 @@
         <section class="so-card so-answer">
             <h2>{{ __('Do you approve the quote?', 'serviceorder') }}</h2>
             <form method="post" action="{{ action }}">
-                <input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">
+                {% if csrf %}<input type="hidden" name="_glpi_csrf_token" value="{{ csrf }}">{% endif %}
                 <input type="hidden" name="t" value="{{ token }}">
                 <label>{{ __('Your full name', 'serviceorder') }} *
                     <input type="text" name="name" required maxlength="255" autocomplete="name">

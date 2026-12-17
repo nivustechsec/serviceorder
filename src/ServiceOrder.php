@@ -24,19 +24,35 @@ use Ticket;
 use User;
 use UserEmail;
 
+// GLPI 12 types these inherited properties and GLPI 11 forbids the types: declare them in the form the
+// running GLPI expects (see Compat).
+if (Compat::typedProperties()) {
+    /** @internal Properties of ServiceOrder for GLPI 12. */
+    abstract class ServiceOrderBase extends CommonDBTM
+    {
+        public static string $rightname = 'plugin_serviceorder';
+        public bool $dohistory = true;
+        /** Signature images and the token of the customer page stay out of the history. */
+        public array $history_blacklist = ['approval_signature', 'signature_in', 'signature_out', 'public_token', 'date_mod'];
+    }
+} else {
+    /** @internal Properties of ServiceOrder for GLPI 11. */
+    abstract class ServiceOrderBase extends CommonDBTM
+    {
+        public static $rightname = 'plugin_serviceorder';
+        public $dohistory = true;
+        /** Signature images and the token of the customer page stay out of the history. */
+        public $history_blacklist = ['approval_signature', 'signature_in', 'signature_out', 'public_token', 'date_mod'];
+    }
+}
+
 /**
  * Field service order: the IT team goes to the user or the customer. Visits (Visit) with schedule,
  * check-in/check-out, travel and a report signed on site; parts and services used; optional values
  * (quote with customer approval by public link or in person, see Settings::pricing()); printing.
  */
-class ServiceOrder extends CommonDBTM
+class ServiceOrder extends ServiceOrderBase
 {
-    public static $rightname = 'plugin_serviceorder';
-
-    public $dohistory = true;
-    /** Signature images and the token of the customer page stay out of the history. */
-    public $history_blacklist = ['approval_signature', 'signature_in', 'signature_out', 'public_token', 'date_mod'];
-
     // Stages of an order. CLOSED_STATUSES lock the lines and the visits.
     // 7 ("Delivered", bench service) is no longer used since 0.6.0.
     public const STATUS_OPEN        = 1;
