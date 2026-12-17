@@ -258,9 +258,18 @@ class AccessCode
         ) {
             return __('The code expired. Ask for a new one.', 'serviceorder');
         }
+        // The attempt is counted before the comparison, in one statement: parallel requests cannot try more
+        // codes than the limit.
+        $DB->update(
+            self::getTable(),
+            ['attempts' => new \Glpi\DBAL\QueryExpression($DB->quoteName('attempts') . ' + 1')],
+            ['id' => $last['id'], 'attempts' => ['<', self::MAX_ATTEMPTS]],
+        );
+        if ($DB->affectedRows() < 1) {
+            return __('Too many wrong attempts. Ask for a new code.', 'serviceorder');
+        }
+        $attempts = (int) $last['attempts'] + 1;
         if (strlen($typed) !== 6 || !hash_equals((string) $last['code_hash'], self::hash($order, $typed))) {
-            $attempts = (int) $last['attempts'] + 1;
-            $DB->update(self::getTable(), ['attempts' => $attempts], ['id' => $last['id']]);
             return $attempts >= self::MAX_ATTEMPTS
                 ? __('Too many wrong attempts. Ask for a new code.', 'serviceorder')
                 : __('Wrong code. Check the e-mail and try again.', 'serviceorder');

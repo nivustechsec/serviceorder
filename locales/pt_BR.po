@@ -376,6 +376,9 @@ msgstr "Equipamento (descrição)"
 msgid "Equipment (optional)"
 msgstr "Equipamento (opcional)"
 
+msgid "Equipment not linked: you cannot see it."
+msgstr "Equipamento não vinculado: você não tem acesso a ele."
+
 msgid "Event"
 msgstr "Evento"
 
@@ -1338,6 +1341,9 @@ msgstr "Esta OS foi cancelada."
 
 msgid "This year"
 msgstr "Este ano"
+
+msgid "Ticket %d not linked: you cannot see it."
+msgstr "Chamado %d não vinculado: você não tem acesso a ele."
 
 msgid "Ticket %s"
 msgstr "Chamado %s"

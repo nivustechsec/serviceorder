@@ -253,6 +253,8 @@ PT_BR = {
     'To protect your data, the details of the order are shown only after a code sent by e-mail, and this order has no e-mail registered. Contact the company to see the details.': 'Para proteger seus dados, os detalhes da OS só aparecem após um código enviado por e-mail, e esta OS não tem e-mail cadastrado. Fale com a empresa para ver os detalhes.',
     'To protect your data, we send a 6-digit code to the e-mail registered in the order: %s.': 'Para proteger seus dados, enviamos um código de 6 dígitos para o e-mail cadastrado na OS: %s.',
     'Too many wrong attempts. Ask for a new code.': 'Muitas tentativas erradas. Peça um novo código.',
+    'Ticket %d not linked: you cannot see it.': 'Chamado %d não vinculado: você não tem acesso a ele.',
+    'Equipment not linked: you cannot see it.': 'Equipamento não vinculado: você não tem acesso a ele.',
     'Type the 6-digit code sent to %1$s. It is valid for %2$d minutes.': 'Digite o código de 6 dígitos enviado para %1$s. Ele vale por %2$d minutos.',
     'Use the code below to see the service order %1$s of %2$s.': 'Use o código abaixo para ver a ordem de serviço %1$s da %2$s.',
     'Wrong code. Check the e-mail and try again.': 'Código incorreto. Confira o e-mail e tente de novo.',

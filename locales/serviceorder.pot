@@ -376,6 +376,9 @@ msgstr ""
 msgid "Equipment (optional)"
 msgstr ""
 
+msgid "Equipment not linked: you cannot see it."
+msgstr ""
+
 msgid "Event"
 msgstr ""
 
@@ -1337,6 +1340,9 @@ msgid "This order was cancelled."
 msgstr ""
 
 msgid "This year"
+msgstr ""
+
+msgid "Ticket %d not linked: you cannot see it."
 msgstr ""
 
 msgid "Ticket %s"

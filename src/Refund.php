@@ -325,7 +325,7 @@ class Refund extends CommonDBTM
         /** @var \DBmysql $DB */
         global $DB;
         $refund = new self();
-        if (!$refund->getFromDB($id)) {
+        if (!$refund->getFromDB($id) || !Session::haveAccessToEntity((int) $refund->fields['entities_id'])) {
             return false;
         }
         $DB->update(Visit::getTable(), ['plugin_serviceorder_refunds_id' => 0], ['plugin_serviceorder_refunds_id' => $id]);
@@ -347,7 +347,10 @@ class Refund extends CommonDBTM
         $refund = null;
         if ($refunds_id > 0) {
             $r = new self();
-            if (!$r->getFromDB($refunds_id) || (int) $r->fields['users_id'] !== $users_id || $r->fields['period'] !== $period) {
+            if (
+                !$r->getFromDB($refunds_id) || (int) $r->fields['users_id'] !== $users_id || $r->fields['period'] !== $period
+                || !Session::haveAccessToEntity((int) $r->fields['entities_id'])
+            ) {
                 return '';
             }
             $refund = $r->fields;

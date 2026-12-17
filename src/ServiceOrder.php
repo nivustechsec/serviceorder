@@ -572,12 +572,50 @@ class ServiceOrder extends CommonDBTM
             $input['itemtype'] = null;
             $input['items_id'] = 0;
         }
+        $input = $this->checkLinks($input);
         // Computed fields are never taken from the form (the signatures are in the visits since 0.6.0).
         unset($input['total'], $input['approval_ip'], $input['approval_signature'], $input['date_next_visit'], $input['date_done']);
         unset($input['reminder_pickup_count'], $input['date_reminder_pickup'], $input['date_reminder_warranty'], $input['date_reminder_overdue']);
         unset($input['warranty_until'], $input['date_delivered']);
         foreach (['in', 'out'] as $moment) {
             unset($input['signature_' . $moment], $input['signature_' . $moment . '_name'], $input['signature_' . $moment . '_date']);
+        }
+        return $input;
+    }
+
+    /**
+     * A ticket or an asset is linked only when the user can see it: the visits write tasks and attach reports
+     * to the ticket, and the order would show in the asset, so a typed id of another entity is refused.
+     * Links that do not change are kept as they are.
+     *
+     * @param array<string, mixed> $input
+     * @return array<string, mixed>
+     */
+    private function checkLinks(array $input): array
+    {
+        if (array_key_exists('tickets_id', $input)) {
+            $tickets_id = max(0, (int) $input['tickets_id']);
+            $input['tickets_id'] = $tickets_id;
+            $ticket = new Ticket();
+            if (
+                $tickets_id > 0
+                && $tickets_id !== (int) ($this->fields['tickets_id'] ?? 0)
+                && (!$ticket->getFromDB($tickets_id) || !$ticket->canViewItem())
+            ) {
+                unset($input['tickets_id']);
+                Session::addMessageAfterRedirect(htmlescape(sprintf(__('Ticket %d not linked: you cannot see it.', 'serviceorder'), $tickets_id)), false, ERROR);
+            }
+        }
+        $itemtype = (string) ($input['itemtype'] ?? $this->fields['itemtype'] ?? '');
+        $items_id = (int) ($input['items_id'] ?? $this->fields['items_id'] ?? 0);
+        $changed = (array_key_exists('itemtype', $input) && (string) $input['itemtype'] !== (string) ($this->fields['itemtype'] ?? ''))
+            || (array_key_exists('items_id', $input) && (int) $input['items_id'] !== (int) ($this->fields['items_id'] ?? 0));
+        if ($changed && $itemtype !== '' && $items_id > 0) {
+            $asset = getItemForItemtype($itemtype);
+            if (!$asset || !$asset->getFromDB($items_id) || !$asset->canViewItem()) {
+                unset($input['itemtype'], $input['items_id']);
+                Session::addMessageAfterRedirect(htmlescape(__('Equipment not linked: you cannot see it.', 'serviceorder')), false, ERROR);
+            }
         }
         return $input;
     }

@@ -179,12 +179,8 @@ class Expense extends CommonDBChild
      */
     private function cleanInput(array $input): array
     {
-        // Set by the plugin only (receipt file and refund).
-        foreach (['receipt_name', 'receipt_type', 'receipt_size', 'plugin_serviceorder_refunds_id'] as $field) {
-            if (empty($input['_internal'])) {
-                unset($input[$field]);
-            }
-        }
+        // Set by the plugin only (receipt file and refund), straight in the database: never from a form.
+        unset($input['receipt_name'], $input['receipt_type'], $input['receipt_size'], $input['plugin_serviceorder_refunds_id']);
         if (array_key_exists('type', $input) && !array_key_exists((string) $input['type'], self::getTypes())) {
             $input['type'] = self::TYPE_OTHER;
         }

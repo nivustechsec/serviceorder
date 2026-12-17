@@ -8,6 +8,28 @@ estiver em desenvolvimento:
 - **Mudança que quebra compatibilidade** → a partir da 1.0.0, sobe o primeiro: 1.4.2 → 2.0.0
   (em 0.x, sobe o do meio).
 
+## 0.16.4 — 2026-12-17
+### Segurança
+Revisão de segurança do plugin (página pública, uploads, arquivos servidos, direitos por perfil e entidade, CSRF,
+templates e SQL). Corrigido:
+- **OS ligada a chamado de outra entidade** (alta): ao editar a OS, um técnico podia digitar o número de um
+  chamado que não enxerga; o check-out criava então tarefa e anexava o relatório nesse chamado. Agora a OS só
+  aceita chamado e equipamento que o usuário consegue ver, na criação e na edição; os vínculos que não mudam
+  ficam como estão.
+- **Despesa marcada como paga pelo formulário** (média): um campo oculto permitia gravar o pagamento, o
+  comprovante e o tamanho do arquivo sem o direito de pagar reembolso. Esses campos agora só são gravados pelo
+  próprio plugin.
+- **Desfazer pagamento e PDF de pagamento** (média): passam a conferir a entidade do pagamento.
+- **Tarefa do chamado da visita** (baixa): o número da tarefa não é mais aceito do formulário (podia
+  sobrescrever outra tarefa do mesmo chamado no check-out).
+- **Código de acesso da página pública** (reforço): a tentativa é contada numa única instrução antes da
+  comparação, para requisições em paralelo não passarem do limite de 5.
+
+Conferido sem problema: token da página pública (48 caracteres aleatórios) e código comparado em tempo
+constante; fotos e comprovantes só com direito na OS e na entidade, servidos com `nosniff` e sandbox; imagens
+regravadas pelo GD; nomes de arquivo aleatórios e validados; CSRF do GLPI em todos os formulários; HTML
+escapado nos templates; consultas pelo construtor do GLPI.
+
 ## 0.16.3 — 2026-12-17
 ### Corrigido
 - **Mensagem do relatório de visita**: dizia "anexado à OS e ao chamado" também em OS sem chamado. Agora só cita o

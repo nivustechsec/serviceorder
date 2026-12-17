@@ -194,7 +194,7 @@ class Visit extends CommonDBChild
         // Computed by the check-in, the check-out and the report: never taken from a form.
         foreach (
             ['status', 'date_onroute', 'date_eta', 'date_checkin', 'checkin_latitude', 'checkin_longitude', 'checkin_accuracy', 'date_checkout',
-                'checkout_latitude', 'checkout_longitude', 'checkout_accuracy', 'signature', 'signature_date', 'documents_id'] as $field
+                'checkout_latitude', 'checkout_longitude', 'checkout_accuracy', 'signature', 'signature_date', 'documents_id', 'tickettasks_id'] as $field
         ) {
             unset($input[$field]);
         }
