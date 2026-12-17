@@ -45,12 +45,12 @@ if echo "$LIST" | grep -qE "^$KEY/(tools|docs|dist|\.git)"; then
     exit 1
 fi
 
-# Notas do Release: a seção da versão no CHANGELOG (sem o título).
+# Notas do Release: a seção da versão no CHANGELOG da tag (sem o título).
 awk -v v="$V" '
     $0 ~ "^## " v " " { on = 1; next }
     on && /^## / { exit }
     on { print }
-' CHANGELOG.md > "dist/notas-$V.md"
+' "$TMP/CHANGELOG.md" > "dist/notas-$V.md"
 [ -s "dist/notas-$V.md" ] || { echo "ERRO: sem seção $V no CHANGELOG" >&2; exit 1; }
 
 echo "pacote $V: $(echo "$LIST" | grep -vc '/$') arquivos"
